@@ -1,0 +1,2872 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>丸ダクト 切り出し計算ツール</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --bg: #f3f5f8;
+      --card: #ffffff;
+      --text: #161e29;
+      --muted: #5a6678;
+      --border: #d5dde7;
+      --accent: #0f52ba;
+      --accent-hover: #0b4196;
+      --accent-soft: #e8f0fe;
+      --result-bg: #eef4ff;
+      --chip-bg: #f1f4f8;
+      --chip-hover: #e5ebf3;
+      --danger-bg: #fff5f5;
+      --danger-border: #fecdca;
+      --danger-text: #b42318;
+      --svg-bg: #f8fafc;
+      --svg-duct: #3b82f6;
+      --svg-elbow: #0f52ba;
+      --svg-guide: #94a3b8;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    body.dark {
+      --bg: #0d1219;
+      --card: #161e2a;
+      --text: #eef2f7;
+      --muted: #9aa7b9;
+      --border: #293548;
+      --accent: #4c8dff;
+      --accent-hover: #6aa1ff;
+      --accent-soft: #1b2c47;
+      --result-bg: #142136;
+      --chip-bg: #202a3a;
+      --chip-hover: #29364a;
+      --danger-bg: #2c1618;
+      --danger-border: #7a271a;
+      --danger-text: #fda29b;
+      --svg-bg: #111824;
+      --svg-duct: #60a5fa;
+      --svg-elbow: #93c5fd;
+      --svg-guide: #64748b;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      transition: background-color 0.2s, color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .header p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      min-height: 42px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.05s;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: var(--chip-bg);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--muted);
+    }
+
+    .btn-ghost:hover {
+      background: var(--chip-bg);
+      border-color: transparent;
+      color: var(--text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .col-span-2 {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--card);
+      overflow: hidden;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input-wrap:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-wrap input {
+      width: 100%;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input-wrap input[type="text"] {
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 9px 12px;
+    }
+
+    .unit {
+      padding: 0 11px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--chip-bg);
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      border-left: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .field-slider {
+      width: 100%;
+      height: 30px;
+      margin: 6px 0 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+      display: block;
+    }
+
+    .slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 1px;
+    }
+
+    .count-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .count-btn {
+      border: 1px solid var(--border);
+      background: var(--chip-bg);
+      color: var(--text);
+      padding: 10px 6px;
+      min-height: 44px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      touch-action: manipulation;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .count-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    .count-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .count-btn:disabled {
+      opacity: 0.32;
+      cursor: not-allowed;
+    }
+
+    .result-box {
+      background: var(--result-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .result-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .result-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .result-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 4px 0 10px;
+    }
+
+    .result-value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .result-meter {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .result-value.is-negative,
+    .result-meter.is-negative,
+    .modal-preview .val.is-negative,
+    .history-title-row strong.is-negative {
+      color: #dc2626;
+    }
+
+    body.dark .result-value.is-negative,
+    body.dark .result-meter.is-negative,
+    body.dark .modal-preview .val.is-negative,
+    body.dark .history-title-row strong.is-negative {
+      color: #f87171;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .breakdown-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .breakdown-item .k {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .breakdown-item .v {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .result-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 9px;
+      word-break: break-word;
+    }
+
+    .diagram-wrap {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+
+    .diagram-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .diagram-bar-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .view-btn.active {
+      background: var(--card);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .diagram-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 270px;
+    }
+
+    .stage-3d {
+      position: relative;
+      width: 100%;
+      height: 300px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.08), transparent 70%), var(--svg-bg);
+      display: none;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-3d:active {
+      cursor: grabbing;
+    }
+
+    .stage-3d.active {
+      display: block;
+    }
+
+    .stage-3d canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stage-3d-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .label-3d {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      white-space: nowrap;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+      opacity: 0.96;
+    }
+
+    .label-3d.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-size: 0.78rem;
+      padding: 3px 10px;
+    }
+
+    .label-3d.danger {
+      background: #dc2626;
+      color: #ffffff;
+      border-color: #dc2626;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+    }
+
+    body.dark .label-3d.danger {
+      background: #ef4444;
+      border-color: #ef4444;
+    }
+
+    .label-3d.accent {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .label-3d.dim-w {
+      color: #059669;
+      border-color: #10b981;
+    }
+
+    body.dark .label-3d.dim-w {
+      color: #34d399;
+      border-color: #10b981;
+    }
+
+    .label-3d.dim-h {
+      color: #7c3aed;
+      border-color: #8b5cf6;
+    }
+
+    body.dark .label-3d.dim-h {
+      color: #a78bfa;
+      border-color: #8b5cf6;
+    }
+
+    .label-3d.elbow {
+      color: var(--svg-elbow);
+      border-color: var(--svg-elbow);
+      border-style: dashed;
+      font-size: 0.68rem;
+    }
+
+    .label-3d.elbow90 {
+      color: #d97706;
+      border-color: #f59e0b;
+      border-style: dashed;
+      font-size: 0.68rem;
+    }
+
+    body.dark .label-3d.elbow90 {
+      color: #fbbf24;
+      border-color: #f59e0b;
+    }
+
+    .stage-3d-hud {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .stage-3d-title {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text);
+      opacity: 0.92;
+    }
+
+    .stage-3d-title span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .stage-3d-reset {
+      pointer-events: auto;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.92;
+    }
+
+    .stage-3d-reset:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stage-3d-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--card);
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .memo-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: stretch;
+    }
+
+    .memo-row .input-wrap {
+      flex: 1;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      transition: background-color 0.15s;
+    }
+
+    .history-item:hover {
+      background: var(--chip-bg);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-main {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .history-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .history-meta {
+      color: var(--muted);
+      font-size: 0.76rem;
+      margin-top: 2px;
+    }
+
+    .history-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .notice {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--card);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .adj-trigger {
+      border: none;
+      border-left: 1px solid var(--border);
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 0 12px;
+      align-self: stretch;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 0.15s;
+    }
+
+    .adj-trigger:hover {
+      background: var(--chip-hover);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 480px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .modal-preview {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--result-bg);
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal-preview .lbl {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .modal-preview .val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .adj-block {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--svg-bg);
+    }
+
+    .adj-block.focused {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    .adj-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .adj-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .adj-slider {
+      width: 100%;
+      height: 32px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 4px 0 8px;
+    }
+
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .step-btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      min-height: 40px;
+      padding: 6px 2px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .step-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px;
+      }
+      .header {
+        flex-wrap: wrap;
+      }
+      .card,
+      .result-box {
+        padding: 14px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .col-span-2 {
+        grid-column: auto;
+      }
+      .breakdown-grid {
+        grid-template-columns: 1fr;
+      }
+      .memo-row {
+        flex-direction: column;
+      }
+      .actions .btn {
+        flex: 1 1 calc(50% - 4px);
+        text-align: center;
+      }
+      .actions .btn-primary {
+        flex: 1 1 100%;
+      }
+      .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .history-actions {
+        width: 100%;
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>丸ダクト 切り出し計算ツール</h1>
+        <p>対角長（45°時は×1.41）からエルボ控え（90°＝1R／45°＝0.4R）を差し引き</p>
+      </div>
+      <button type="button" class="btn" id="themeToggle">ダーク切替</button>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="section-title">1. エルボ個数（合計2個まで・90°＝1R ／ 45°＝0.4R）</div>
+      </div>
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="field">
+          <label><span>90°エルボ（1R ＝ <span id="lblE90">150</span>mm）</span></label>
+          <div class="count-row" id="e90Group">
+            <button type="button" class="count-btn active" data-val="0">0個</button>
+            <button type="button" class="count-btn" data-val="1">1個</button>
+            <button type="button" class="count-btn" data-val="2">2個</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label><span>45°エルボ（0.4R ＝ <span id="lblE45">60</span>mm）</span></label>
+          <div class="count-row" id="e45Group">
+            <button type="button" class="count-btn" data-val="0">0個</button>
+            <button type="button" class="count-btn" data-val="1">1個</button>
+            <button type="button" class="count-btn active" data-val="2">2個</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">2. 寸法の入力</div>
+      </div>
+      <div class="grid-2">
+        <div class="field col-span-2">
+          <label for="ductDia">ダクト径（φ）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">25mm刻み（50〜500）</span></label>
+          <div class="input-wrap">
+            <input type="number" id="ductDia" inputmode="decimal" min="50" max="500" step="25" value="150" />
+            <span class="unit">mm</span>
+          </div>
+          <input type="range" class="field-slider" id="diaSlider" min="50" max="500" step="25" value="150" aria-label="ダクト径スライダー（25mm刻み）" />
+          <div class="slider-scale"><span>φ50</span><span>φ150</span><span>φ275</span><span>φ400</span><span>φ500</span></div>
+        </div>
+
+        <div class="field">
+          <label for="ductWidth">幅（W）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">5mm刻み</span></label>
+          <div class="input-wrap">
+            <input type="number" id="ductWidth" inputmode="decimal" min="0" step="5" value="0" />
+            <span class="unit">mm</span>
+            <button type="button" class="adj-trigger" id="openAdjWBtn" aria-label="幅をダイアログで調整">調整</button>
+          </div>
+          <input type="range" class="field-slider" id="widthSlider" min="0" max="2000" step="5" value="0" aria-label="幅スライダー（5mm刻み）" />
+          <div class="hint">片側のみなら高さは 0</div>
+        </div>
+
+        <div class="field">
+          <label for="ductHeight">高さ（H）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">5mm刻み</span></label>
+          <div class="input-wrap">
+            <input type="number" id="ductHeight" inputmode="decimal" min="0" step="5" value="0" />
+            <span class="unit">mm</span>
+            <button type="button" class="adj-trigger" id="openAdjHBtn" aria-label="高さをダイアログで調整">調整</button>
+          </div>
+          <input type="range" class="field-slider" id="heightSlider" min="0" max="2000" step="5" value="0" aria-label="高さスライダー（5mm刻み）" />
+          <div class="hint">45°エルボ時は片側のみでも×1.41</div>
+        </div>
+      </div>
+
+      <div class="notice" id="noticeBox"></div>
+    </div>
+
+    <div class="result-box">
+      <div class="result-top">
+        <div>
+          <div class="result-label">切り出し寸法（直管長）</div>
+          <div class="result-value-row">
+            <div class="result-value" id="cutLengthOut">0 mm</div>
+            <div class="result-meter" id="cutMeterOut">（0.000 m）</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-item">
+          <div class="k" id="bdDiagLabel">直線長</div>
+          <div class="v" id="bdDiagVal">0 mm</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="k" id="bdTargetLabel">対象長</div>
+          <div class="v" id="bdTargetVal">0 mm</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="k">エルボ控え計</div>
+          <div class="v" id="bdElbowVal">- 120 mm</div>
+        </div>
+      </div>
+
+      <div class="result-sub" id="detailOut">
+        幅（W）または高さ（H）を入力してください
+      </div>
+
+      <div class="diagram-wrap" aria-label="ダクト配置模式図">
+        <div class="diagram-bar">
+          <span class="diagram-bar-label">配置イメージ（半透明＝使用継ぎ手）</span>
+          <div class="view-toggle" id="viewModeGroup" role="group" aria-label="図解表示切替">
+            <button type="button" class="view-btn active" data-view="2d">2D図</button>
+            <button type="button" class="view-btn" data-view="3d">立体図</button>
+          </div>
+        </div>
+        <svg id="ductDiagram" viewBox="0 0 560 240" role="img" aria-label="丸ダクト切り出し模式図"></svg>
+        <div class="stage-3d" id="stage3d" aria-label="3D立体ダクトビュー">
+          <canvas id="canvas3d"></canvas>
+          <div class="stage-3d-overlay" id="overlay3d"></div>
+          <div class="stage-3d-hud">
+            <div class="stage-3d-title" id="title3d">立体図（上斜め俯瞰）<span>ドラッグで角度調整可</span></div>
+            <div style="display:flex; gap:5px; pointer-events:auto;">
+              <button type="button" class="stage-3d-reset" id="resetCam3dBtn">視点リセット</button>
+            </div>
+          </div>
+          <div class="stage-3d-hint">ドラッグで回転</div>
+        </div>
+      </div>
+
+      <div class="memo-row">
+        <div class="input-wrap">
+          <input type="text" id="memoInput" maxlength="40" placeholder="メモ（任意・例：2F 排気系統A）" />
+        </div>
+        <button type="button" class="btn" id="saveHistoryBtn">履歴に保存</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="copyBtn">結果をコピー</button>
+        <button type="button" class="btn" id="copyShortBtn">寸法のみコピー</button>
+        <button type="button" class="btn" id="resetBtn">初期値に戻す</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-head">
+        <div class="section-title">計算履歴（直近10件・タップで呼出）</div>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button type="button" class="btn btn-sm btn-ghost" id="keepLatestBtn">最新以外を削除</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="clearHistoryBtn">全消去</button>
+        </div>
+      </div>
+      <ul class="history-list" id="historyList">
+        <li class="history-meta">まだ履歴はありません。「履歴に保存」を押すとここに残ります。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="whModal" role="dialog" aria-modal="true" aria-labelledby="whModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="whModalTitle">幅・高さの調整（5mm刻み）</h2>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeModalBtn">閉じる</button>
+      </div>
+
+      <div class="modal-preview">
+        <span class="lbl">切り出し寸法</span>
+        <span class="val" id="modalCutPreview">0 mm</span>
+      </div>
+
+      <div class="adj-block" id="adjBlockW">
+        <div class="adj-block-head">
+          <div>
+            <strong>幅（W）</strong>：
+            <span class="adj-val" id="modalValW">0 mm</span>
+          </div>
+          <button type="button" class="btn btn-sm" data-zero="w">0にする</button>
+        </div>
+        <input type="range" class="adj-slider" id="sliderW" min="0" max="2000" step="5" value="0" aria-label="幅スライダー" />
+        <div class="step-grid" data-target="w">
+          <button type="button" class="step-btn" data-delta="-100">-100</button>
+          <button type="button" class="step-btn" data-delta="-50">-50</button>
+          <button type="button" class="step-btn" data-delta="-5">-5</button>
+          <button type="button" class="step-btn" data-delta="5">+5</button>
+          <button type="button" class="step-btn" data-delta="50">+50</button>
+          <button type="button" class="step-btn" data-delta="100">+100</button>
+        </div>
+      </div>
+
+      <div class="adj-block" id="adjBlockH">
+        <div class="adj-block-head">
+          <div>
+            <strong>高さ（H）</strong>：
+            <span class="adj-val" id="modalValH">0 mm</span>
+          </div>
+          <button type="button" class="btn btn-sm" data-zero="h">0にする</button>
+        </div>
+        <input type="range" class="adj-slider" id="sliderH" min="0" max="2000" step="5" value="0" aria-label="高さスライダー" />
+        <div class="step-grid" data-target="h">
+          <button type="button" class="step-btn" data-delta="-100">-100</button>
+          <button type="button" class="step-btn" data-delta="-50">-50</button>
+          <button type="button" class="step-btn" data-delta="-5">-5</button>
+          <button type="button" class="step-btn" data-delta="5">+5</button>
+          <button type="button" class="step-btn" data-delta="50">+50</button>
+          <button type="button" class="step-btn" data-delta="100">+100</button>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn btn-sm" id="modalSwapBtn">幅⇔高 入替</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="modalRevertBtn">元に戻す</button>
+        </div>
+        <button type="button" class="btn btn-primary" id="modalDoneBtn">完了</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = "round_duct_calc_state_v2";
+    const MAX_HISTORY = 10;
+
+    let e90Count = 0;
+    let e45Count = 2;
+    let diagramView = "2d";
+    let historyItems = [];
+    let toastTimer = null;
+
+    const els = {
+      ductDia: document.getElementById("ductDia"),
+      ductWidth: document.getElementById("ductWidth"),
+      ductHeight: document.getElementById("ductHeight"),
+      memoInput: document.getElementById("memoInput"),
+      lblE90: document.getElementById("lblE90"),
+      lblE45: document.getElementById("lblE45"),
+      e90Btns: document.querySelectorAll("#e90Group .count-btn"),
+      e45Btns: document.querySelectorAll("#e45Group .count-btn"),
+      diaSlider: document.getElementById("diaSlider"),
+      widthSlider: document.getElementById("widthSlider"),
+      heightSlider: document.getElementById("heightSlider"),
+      cutLengthOut: document.getElementById("cutLengthOut"),
+      cutMeterOut: document.getElementById("cutMeterOut"),
+      bdDiagLabel: document.getElementById("bdDiagLabel"),
+      bdDiagVal: document.getElementById("bdDiagVal"),
+      bdTargetLabel: document.getElementById("bdTargetLabel"),
+      bdTargetVal: document.getElementById("bdTargetVal"),
+      bdElbowVal: document.getElementById("bdElbowVal"),
+      detailOut: document.getElementById("detailOut"),
+      ductDiagram: document.getElementById("ductDiagram"),
+      viewBtns: document.querySelectorAll("#viewModeGroup .view-btn"),
+      stage3d: document.getElementById("stage3d"),
+      canvas3d: document.getElementById("canvas3d"),
+      overlay3d: document.getElementById("overlay3d"),
+      title3d: document.getElementById("title3d"),
+      resetCam3dBtn: document.getElementById("resetCam3dBtn"),
+      noticeBox: document.getElementById("noticeBox"),
+      copyBtn: document.getElementById("copyBtn"),
+      copyShortBtn: document.getElementById("copyShortBtn"),
+      saveHistoryBtn: document.getElementById("saveHistoryBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      keepLatestBtn: document.getElementById("keepLatestBtn"),
+      clearHistoryBtn: document.getElementById("clearHistoryBtn"),
+      themeToggle: document.getElementById("themeToggle"),
+      historyList: document.getElementById("historyList"),
+      toast: document.getElementById("toast"),
+      whModal: document.getElementById("whModal"),
+      openAdjWBtn: document.getElementById("openAdjWBtn"),
+      openAdjHBtn: document.getElementById("openAdjHBtn"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      modalDoneBtn: document.getElementById("modalDoneBtn"),
+      modalRevertBtn: document.getElementById("modalRevertBtn"),
+      modalSwapBtn: document.getElementById("modalSwapBtn"),
+      modalCutPreview: document.getElementById("modalCutPreview"),
+      modalValW: document.getElementById("modalValW"),
+      modalValH: document.getElementById("modalValH"),
+      sliderW: document.getElementById("sliderW"),
+      sliderH: document.getElementById("sliderH"),
+      adjBlockW: document.getElementById("adjBlockW"),
+      adjBlockH: document.getElementById("adjBlockH")
+    };
+    let modalSnapshot = { w: "0", h: "0" };
+
+    function fmt(num, digits = 0) {
+      if (!Number.isFinite(num)) return "-";
+      return Number(num).toLocaleString("ja-JP", {
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits
+      });
+    }
+
+    function fmtAuto(num, maxDigits = 1) {
+      if (!Number.isFinite(num)) return "-";
+      return Number(num).toLocaleString("ja-JP", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: maxDigits
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 1700);
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          dia: els.ductDia.value,
+          w: els.ductWidth.value,
+          h: els.ductHeight.value,
+          e90Count,
+          e45Count,
+          diagramView,
+          dark: document.body.classList.contains("dark"),
+          historyItems
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch {
+        // ignore storage errors in restricted environments
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.dia === "string") els.ductDia.value = data.dia;
+        if (typeof data.w === "string") els.ductWidth.value = data.w;
+        if (typeof data.h === "string") els.ductHeight.value = data.h;
+        if (Number.isInteger(data.e90Count) && data.e90Count >= 0 && data.e90Count <= 2) {
+          e90Count = data.e90Count;
+        }
+        if (Number.isInteger(data.e45Count) && data.e45Count >= 0 && data.e45Count <= 2 && e90Count + data.e45Count <= 2) {
+          e45Count = data.e45Count;
+        }
+        if (data.diagramView === "2d" || data.diagramView === "3d") {
+          diagramView = data.diagramView;
+        }
+        if (data.dark === true) {
+          document.body.classList.add("dark");
+          els.themeToggle.textContent = "ライト切替";
+        }
+        if (Array.isArray(data.historyItems)) {
+          historyItems = data.historyItems
+            .filter((item) => item && item.insertLen === undefined)
+            .slice(0, MAX_HISTORY);
+        }
+      } catch {
+        // ignore storage parse errors
+      }
+    }
+
+    function snap25(val) {
+      const n = Number(val) || 50;
+      const clamped = Math.max(50, Math.min(500, n));
+      return Math.round(clamped / 25) * 25;
+    }
+
+    function syncFieldSliders(dia, w, h) {
+      if (els.diaSlider) {
+        els.diaSlider.value = String(snap25(dia));
+      }
+      if (els.widthSlider) {
+        const wMax = Math.max(2000, Math.ceil(w / 500) * 500);
+        els.widthSlider.max = String(wMax);
+        els.widthSlider.value = String(snap5(w));
+      }
+      if (els.heightSlider) {
+        const hMax = Math.max(2000, Math.ceil(h / 500) * 500);
+        els.heightSlider.max = String(hMax);
+        els.heightSlider.value = String(snap5(h));
+      }
+    }
+
+    function getElbowList(e90, e45) {
+      const list = [];
+      for (let i = 0; i < e90; i++) list.push("90");
+      for (let i = 0; i < e45; i++) list.push("45");
+      return list;
+    }
+
+    // 接続口(0,0)から左(-x)方向へ曲がる半透明エルボSVG部品
+    function buildElbowPart(type, x, y, rotDeg, mirrorY) {
+      const sy = mirrorY ? -1 : 1;
+      const transform = `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rotDeg.toFixed(1)}) scale(1, ${sy})`;
+      if (type === "90") {
+        // 曲率半径 R=32, 管径 D=26 (半径13 -> 内19, 外45)
+        return `
+          <g transform="${transform}">
+            <path d="M 0,0 A 32,32 0 0 0 -32,32" fill="none" stroke="var(--svg-elbow)" stroke-width="26" stroke-opacity="0.24" stroke-linecap="butt" />
+            <path d="M 0,-13 A 45,45 0 0 0 -45,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
+            <path d="M 0,13 A 19,19 0 0 0 -19,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
+            <line x1="0" y1="-13" x2="0" y2="13" stroke="var(--svg-elbow)" stroke-width="2" stroke-opacity="0.9" />
+            <line x1="-45" y1="32" x2="-19" y2="32" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.85" />
+            <path d="M 0,0 A 32,32 0 0 0 -32,32" fill="none" stroke="var(--svg-elbow)" stroke-width="1.1" stroke-dasharray="2 3" stroke-opacity="0.6" />
+          </g>
+        `;
+      }
+      // 45°エルボ: 曲率半径 R=42, 管径 D=26 (内29, 外55)
+      // sin45=0.7071, cos45=0.7071
+      return `
+        <g transform="${transform}">
+          <path d="M 0,0 A 42,42 0 0 0 -29.7,12.3" fill="none" stroke="var(--svg-elbow)" stroke-width="26" stroke-opacity="0.24" stroke-linecap="butt" />
+          <path d="M 0,-13 A 55,55 0 0 0 -38.9,3.1" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
+          <path d="M 0,13 A 29,29 0 0 0 -20.5,21.5" fill="none" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="4 3" stroke-opacity="0.88" />
+          <line x1="0" y1="-13" x2="0" y2="13" stroke="var(--svg-elbow)" stroke-width="2" stroke-opacity="0.9" />
+          <line x1="-38.9" y1="3.1" x2="-20.5" y2="21.5" stroke="var(--svg-elbow)" stroke-width="1.6" stroke-dasharray="3 2" stroke-opacity="0.85" />
+          <path d="M 0,0 A 42,42 0 0 0 -29.7,12.3" fill="none" stroke="var(--svg-elbow)" stroke-width="1.1" stroke-dasharray="2 3" stroke-opacity="0.6" />
+        </g>
+      `;
+    }
+
+    function render3DSideDiagram(r, leftElbow, rightElbow, elbowSummary) {
+      const svg = els.ductDiagram;
+      const defs = `
+        <defs>
+          <linearGradient id="pipeMetalGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#93c5fd" />
+            <stop offset="28%" stop-color="#dbeafe" />
+            <stop offset="55%" stop-color="#3b82f6" />
+            <stop offset="85%" stop-color="#1d4ed8" />
+            <stop offset="100%" stop-color="#1e3a8a" />
+          </linearGradient>
+          <linearGradient id="elbowGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.42" />
+            <stop offset="50%" stop-color="#3b82f6" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.38" />
+          </linearGradient>
+          <linearGradient id="planeFloorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.14" />
+            <stop offset="100%" stop-color="#0f52ba" stop-opacity="0.04" />
+          </linearGradient>
+          <linearGradient id="planeSideGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.05" />
+          </linearGradient>
+          <filter id="badgeShadow" x="-15%" y="-25%" width="130%" height="160%">
+            <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#0f172a" flood-opacity="0.14" />
+          </filter>
+        </defs>
+      `;
+
+      // 真横立体図用の半透明エルボ（楕円フランジ付き）
+      const build3DElbow = (type, x, y, rotDeg) => {
+        const transform = `translate(${x.toFixed(1)}, ${y.toFixed(1)}) rotate(${rotDeg.toFixed(1)})`;
+        if (type === "90") {
+          return `
+            <g transform="${transform}">
+              <path d="M 0,0 A 30,30 0 0 0 -30,30" fill="none" stroke="url(#elbowGlassGrad)" stroke-width="26" stroke-linecap="butt" />
+              <path d="M 0,-13 A 43,43 0 0 0 -43,30" fill="none" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.85" />
+              <path d="M 0,13 A 17,17 0 0 0 -17,30" fill="none" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.85" />
+              <path d="M 0,-5 A 35,35 0 0 0 -35,30" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.45" />
+              <ellipse cx="0" cy="0" rx="4.5" ry="13" fill="var(--card)" fill-opacity="0.35" stroke="var(--svg-elbow)" stroke-width="1.8" />
+              <ellipse cx="-30" cy="30" rx="13" ry="4.5" fill="var(--svg-elbow)" fill-opacity="0.16" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="3 2" />
+            </g>
+          `;
+        }
+        return `
+          <g transform="${transform}">
+            <path d="M 0,0 A 40,40 0 0 0 -28.3,11.7" fill="none" stroke="url(#elbowGlassGrad)" stroke-width="26" stroke-linecap="butt" />
+            <path d="M 0,-13 A 53,53 0 0 0 -37.5,2.5" fill="none" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.85" />
+            <path d="M 0,13 A 27,27 0 0 0 -19.1,20.9" fill="none" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.85" />
+            <path d="M 0,-5 A 45,45 0 0 0 -31.8,8.2" fill="none" stroke="#ffffff" stroke-width="2" stroke-opacity="0.45" />
+            <ellipse cx="0" cy="0" rx="4.5" ry="13" fill="var(--card)" fill-opacity="0.35" stroke="var(--svg-elbow)" stroke-width="1.8" />
+            <g transform="translate(-28.3, 11.7) rotate(-45)">
+              <ellipse cx="0" cy="0" rx="4.5" ry="13" fill="var(--svg-elbow)" fill-opacity="0.16" stroke="var(--svg-elbow)" stroke-width="1.5" stroke-dasharray="3 2" />
+            </g>
+          </g>
+        `;
+      };
+
+      if (r.isEmptyInput) {
+        const leftSvg = leftElbow ? build3DElbow(leftElbow, 155, 130, 0) : "";
+        const rightSvg = rightElbow ? build3DElbow(rightElbow, 405, 130, 180) : "";
+        svg.innerHTML = `
+          ${defs}
+          <polygon points="115,186 350,186 406,162 171,162" fill="url(#planeFloorGrad)" stroke="var(--svg-guide)" stroke-width="1.1" stroke-dasharray="4 4" />
+          <polygon points="115,186 171,162 171,72 115,96" fill="url(#planeSideGrad)" stroke="var(--svg-guide)" stroke-width="1.1" stroke-dasharray="4 4" />
+          <polygon points="350,186 406,162 406,72 350,96" fill="none" stroke="var(--svg-guide)" stroke-width="1.1" stroke-dasharray="4 4" />
+          <line x1="115" y1="96" x2="350" y2="96" stroke="var(--svg-guide)" stroke-width="1.1" stroke-dasharray="4 4" />
+          <line x1="171" y1="72" x2="406" y2="72" stroke="var(--svg-guide)" stroke-width="1.1" stroke-dasharray="4 4" />
+          ${leftSvg}
+          ${rightSvg}
+          <rect x="155" y="117" width="250" height="26" fill="url(#pipeMetalGrad)" opacity="0.35" stroke="var(--svg-duct)" stroke-width="1.6" stroke-dasharray="5 4" />
+          <text x="280" y="42" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="700">幅（W）・高さ（H）を入力すると真横立体図を表示</text>
+          <text x="280" y="134" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">直管（切り出し）</text>
+          <text x="280" y="218" text-anchor="middle" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}</text>
+        `;
+        return;
+      }
+
+      if (!r.hasDiag) {
+        // 真横立体ビュー（直線）
+        const x1 = 140;
+        const x2 = 420;
+        const cy = 122;
+        const leftSvg = leftElbow ? build3DElbow(leftElbow, x1, cy, 0) : "";
+        const rightSvg = rightElbow ? build3DElbow(rightElbow, x2, cy, 180) : "";
+        svg.innerHTML = `
+          ${defs}
+          <ellipse cx="280" cy="186" rx="185" ry="12" fill="var(--accent-soft)" opacity="0.55" />
+          ${leftSvg}
+          ${rightSvg}
+          <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="url(#pipeMetalGrad)" stroke="var(--svg-elbow)" stroke-width="1.5" />
+          <ellipse cx="${x1}" cy="${cy}" rx="4.5" ry="13" fill="#dbeafe" stroke="var(--svg-elbow)" stroke-width="1.6" />
+          <ellipse cx="${x2}" cy="${cy}" rx="4.5" ry="13" fill="#1d4ed8" fill-opacity="0.35" stroke="var(--svg-elbow)" stroke-width="1.6" />
+          <line x1="${x1}" y1="72" x2="${x2}" y2="72" stroke="var(--accent)" stroke-width="1.6" />
+          <line x1="${x1}" y1="65" x2="${x1}" y2="79" stroke="var(--accent)" stroke-width="1.6" />
+          <line x1="${x2}" y1="65" x2="${x2}" y2="79" stroke="var(--accent)" stroke-width="1.6" />
+          <g filter="url(#badgeShadow)">
+            <rect x="196" y="42" width="168" height="24" rx="12" fill="var(--card)" stroke="var(--accent)" stroke-width="1.3" />
+            <text x="280" y="58" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
+          </g>
+          ${leftElbow ? `<text x="${x1 - 32}" y="${cy + 56}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})</text>` : ""}
+          ${rightElbow ? `<text x="${x2 + 32}" y="${cy - 44}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})</text>` : ""}
+          <text x="280" y="218" text-anchor="middle" fill="var(--muted)" font-size="11.5">直線長 ${fmt(r.targetLen, 0)} mm − 控え計 ${fmt(r.elbowDeduct, 0)} mm ｜ ${elbowSummary}</text>
+        `;
+        return;
+      }
+
+      // 3Dパース図（スケッチ準拠：手前左下→奥右上へ遠近パースのある立体丸ダクト＋両端の丸い半透明エルボ開口＋下側の幅W・高さH・対角の直角三角形）
+      const p1x = 112, p1y = 166, r1 = 23; // 手前左下の丸い口（大）
+      const p2x = 412, p2y = 74,  r2 = 16; // 奥右上の丸い口（小・遠近感）
+      const dx = p2x - p1x, dy = p2y - p1y;
+      const dist = Math.hypot(dx, dy);
+      const ux = dx / dist, uy = dy / dist;
+      // 画面上向きの単位法線
+      const nx = uy, ny = -ux;
+      const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+      // 直管の開始・終了（エルボがある側は半透明エルボ分を手前・奥に確保）
+      const t1 = leftElbow ? 34 : 0;
+      const t2 = rightElbow ? 28 : 0;
+      const s1x = p1x + ux * t1, s1y = p1y + uy * t1;
+      const s2x = p2x - ux * t2, s2y = p2y - uy * t2;
+      const rs1 = r1 + (r2 - r1) * (t1 / dist);
+      const rs2 = r1 + (r2 - r1) * ((dist - t2) / dist);
+
+      // 直管（台形パース円筒）の4頂点
+      const top1x = s1x + nx * rs1, top1y = s1y + ny * rs1;
+      const bot1x = s1x - nx * rs1, bot1y = s1y - ny * rs1;
+      const top2x = s2x + nx * rs2, top2y = s2y + ny * rs2;
+      const bot2x = s2x - nx * rs2, bot2y = s2y - ny * rs2;
+
+      // 光沢ハイライト線（スケッチの管上のハイライトを立体再現）
+      const hl1x = s1x + nx * (rs1 * 0.42), hl1y = s1y + ny * (rs1 * 0.42);
+      const hl2x = s2x + nx * (rs2 * 0.42), hl2y = s2y + ny * (rs2 * 0.42);
+
+      // 手前・奥の半透明エルボ（丸い開口部がこちらを向いた立体ベンド）
+      const leftElbowSvg = leftElbow ? `
+        <polygon points="${(p1x + nx * r1).toFixed(1)},${(p1y + ny * r1).toFixed(1)} ${top1x.toFixed(1)},${top1y.toFixed(1)} ${bot1x.toFixed(1)},${bot1y.toFixed(1)} ${(p1x - nx * r1).toFixed(1)},${(p1y - ny * r1).toFixed(1)}" fill="url(#elbowGlassGrad)" stroke="var(--svg-elbow)" stroke-width="1.4" stroke-dasharray="4 3" />
+        <circle cx="${p1x}" cy="${p1y}" r="${r1}" fill="url(#elbowGlassGrad)" stroke="var(--svg-elbow)" stroke-width="2" />
+        <circle cx="${p1x}" cy="${p1y}" r="${(r1 * 0.72).toFixed(1)}" fill="var(--card)" fill-opacity="0.45" stroke="var(--svg-elbow)" stroke-width="1.1" stroke-dasharray="3 2" />
+        <text x="${p1x}" y="${p1y + 4}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="800">${leftElbow}°</text>
+        <text x="${p1x}" y="${p1y + r1 + 16}" text-anchor="middle" fill="var(--svg-elbow)" font-size="10.5" font-weight="700">${leftElbow}°エルボ (${leftElbow === "90" ? "1R" : "0.4R"})</text>
+      ` : `
+        <circle cx="${p1x}" cy="${p1y}" r="${r1}" fill="#dbeafe" fill-opacity="0.85" stroke="var(--svg-elbow)" stroke-width="2" />
+        <circle cx="${p1x}" cy="${p1y}" r="${(r1 * 0.72).toFixed(1)}" fill="var(--svg-bg)" fill-opacity="0.7" stroke="var(--svg-elbow)" stroke-width="1" />
+      `;
+
+      const rightElbowSvg = rightElbow ? `
+        <polygon points="${top2x.toFixed(1)},${top2y.toFixed(1)} ${(p2x + nx * r2).toFixed(1)},${(p2y + ny * r2).toFixed(1)} ${(p2x - nx * r2).toFixed(1)},${(p2y - ny * r2).toFixed(1)} ${bot2x.toFixed(1)},${bot2y.toFixed(1)}" fill="url(#elbowGlassGrad)" stroke="var(--svg-elbow)" stroke-width="1.4" stroke-dasharray="4 3" />
+        <circle cx="${p2x}" cy="${p2y}" r="${r2}" fill="url(#elbowGlassGrad)" stroke="var(--svg-elbow)" stroke-width="1.8" />
+        <circle cx="${p2x}" cy="${p2y}" r="${(r2 * 0.68).toFixed(1)}" fill="var(--card)" fill-opacity="0.45" stroke="var(--svg-elbow)" stroke-width="1" stroke-dasharray="3 2" />
+        <text x="${p2x}" y="${p2y + 4}" text-anchor="middle" fill="var(--svg-elbow)" font-size="9.5" font-weight="800">${rightElbow}°</text>
+        <text x="${p2x}" y="${p2y - r2 - 8}" text-anchor="middle" fill="var(--svg-elbow)" font-size="10.5" font-weight="700">${rightElbow}°エルボ (${rightElbow === "90" ? "1R" : "0.4R"})</text>
+      ` : `
+        <circle cx="${p2x}" cy="${p2y}" r="${r2}" fill="#1e3a8a" fill-opacity="0.25" stroke="var(--svg-elbow)" stroke-width="1.8" />
+      `;
+
+      // スケッチ準拠の直角三角形（ダクトの下：左下が手前口右端、右下が直角、右上が奥口下端）
+      const triLx = 136, triLy = 180;
+      const triRx = 412, triRy = 180;
+      const triTx = 412, triTy = 92;
+      const triAngleDeg = (Math.atan2(triTy - triLy, triTx - triLx) * 180) / Math.PI;
+      const triMidX = (triLx + triTx) / 2;
+      const triMidY = (triLy + triTy) / 2;
+
+      const midX = (s1x + s2x) / 2;
+      const midY = (s1y + s2y) / 2;
+      const headerText = r.applySqrt2
+        ? `立体図（45°振り：対角 ${fmt(r.diagLen, 0)} mm × 1.41 ＝ ${fmt(r.targetLen, 0)} mm）`
+        : `立体図（対角 ${fmt(r.diagLen, 0)} mm）`;
+      const depthSub = r.applySqrt2
+        ? ` ｜ 奥行き ${fmt(r.diagLen, 0)} mm`
+        : "";
+
+      svg.innerHTML = `
+        ${defs}
+
+        <!-- 奥行き感のソフトな床影 -->
+        <polygon points="${triLx},${triLy} ${triRx},${triRy} ${triTx},${triTy}" fill="url(#planeFloorGrad)" />
+
+        <!-- スケッチ準拠の直角三角形（幅W・高さH・対角破線） -->
+        <line x1="${triLx}" y1="${triLy}" x2="${triRx}" y2="${triRy}" stroke="var(--text)" stroke-width="1.8" opacity="0.72" />
+        <line x1="${triRx}" y1="${triRy}" x2="${triTx}" y2="${triTy}" stroke="var(--text)" stroke-width="1.8" opacity="0.72" />
+        <!-- 直角マーク -->
+        <polyline points="${triRx - 11},${triRy} ${triRx - 11},${triRy - 11} ${triRx},${triRy - 11}" fill="none" stroke="var(--svg-guide)" stroke-width="1.3" />
+        <!-- 対角線（破線） -->
+        <line x1="${triLx}" y1="${triLy}" x2="${triTx}" y2="${triTy}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="7 5" />
+
+        <!-- 奥側の半透明エルボ（直管の背面側） -->
+        ${rightElbowSvg}
+
+        <!-- パース付き立体金属丸ダクト（切り出し直管） -->
+        <polygon points="${top1x.toFixed(1)},${top1y.toFixed(1)} ${top2x.toFixed(1)},${top2y.toFixed(1)} ${bot2x.toFixed(1)},${bot2y.toFixed(1)} ${bot1x.toFixed(1)},${bot1y.toFixed(1)}" fill="url(#pipeMetalGrad)" stroke="var(--svg-elbow)" stroke-width="1.6" />
+        <!-- パイプ光沢ハイライト -->
+        <line x1="${hl1x.toFixed(1)}" y1="${hl1y.toFixed(1)}" x2="${hl2x.toFixed(1)}" y2="${hl2y.toFixed(1)}" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity="0.62" />
+        <!-- 直管とエルボの継ぎ目ライン -->
+        <line x1="${top1x.toFixed(1)}" y1="${top1y.toFixed(1)}" x2="${bot1x.toFixed(1)}" y2="${bot1y.toFixed(1)}" stroke="var(--svg-elbow)" stroke-width="1.8" opacity="0.85" />
+        <line x1="${top2x.toFixed(1)}" y1="${top2y.toFixed(1)}" x2="${bot2x.toFixed(1)}" y2="${bot2y.toFixed(1)}" stroke="var(--svg-elbow)" stroke-width="1.8" opacity="0.85" />
+
+        <!-- 手前側の半透明エルボ（前面側） -->
+        ${leftElbowSvg}
+
+        <!-- 切り出し寸法バッジ（立体ダクトの上） -->
+        <g transform="translate(${(midX - 6).toFixed(1)}, ${(midY - 34).toFixed(1)}) rotate(${angleDeg.toFixed(1)})" filter="url(#badgeShadow)">
+          <rect x="-76" y="-13" width="152" height="23" rx="11.5" fill="var(--card)" stroke="var(--accent)" stroke-width="1.4" />
+          <text x="0" y="2.5" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
+        </g>
+
+        <!-- 対角ラベル（破線の下・スケッチと同じ位置） -->
+        <text x="${(triMidX + 6).toFixed(1)}" y="${(triMidY + 18).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800" transform="rotate(${triAngleDeg.toFixed(1)} ${(triMidX + 6).toFixed(1)} ${(triMidY + 18).toFixed(1)})">対角 ${fmt(r.diagLen, 0)} mm</text>
+
+        <!-- 幅W・高さHの寸法ラベル（スケッチ準拠） -->
+        <text x="${((triLx + triRx) / 2).toFixed(1)}" y="${triRy + 24}" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">幅 W = ${fmt(r.w, 0)} mm</text>
+        <text x="${triRx + 14}" y="${((triRy + triTy) / 2 + 4).toFixed(1)}" text-anchor="start" fill="var(--text)" font-size="12" font-weight="700">高さ H = ${fmt(r.h, 0)} mm</text>
+
+        <!-- 左上ヘッダー -->
+        <text x="16" y="20" text-anchor="start" fill="var(--text)" font-size="12" font-weight="800">${headerText}</text>
+        <text x="16" y="36" text-anchor="start" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}${depthSub}</text>
+      `;
+    }
+
+    // --- Three.js リッチ3Dビュー（上斜め俯瞰・真横向き立体ダクト） ---
+    const threeState = {
+      inited: false,
+      renderer: null,
+      scene: null,
+      camera: null,
+      group: null,
+      grid: null,
+      labels: [],
+      yaw: -0.18,    // 真横基準からわずかに斜め
+      pitch: 0.42,   // 上斜めから見下ろす角度
+      dist: 7.4,
+      target: null,
+      dragging: false,
+      lastX: 0,
+      lastY: 0,
+      lastResult: null
+    };
+
+    function initThree3D() {
+      if (threeState.inited || typeof THREE === "undefined") return threeState.inited;
+      try {
+        const renderer = new THREE.WebGLRenderer({
+          canvas: els.canvas3d,
+          antialias: true,
+          alpha: true
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 100);
+
+        const amb = new THREE.AmbientLight(0xffffff, 0.72);
+        scene.add(amb);
+
+        const dir1 = new THREE.DirectionalLight(0xffffff, 0.95);
+        dir1.position.set(5, 10, 7);
+        scene.add(dir1);
+
+        const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.5);
+        dir2.position.set(-6, 4, -5);
+        scene.add(dir2);
+
+        const rim = new THREE.DirectionalLight(0xe0f2fe, 0.35);
+        rim.position.set(0, -4, 6);
+        scene.add(rim);
+
+        const group = new THREE.Group();
+        scene.add(group);
+
+        threeState.renderer = renderer;
+        threeState.scene = scene;
+        threeState.camera = camera;
+        threeState.group = group;
+        threeState.target = new THREE.Vector3(0, 0.25, 0);
+        threeState.inited = true;
+
+        // ドラッグ回転（マウス＆タッチ両対応）
+        const onDown = (x, y) => {
+          threeState.dragging = true;
+          threeState.lastX = x;
+          threeState.lastY = y;
+        };
+        const onMove = (x, y) => {
+          if (!threeState.dragging) return;
+          const dx = x - threeState.lastX;
+          const dy = y - threeState.lastY;
+          threeState.lastX = x;
+          threeState.lastY = y;
+          threeState.yaw -= dx * 0.008;
+          threeState.pitch = Math.max(0.08, Math.min(1.25, threeState.pitch + dy * 0.008));
+          renderThreeFrame();
+        };
+        const onUp = () => {
+          threeState.dragging = false;
+        };
+
+        els.stage3d.addEventListener("pointerdown", (e) => {
+          if (e.target.closest("button")) return;
+          els.stage3d.setPointerCapture(e.pointerId);
+          onDown(e.clientX, e.clientY);
+        });
+        els.stage3d.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
+        els.stage3d.addEventListener("pointerup", onUp);
+        els.stage3d.addEventListener("pointercancel", onUp);
+
+        els.resetCam3dBtn.addEventListener("click", () => {
+          threeState.yaw = -0.18;
+          threeState.pitch = 0.42;
+          threeState.dist = 7.4;
+          renderThreeFrame();
+        });
+
+        window.addEventListener("resize", () => {
+          if (diagramView === "3d" && threeState.inited) {
+            resizeThree3D();
+            renderThreeFrame();
+          }
+        });
+
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function resizeThree3D() {
+      if (!threeState.inited) return;
+      const w = els.stage3d.clientWidth || 560;
+      const h = els.stage3d.clientHeight || 300;
+      threeState.renderer.setSize(w, h, false);
+      threeState.camera.aspect = w / h;
+      threeState.camera.updateProjectionMatrix();
+    }
+
+    function updateThreeCamera() {
+      const { camera, target, yaw, pitch, dist } = threeState;
+      const cosP = Math.cos(pitch);
+      camera.position.set(
+        target.x + dist * cosP * Math.sin(yaw),
+        target.y + dist * Math.sin(pitch),
+        target.z + dist * cosP * Math.cos(yaw)
+      );
+      camera.lookAt(target);
+    }
+
+    function clearThreeGroup() {
+      const { group } = threeState;
+      while (group.children.length > 0) {
+        const obj = group.children.pop();
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+          else obj.material.dispose();
+        }
+      }
+    }
+
+    function addLine3D(pA, pB, colorHex, dashed = false, opacity = 0.85) {
+      const geom = new THREE.BufferGeometry().setFromPoints([pA, pB]);
+      const mat = dashed
+        ? new THREE.LineDashedMaterial({ color: colorHex, dashSize: 0.14, gapSize: 0.09, transparent: true, opacity })
+        : new THREE.LineBasicMaterial({ color: colorHex, transparent: true, opacity });
+      const line = new THREE.Line(geom, mat);
+      if (dashed) line.computeLineDistances();
+      threeState.group.add(line);
+    }
+
+    function addTrianglePlane3D(pA, pB, pC, colorHex, opacity = 0.12) {
+      const geom = new THREE.BufferGeometry().setFromPoints([pA, pB, pC]);
+      geom.computeVertexNormals();
+      const mat = new THREE.MeshBasicMaterial({
+        color: colorHex,
+        transparent: true,
+        opacity,
+        side: THREE.DoubleSide,
+        depthWrite: false
+      });
+      threeState.group.add(new THREE.Mesh(geom, mat));
+    }
+
+    function addRightAngleMarker3D(corner, toA, toB, size = 0.22, colorHex = 0x64748b) {
+      const uA = new THREE.Vector3().subVectors(toA, corner).normalize().multiplyScalar(size);
+      const uB = new THREE.Vector3().subVectors(toB, corner).normalize().multiplyScalar(size);
+      const p1 = corner.clone().add(uA);
+      const p2 = corner.clone().add(uA).add(uB);
+      const p3 = corner.clone().add(uB);
+      addLine3D(p1, p2, colorHex, false, 0.85);
+      addLine3D(p2, p3, colorHex, false, 0.85);
+    }
+
+    function addCylinderBetween(pA, pB, radius, material) {
+      const dir = new THREE.Vector3().subVectors(pB, pA);
+      const len = dir.length();
+      if (len < 0.001) return;
+      const geom = new THREE.CylinderGeometry(radius, radius, len, 32, 1, false);
+      const mesh = new THREE.Mesh(geom, material);
+      mesh.position.copy(pA).add(pB).multiplyScalar(0.5);
+      mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+      threeState.group.add(mesh);
+    }
+
+    function addFlangeRing(pos, dirVec, radius, colorHex) {
+      const geom = new THREE.TorusGeometry(radius * 1.04, radius * 0.09, 12, 32);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        metalness: 0.55,
+        roughness: 0.3
+      });
+      const ring = new THREE.Mesh(geom, mat);
+      ring.position.copy(pos);
+      ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), dirVec.clone().normalize());
+      threeState.group.add(ring);
+    }
+
+    // 芯（交点 pCorner）を厳密に固定して半透明3Dエルボを描画する関数
+    // dIn: 芯から切り出し直管側へ向かう単位ベクトル
+    // dOut: 芯から外側接続ダクト側へ向かう単位ベクトル
+    // 2接線の交点が寸分違わず pCorner（幅・高さ・奥行きの基準点）に一致する！
+    function addCornerElbow3D(pCorner, dIn, dOut, elbowType, pipeR, bendR, stubMat) {
+      const is90 = elbowType === "90";
+      const colorHex = is90 ? 0xf59e0b : 0x2563eb;
+      const uIn = dIn.clone().normalize();
+      const uOut = dOut.clone().normalize();
+
+      // 2ベクトルがなす内角 phi と曲がり角 alpha = PI - phi
+      const dot = Math.max(-0.9999, Math.min(0.9999, uIn.dot(uOut)));
+      const phi = Math.acos(dot);
+      const alpha = Math.PI - phi; // 90°エルボなら PI/2、45°エルボなら PI/4
+      const halfAlpha = alpha / 2;
+
+      // 芯から継ぎ目までの距離（控え長 T = R * tan(alpha / 2)：90°=1.0R, 45°≈0.414R）
+      const tangentLen = bendR * Math.tan(halfAlpha);
+
+      // 直管との継ぎ目 P_in、外側接続管との継ぎ目 P_out
+      const pIn = pCorner.clone().addScaledVector(uIn, tangentLen);
+      const pOut = pCorner.clone().addScaledVector(uOut, tangentLen);
+
+      // 円弧の中心 C：二等分線方向に R / cos(alpha/2) だけ内側
+      const bis = uIn.clone().add(uOut).normalize();
+      const centerDist = bendR / Math.cos(halfAlpha);
+      const center = pCorner.clone().addScaledVector(bis, centerDist);
+
+      // C→pIn と C→pOut の単位ベクトルで厳密な円弧を生成
+      const e1 = pIn.clone().sub(center).normalize();
+      const e2Raw = pOut.clone().sub(center).normalize();
+      // e1と直交する円弧平面内ベクトル e2Perp
+      const e2Perp = e2Raw.clone().addScaledVector(e1, -e2Raw.dot(e1)).normalize();
+
+      class CornerArcCurve extends THREE.Curve {
+        getPoint(t) {
+          const th = t * alpha;
+          return center
+            .clone()
+            .addScaledVector(e1, bendR * Math.cos(th))
+            .addScaledVector(e2Perp, bendR * Math.sin(th));
+        }
+      }
+
+      const curve = new CornerArcCurve();
+      const tubeGeom = new THREE.TubeGeometry(curve, is90 ? 28 : 18, pipeR, 24, false);
+      const elbowMat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        metalness: 0.2,
+        roughness: 0.22,
+        transparent: true,
+        opacity: is90 ? 0.36 : 0.32,
+        depthWrite: false,
+        side: THREE.DoubleSide
+      });
+      threeState.group.add(new THREE.Mesh(tubeGeom, elbowMat));
+
+      // 継ぎ目フランジリング（直管側 P_in ＆ 出口側 P_out）
+      addFlangeRing(pIn, uIn, pipeR, colorHex);
+      addFlangeRing(pOut, uOut, pipeR * 0.99, colorHex);
+
+      // 芯（交点 pCorner）と芯線（P_in → pCorner → P_out）を視覚化して位置を明示
+      addLine3D(pIn, pCorner, colorHex, true, 0.95);
+      addLine3D(pCorner, pOut, colorHex, true, 0.95);
+      const dotGeom = new THREE.SphereGeometry(pipeR * 0.22, 16, 16);
+      const dotMat = new THREE.MeshBasicMaterial({ color: colorHex });
+      const dotMesh = new THREE.Mesh(dotGeom, dotMat);
+      dotMesh.position.copy(pCorner);
+      threeState.group.add(dotMesh);
+
+      // エルボ出口から外へ伸びる短い接続ダクト（芯 pCorner の延長線上）
+      const pStubEnd = pOut.clone().addScaledVector(uOut, 0.55);
+      addCylinderBetween(pOut, pStubEnd, pipeR * 0.92, stubMat);
+
+      return { pIn, pOut, pCorner, uOut, tangentLen, is90 };
+    }
+
+    function buildThreeScene(r, leftElbow, rightElbow, elbowSummary) {
+      clearThreeGroup();
+      threeState.labels = [];
+
+      const isDark = document.body.classList.contains("dark");
+      const gridColor1 = isDark ? 0x334155 : 0xcbd5e1;
+      const gridColor2 = isDark ? 0x1e293b : 0xe2e8f0;
+      const accentHex = isDark ? 0x60a5fa : 0x0f52ba;
+      const axisHex = isDark ? 0x94a3b8 : 0x475569;
+
+      const floorY = -1.15;
+      const grid = new THREE.GridHelper(9.5, 19, gridColor1, gridColor2);
+      grid.position.y = floorY;
+      threeState.group.add(grid);
+
+      const pipeMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x60a5fa : 0x3b82f6,
+        metalness: 0.62,
+        roughness: 0.26
+      });
+      const stubMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x64748b : 0x94a3b8,
+        metalness: 0.4,
+        roughness: 0.45,
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false
+      });
+
+      const pipeR = Math.max(0.18, Math.min(0.32, (r.dia || 150) / 760));
+      const modeTitle = r.isEmptyInput
+        ? "立体図（芯々基準・未入力）"
+        : r.applySqrt2
+        ? "立体図・芯々基準（45°振り ×1.41）"
+        : r.hasDiag
+        ? "立体図・芯々基準（対角ライン）"
+        : "立体図・芯々基準（直線）";
+      els.title3d.innerHTML = `${escapeHtml(modeTitle)}<span>φ${fmt(r.dia, 0)} ｜ ${escapeHtml(elbowSummary)}（点＝エルボ芯）</span>`;
+
+      const widthHex = isDark ? 0x34d399 : 0x10b981;
+      const heightHex = isDark ? 0xa78bfa : 0x8b5cf6;
+      const cutCls = r.isNegative ? "danger" : "primary";
+
+      if (r.isEmptyInput || (!r.hasDiag && !r.applySqrt2)) {
+        // 未入力 または 45°なしの直線：両端の芯 pL, pR を固定し、控え(1R / 0.4R)を引いた内側を切り出し直管にする
+        const yPipe = 0.2;
+        const pL = new THREE.Vector3(-1.85, yPipe, 0);
+        const pR = new THREE.Vector3(1.85, yPipe, 0);
+        const bendR = Math.min(pipeR * 2.0, 0.58);
+
+        let sL = pL.clone();
+        let sR = pR.clone();
+
+        if (leftElbow) {
+          const dOutL = leftElbow === "90"
+            ? new THREE.Vector3(0, 0, 1)
+            : new THREE.Vector3(-1, 0, 1).normalize();
+          const infoL = addCornerElbow3D(pL, new THREE.Vector3(1, 0, 0), dOutL, leftElbow, pipeR, bendR, stubMat);
+          sL = infoL.pIn;
+          threeState.labels.push({
+            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.35)).add(new THREE.Vector3(0, -0.2, 0)),
+            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoL.is90 ? "elbow90" : "elbow"
+          });
+        }
+        if (rightElbow) {
+          const dOutR = rightElbow === "90"
+            ? new THREE.Vector3(0, 0, -1)
+            : new THREE.Vector3(1, 0, -1).normalize();
+          const infoR = addCornerElbow3D(pR, new THREE.Vector3(-1, 0, 0), dOutR, rightElbow, pipeR, bendR, stubMat);
+          sR = infoR.pIn;
+          threeState.labels.push({
+            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.35)).add(new THREE.Vector3(0, 0.22, 0)),
+            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoR.is90 ? "elbow90" : "elbow"
+          });
+        }
+
+        addLine3D(pL, pR, accentHex, true, 0.5);
+        addCylinderBetween(sL, sR, pipeR, pipeMat);
+        for (let t = 0.25; t <= 0.76; t += 0.25) {
+          const rp = new THREE.Vector3().lerpVectors(sL, sR, t);
+          addFlangeRing(rp, new THREE.Vector3(1, 0, 0), pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+        }
+
+        threeState.labels.push({
+          pos: new THREE.Vector3(0, yPipe + pipeR + 0.45, 0),
+          text: r.isEmptyInput ? "幅(W)・高さ(H)を入力" : `切り出し ${fmt(r.cutLength, 0)} mm`,
+          cls: r.isEmptyInput ? "" : cutCls
+        });
+        threeState.target.set(0, 0.15, 0);
+        return;
+      }
+
+      // 45°エルボあり＋片側のみ入力（幅Wのみ、または高さHのみ）：厳密45°立体の三角形プレート＋幅・高さ・対角(×1.41)をリッチ表示
+      if (r.applySqrt2 && !r.hasDiag) {
+        const isWidthOnly = r.w > 0;
+        const span = 1.95;
+        const horiz90Front = new THREE.Vector3(0, 0, 1);
+
+        let pStart, pCorner, pEnd;
+        if (isWidthOnly) {
+          const y0 = floorY + 0.85;
+          pStart = new THREE.Vector3(-span / 2, y0, span / 2);
+          pCorner = new THREE.Vector3(span / 2, y0, span / 2);
+          pEnd = new THREE.Vector3(span / 2, y0, -span / 2);
+          const pOpp = new THREE.Vector3(-span / 2, y0, -span / 2);
+          // 45°振り三角形＋補助枠
+          addTrianglePlane3D(pStart, pCorner, pEnd, widthHex, isDark ? 0.18 : 0.14);
+          addTrianglePlane3D(pStart, pOpp, pEnd, accentHex, 0.05);
+          addLine3D(pStart, pOpp, axisHex, true, 0.35);
+          addLine3D(pOpp, pEnd, axisHex, true, 0.35);
+          addLine3D(pStart, pCorner, accentHex, false, 0.95);
+          addLine3D(pCorner, pEnd, widthHex, false, 1.0);
+          addLine3D(pStart, pEnd, accentHex, true, 0.9);
+          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.24, widthHex);
+        } else {
+          const y0 = floorY + 0.55;
+          const y1 = y0 + span;
+          pStart = new THREE.Vector3(-span / 2, y0, 0);
+          pCorner = new THREE.Vector3(span / 2, y0, 0);
+          pEnd = new THREE.Vector3(span / 2, y1, 0);
+          const pTopL = new THREE.Vector3(-span / 2, y1, 0);
+          // 45°立ち上がり三角形＋補助枠
+          addTrianglePlane3D(pStart, pCorner, pEnd, heightHex, isDark ? 0.18 : 0.14);
+          addTrianglePlane3D(pStart, pTopL, pEnd, accentHex, 0.05);
+          addLine3D(pStart, pTopL, axisHex, true, 0.35);
+          addLine3D(pTopL, pEnd, axisHex, true, 0.35);
+          addLine3D(pStart, pCorner, accentHex, false, 0.95);
+          addLine3D(pCorner, pEnd, heightHex, false, 1.0);
+          addLine3D(pStart, pEnd, accentHex, true, 0.9);
+          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.24, heightHex);
+        }
+
+        const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
+        const totalLen3D = pStart.distanceTo(pEnd);
+        const sumTanFactor =
+          (leftElbow === "90" ? 1.0 : leftElbow === "45" ? 0.4142 : 0) +
+          (rightElbow === "90" ? 1.0 : rightElbow === "45" ? 0.4142 : 0);
+        const maxBendR = sumTanFactor > 0 ? (totalLen3D * 0.62) / sumTanFactor : pipeR * 2.0;
+        const bendR = Math.min(pipeR * 2.0, maxBendR);
+
+        let sStart = pStart.clone();
+        let sEnd = pEnd.clone();
+
+        if (leftElbow) {
+          const dOutL = leftElbow === "90" ? horiz90Front.clone() : new THREE.Vector3(-1, 0, 0);
+          const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
+          sStart = infoL.pIn;
+          threeState.labels.push({
+            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
+            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoL.is90 ? "elbow90" : "elbow"
+          });
+        }
+        if (rightElbow) {
+          const dOutR = rightElbow === "90" ? horiz90Front.clone().negate() : new THREE.Vector3(1, 0, 0);
+          const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
+          sEnd = infoR.pIn;
+          threeState.labels.push({
+            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.08)),
+            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoR.is90 ? "elbow90" : "elbow"
+          });
+        }
+
+        addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
+        if (sStart.distanceTo(sEnd) > 0.4) {
+          for (let t = 0.25; t <= 0.76; t += 0.25) {
+            const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
+            addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+          }
+        }
+
+        const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
+        threeState.labels.push({
+          pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.46, 0)),
+          text: `切り出し ${fmt(r.cutLength, 0)} mm`,
+          cls: cutCls
+        });
+        threeState.labels.push({
+          pos: midPipe.clone().add(new THREE.Vector3(-0.15, -pipeR - 0.3, 0.1)),
+          text: `対角(×1.41) ${fmt(r.targetLen, 0)} mm`,
+          cls: "accent"
+        });
+        if (isWidthOnly) {
+          threeState.labels.push({
+            pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.36, -0.05, 0.05)),
+            text: `幅 W ${fmt(r.w, 0)} mm`,
+            cls: "dim-w"
+          });
+          threeState.labels.push({
+            pos: pCorner.clone().add(new THREE.Vector3(0.18, 0.36, 0.14)),
+            text: `高さ H 0 mm`,
+            cls: "dim-h"
+          });
+          threeState.target.set(0, pStart.y, 0);
+        } else {
+          threeState.labels.push({
+            pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.42, 0, 0)),
+            text: `高さ H ${fmt(r.h, 0)} mm`,
+            cls: "dim-h"
+          });
+          threeState.labels.push({
+            pos: pStart.clone().lerp(pCorner, 0.5).add(new THREE.Vector3(0, -0.26, 0.18)),
+            text: `幅 W 0 mm`,
+            cls: "dim-w"
+          });
+          threeState.target.set(0, (pStart.y + pEnd.y) / 2, 0);
+        }
+        return;
+      }
+
+      // W・H両方あり＋45°エルボあり（×1.41振り）：リッチ立体ボックス＋面シェーディング＋色分け寸法
+      if (r.applySqrt2) {
+        // 左の芯 A(x0, y0, z0) と 右の芯 G(x1, y1, z1) が幅W・高さH・奥行きDの角に厳密一致！
+        const rawDiag = Math.hypot(r.w, r.h) || 1;
+        const targetDiag3D = 2.15;
+        const dySpan = Math.max(0.45, (r.h / rawDiag) * targetDiag3D);
+        const dzSpan = Math.max(0.45, (r.w / rawDiag) * targetDiag3D);
+        const dxSpan = Math.hypot(dySpan, dzSpan); // 厳密に45.0°になる奥行き
+
+        const x0 = -dxSpan / 2, x1 = dxSpan / 2;
+        const y0 = floorY + 0.55, y1 = y0 + dySpan;
+        const z0 = dzSpan / 2, z1 = -dzSpan / 2;
+
+        // ボックスの8頂点：A=左エルボ芯、G=右エルボ芯
+        const A = new THREE.Vector3(x0, y0, z0);
+        const B = new THREE.Vector3(x1, y0, z0);
+        const C = new THREE.Vector3(x1, y0, z1);
+        const D = new THREE.Vector3(x0, y0, z1);
+        const E = new THREE.Vector3(x0, y1, z0);
+        const F = new THREE.Vector3(x1, y1, z0);
+        const G = new THREE.Vector3(x1, y1, z1);
+        const H = new THREE.Vector3(x0, y1, z1);
+
+        const pStart = A;
+        const pEnd = G;
+        const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
+        const totalLen3D = pStart.distanceTo(pEnd);
+
+        // 控えの合計が直管を潰さない範囲で実比率(1R=2*pipeR)の曲率半径を設定
+        const sumTanFactor =
+          (leftElbow === "90" ? 1.0 : leftElbow === "45" ? 0.4142 : 0) +
+          (rightElbow === "90" ? 1.0 : rightElbow === "45" ? 0.4142 : 0);
+        const maxBendR = sumTanFactor > 0 ? (totalLen3D * 0.62) / sumTanFactor : pipeR * 2.0;
+        const bendR = Math.min(pipeR * 2.0, maxBendR);
+
+        // 立体感を強調する半透明シェーディング面（底面・幅×高さの直角三角形・45°対角スイープ面）
+        const floorGeo = new THREE.PlaneGeometry(dxSpan, dzSpan);
+        const floorMat = new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: isDark ? 0.1 : 0.07, side: THREE.DoubleSide, depthWrite: false });
+        const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.position.set(0, y0, 0);
+        threeState.group.add(floorMesh);
+        addTrianglePlane3D(B, C, G, heightHex, isDark ? 0.16 : 0.11);
+        addTrianglePlane3D(A, B, G, accentHex, isDark ? 0.13 : 0.09);
+
+        // ボックス補助線
+        addLine3D(A, D, axisHex, true, 0.35);
+        addLine3D(D, C, axisHex, true, 0.35);
+        addLine3D(D, H, axisHex, true, 0.35);
+        addLine3D(A, E, axisHex, true, 0.35);
+        addLine3D(E, F, axisHex, true, 0.35);
+        addLine3D(E, H, axisHex, true, 0.35);
+        addLine3D(H, G, axisHex, true, 0.35);
+        addLine3D(F, G, axisHex, true, 0.35);
+        addLine3D(B, F, axisHex, true, 0.35);
+
+        // 色分け強調された4軸：奥行き(A→B)、幅W(B→C)、高さH(C→G)、対角(B→G・A→H)＋直角記号
+        addLine3D(A, B, accentHex, false, 0.95);
+        addLine3D(B, C, widthHex, false, 1.0);
+        addLine3D(C, G, heightHex, false, 1.0);
+        addLine3D(B, G, accentHex, true, 0.95);
+        addLine3D(A, H, accentHex, true, 0.65);
+        addRightAngleMarker3D(B, A, C, 0.2, accentHex);
+        addRightAngleMarker3D(C, B, G, 0.2, heightHex);
+
+        // 90°エルボの出口方向を幅(W＝Z軸)と完全に平行・水平（手前固定: (0, 0, 1)）
+        // （45°エルボの出口＝X軸 (1, 0, 0) に対して厳密に90°直交し、幅Wの辺と完全平行・水平になる）
+        const horiz90Front = new THREE.Vector3(0, 0, 1);
+
+        let sStart = pStart.clone();
+        let sEnd = pEnd.clone();
+
+        // 左エルボ：芯は厳密に A(x0, y0, z0)、直管方向 dIn = +dir
+        if (leftElbow) {
+          const dOutL = leftElbow === "90" ? horiz90Front.clone() : new THREE.Vector3(-1, 0, 0);
+          const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
+          sStart = infoL.pIn;
+          threeState.labels.push({
+            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
+            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoL.is90 ? "elbow90" : "elbow"
+          });
+        }
+
+        // 右エルボ：芯は厳密に G(x1, y1, z1)、直管方向 dIn = -dir
+        if (rightElbow) {
+          const dOutR = rightElbow === "90" ? horiz90Front.clone().negate() : new THREE.Vector3(1, 0, 0);
+          const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
+          sEnd = infoR.pIn;
+          threeState.labels.push({
+            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.08)),
+            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
+            cls: infoR.is90 ? "elbow90" : "elbow"
+          });
+        }
+
+        // 切り出し直管（左の継ぎ目 sStart 〜 右の継ぎ目 sEnd）
+        addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
+        if (sStart.distanceTo(sEnd) > 0.4) {
+          for (let t = 0.25; t <= 0.76; t += 0.25) {
+            const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
+            addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+          }
+        }
+
+        const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
+        threeState.labels.push({
+          pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.45, 0)),
+          text: `切り出し ${fmt(r.cutLength, 0)} mm`,
+          cls: cutCls
+        });
+        threeState.labels.push({
+          pos: B.clone().lerp(G, 0.5).add(new THREE.Vector3(0.14, 0.14, 0.18)),
+          text: `対角 ${fmt(r.diagLen, 0)} mm`,
+          cls: "accent"
+        });
+        threeState.labels.push({
+          pos: A.clone().lerp(B, 0.5).add(new THREE.Vector3(0, -0.22, 0.2)),
+          text: `奥行き ${fmt(r.diagLen, 0)} mm`,
+          cls: "accent"
+        });
+        threeState.labels.push({
+          pos: B.clone().lerp(C, 0.5).add(new THREE.Vector3(0.32, -0.14, 0.1)),
+          text: `幅 W ${fmt(r.w, 0)} mm`,
+          cls: "dim-w"
+        });
+        threeState.labels.push({
+          pos: C.clone().lerp(G, 0.5).add(new THREE.Vector3(0.38, 0, -0.05)),
+          text: `高さ H ${fmt(r.h, 0)} mm`,
+          cls: "dim-h"
+        });
+        threeState.target.set(0, (y0 + y1) / 2, 0);
+        return;
+      }
+
+      // 45°なし＋W・H両方あり（90°エルボ×1〜2 または 0個）：幅W(X) × 高さH(Y) の対角直管
+      const maxDim = Math.max(r.w, r.h, 1);
+      const scale = 2.35 / maxDim;
+      const dxSpan = Math.max(1.8, Math.min(3.2, r.w * scale * 1.2));
+      const dySpan = Math.max(0.85, Math.min(1.9, r.h * scale * 1.1));
+      const x0 = -dxSpan / 2, x1 = dxSpan / 2;
+      const y0 = floorY + 0.65, y1 = y0 + dySpan;
+
+      const pStart = new THREE.Vector3(x0, y0, 0);
+      const pEnd = new THREE.Vector3(x1, y1, 0);
+      const pCorner = new THREE.Vector3(x1, y0, 0);
+      const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
+      const totalLen3D = pStart.distanceTo(pEnd);
+
+      const count90 = (leftElbow ? 1 : 0) + (rightElbow ? 1 : 0);
+      const maxBendR = count90 > 0 ? (totalLen3D * 0.62) / count90 : pipeR * 2.0;
+      const bendR = Math.min(pipeR * 2.0, maxBendR);
+
+      addTrianglePlane3D(pStart, pCorner, pEnd, accentHex, isDark ? 0.12 : 0.08);
+      addLine3D(pStart, pCorner, widthHex, false, 0.95);
+      addLine3D(pCorner, pEnd, heightHex, false, 0.95);
+      addLine3D(pStart, pEnd, accentHex, true, 0.75);
+      addRightAngleMarker3D(pCorner, pStart, pEnd, 0.22, accentHex);
+
+      let sStart = pStart.clone();
+      let sEnd = pEnd.clone();
+
+      if (leftElbow) {
+        const dOutL = new THREE.Vector3(0, 0, 1);
+        const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
+        sStart = infoL.pIn;
+        threeState.labels.push({
+          pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
+          text: `${leftElbow}° (1R)`,
+          cls: "elbow90"
+        });
+      }
+      if (rightElbow) {
+        const dOutR = new THREE.Vector3(0, 0, -1);
+        const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
+        sEnd = infoR.pIn;
+        threeState.labels.push({
+          pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.1)),
+          text: `${rightElbow}° (1R)`,
+          cls: "elbow90"
+        });
+      }
+
+      addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
+      if (sStart.distanceTo(sEnd) > 0.4) {
+        for (let t = 0.25; t <= 0.76; t += 0.25) {
+          const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
+          addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+        }
+      }
+
+      const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
+      threeState.labels.push({
+        pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.45, 0)),
+        text: `切り出し ${fmt(r.cutLength, 0)} mm`,
+        cls: cutCls
+      });
+      threeState.labels.push({
+        pos: midPipe.clone().add(new THREE.Vector3(0.15, -pipeR - 0.3, 0)),
+        text: `対角 ${fmt(r.diagLen, 0)} mm`,
+        cls: "accent"
+      });
+      threeState.labels.push({
+        pos: pStart.clone().lerp(pCorner, 0.5).add(new THREE.Vector3(0, -0.26, 0.1)),
+        text: `幅 W ${fmt(r.w, 0)} mm`,
+        cls: "dim-w"
+      });
+      threeState.labels.push({
+        pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.4, 0, 0)),
+        text: `高さ H ${fmt(r.h, 0)} mm`,
+        cls: "dim-h"
+      });
+      threeState.target.set(0, (y0 + y1) / 2, 0);
+    }
+
+    function renderThreeFrame() {
+      if (!threeState.inited) return;
+      updateThreeCamera();
+      threeState.renderer.render(threeState.scene, threeState.camera);
+
+      // 3D座標→2D画面座標へラベルを投影
+      const w = els.stage3d.clientWidth || 560;
+      const h = els.stage3d.clientHeight || 300;
+      const htmlParts = [];
+      threeState.labels.forEach((item) => {
+        const v = item.pos.clone().project(threeState.camera);
+        if (v.z > 1) return;
+        const x = (v.x * 0.5 + 0.5) * w;
+        const y = (-v.y * 0.5 + 0.5) * h;
+        const clampedX = Math.max(46, Math.min(w - 46, x));
+        const clampedY = Math.max(44, Math.min(h - 18, y));
+        htmlParts.push(
+          `<div class="label-3d ${item.cls}" style="left:${clampedX.toFixed(1)}px;top:${clampedY.toFixed(1)}px;">${escapeHtml(item.text)}</div>`
+        );
+      });
+      els.overlay3d.innerHTML = htmlParts.join("");
+    }
+
+    function renderDiagram(r) {
+      const svg = els.ductDiagram;
+      const elbows = getElbowList(r.e90Count, r.e45Count);
+      const leftElbow = elbows[0] || null;
+      const rightElbow = elbows[1] || null;
+      const elbowSummary =
+        r.totalElbows === 0
+          ? "エルボなし（直管のみ）"
+          : `90°×${r.e90Count} ／ 45°×${r.e45Count}`;
+
+      if (diagramView === "3d") {
+        if (initThree3D()) {
+          svg.style.display = "none";
+          els.stage3d.classList.add("active");
+          resizeThree3D();
+          buildThreeScene(r, leftElbow, rightElbow, elbowSummary);
+          renderThreeFrame();
+          return;
+        }
+        // オフライン等でThree.jsが使えない場合のSVGフォールバック
+        els.stage3d.classList.remove("active");
+        svg.style.display = "block";
+        render3DSideDiagram(r, leftElbow, rightElbow, elbowSummary);
+        return;
+      }
+
+      els.stage3d.classList.remove("active");
+      svg.style.display = "block";
+
+      if (r.isEmptyInput) {
+        const leftSvg = leftElbow ? buildElbowPart(leftElbow, 150, 118, 0, false) : "";
+        const rightSvg = rightElbow ? buildElbowPart(rightElbow, 410, 118, 180, false) : "";
+        const leftLbl = leftElbow
+          ? `<text x="115" y="172" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${leftElbow}°エルボ</text>`
+          : "";
+        const rightLbl = rightElbow
+          ? `<text x="445" y="74" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${rightElbow}°エルボ</text>`
+          : "";
+        svg.innerHTML = `
+          ${leftSvg}
+          ${rightSvg}
+          <rect x="150" y="105" width="260" height="26" rx="2" fill="var(--accent-soft)" stroke="var(--svg-duct)" stroke-width="2" stroke-dasharray="6 4" />
+          ${leftLbl}
+          ${rightLbl}
+          <text x="280" y="46" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="700">幅（W）・高さ（H）を入力すると寸法を表示</text>
+          <text x="280" y="122" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-weight="600">直管（切り出し）</text>
+          <text x="280" y="212" text-anchor="middle" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手）</text>
+        `;
+        return;
+      }
+
+      if (!r.hasDiag) {
+        const x1 = 135;
+        const x2 = 425;
+        const cy = 122;
+        const leftSvg = leftElbow ? buildElbowPart(leftElbow, x1, cy, 0, false) : "";
+        const rightSvg = rightElbow ? buildElbowPart(rightElbow, x2, cy, 180, false) : "";
+        const leftTag = leftElbow
+          ? `<text x="${x1 - 32}" y="${cy + 56}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})</text>`
+          : "";
+        const rightTag = rightElbow
+          ? `<text x="${x2 + 32}" y="${cy - 44}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})</text>`
+          : "";
+
+        svg.innerHTML = `
+          ${leftSvg}
+          ${rightSvg}
+          <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="var(--svg-duct)" fill-opacity="0.22" stroke="var(--svg-duct)" stroke-width="2.2" />
+          <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2" opacity="0.55" />
+
+          <line x1="${x1}" y1="74" x2="${x2}" y2="74" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="${x1}" y1="67" x2="${x1}" y2="81" stroke="var(--accent)" stroke-width="1.5" />
+          <line x1="${x2}" y1="67" x2="${x2}" y2="81" stroke="var(--accent)" stroke-width="1.5" />
+          <text x="280" y="60" text-anchor="middle" fill="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" font-size="14" font-weight="800">切り出し直管: ${fmt(r.cutLength, 0)} mm</text>
+
+          <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">φ${fmt(r.dia, 0)} 直管</text>
+          ${leftTag}
+          ${rightTag}
+          <text x="280" y="214" text-anchor="middle" fill="var(--muted)" font-size="11.5">${r.applySqrt2 ? `${r.w > 0 ? "幅" : "高さ"} ${fmt(r.diagLen, 0)} mm × 1.41 ＝ ${fmt(r.targetLen, 0)} mm` : `直線長 ${fmt(r.targetLen, 0)} mm`} − 控え計 ${fmt(r.elbowDeduct, 0)} mm ｜ ${elbowSummary}</text>
+        `;
+        return;
+      }
+
+      // 2D図（W・H両方あり）：ダクトは常に真横（水平）表記＋両端の半透明エルボ＋幅・高さ・対角寸法
+      const x1 = leftElbow ? 135 : 105;
+      const x2 = rightElbow ? 425 : 455;
+      const cy = 122;
+      const leftSvg = leftElbow ? buildElbowPart(leftElbow, x1, cy, 0, false) : "";
+      const rightSvg = rightElbow ? buildElbowPart(rightElbow, x2, cy, 180, false) : "";
+      const modeLabel = r.applySqrt2
+        ? `45°振り（対角 ${fmt(r.diagLen, 0)} mm × 1.41 ＝ ${fmt(r.targetLen, 0)} mm）`
+        : `対角ライン（対角 ${fmt(r.diagLen, 0)} mm）`;
+
+      const leftTag = leftElbow
+        ? `<text x="${x1 - 32}" y="${cy + 56}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})</text>`
+        : "";
+      const rightTag = rightElbow
+        ? `<text x="${x2 + 32}" y="${cy - 44}" text-anchor="middle" fill="var(--svg-elbow)" font-size="11" font-weight="700">${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})</text>`
+        : "";
+
+      svg.innerHTML = `
+        <!-- 半透明エルボ（使用継ぎ手） -->
+        ${leftSvg}
+        ${rightSvg}
+
+        <!-- 真横（水平）の切り出し直管 -->
+        <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="var(--svg-duct)" fill-opacity="0.22" stroke="var(--svg-duct)" stroke-width="2.2" />
+        <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2" opacity="0.55" />
+        <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">φ${fmt(r.dia, 0)} 直管</text>
+
+        <!-- 切り出し寸法ラインとバッジ -->
+        <line x1="${x1}" y1="88" x2="${x2}" y2="88" stroke="var(--accent)" stroke-width="1.5" />
+        <line x1="${x1}" y1="81" x2="${x1}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
+        <line x1="${x2}" y1="81" x2="${x2}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
+        <rect x="200" y="59" width="160" height="23" rx="11.5" fill="var(--card)" stroke="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" stroke-width="1.3" />
+        <text x="280" y="74.5" text-anchor="middle" fill="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" font-size="12" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
+
+        <!-- 端〜端の基準寸法ライン（対象長） -->
+        <line x1="95" y1="186" x2="465" y2="186" stroke="var(--svg-guide)" stroke-width="1.3" stroke-dasharray="4 3" />
+        <circle cx="95" cy="186" r="3.5" fill="var(--accent)" />
+        <circle cx="465" cy="186" r="3.5" fill="var(--accent)" />
+
+        <!-- 幅・高さ・対角の寸法まとめ -->
+        <text x="280" y="207" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">幅 W = ${fmt(r.w, 0)} mm ／ 高さ H = ${fmt(r.h, 0)} mm ／ 対角 ${fmt(r.diagLen, 0)} mm${r.applySqrt2 ? `（×1.41＝${fmt(r.targetLen, 0)} mm）` : ""}</text>
+
+        ${leftTag}
+        ${rightTag}
+
+        <text x="16" y="22" text-anchor="start" fill="var(--text)" font-size="12" font-weight="800">${modeLabel}</text>
+        <text x="16" y="38" text-anchor="start" fill="var(--muted)" font-size="11">φ${fmt(r.dia, 0)} ｜ ${elbowSummary}（半透明＝使用継ぎ手）</text>
+      `;
+    }
+
+    function calculate() {
+      const dia = parseFloat(els.ductDia.value) || 0;
+      const w = parseFloat(els.ductWidth.value) || 0;
+      const h = parseFloat(els.ductHeight.value) || 0;
+
+      const r90 = dia * 1.0;
+      const r45 = dia * 0.4;
+      els.lblE90.textContent = fmtAuto(r90, 1);
+      els.lblE45.textContent = fmtAuto(r45, 1);
+
+      const isEmptyInput = w === 0 && h === 0;
+      const hasDiag = w > 0 && h > 0;
+      const diagRound = hasDiag && w === h ? Math.round(w * 1.41) : Math.round(Math.hypot(w, h));
+      const applySqrt2 = !isEmptyInput && e45Count > 0;
+      const targetRound = applySqrt2 ? Math.round(diagRound * 1.41) : diagRound;
+      const totalElbows = e90Count + e45Count;
+      const elbowDeductRound = Math.round(e90Count * r90 + e45Count * r45);
+      const cutLength = isEmptyInput ? 0 : targetRound - elbowDeductRound;
+      const cutM = cutLength / 1000;
+
+      const notices = [];
+      if (dia < 0 || w < 0 || h < 0) {
+        notices.push("マイナス値が入力されています。");
+      }
+      if (!isEmptyInput && cutLength < 0) {
+        notices.push("切り出し寸法がマイナスになっています。幅・高さ、またはエルボ個数をご確認ください。");
+      }
+
+      if (notices.length > 0) {
+        els.noticeBox.textContent = notices.join(" / ");
+        els.noticeBox.style.display = "block";
+      } else {
+        els.noticeBox.style.display = "none";
+      }
+
+      const isNegative = !isEmptyInput && cutLength < 0;
+      els.cutLengthOut.textContent = `${fmt(cutLength, 0)} mm`;
+      els.cutMeterOut.textContent = `（${fmt(cutM, 3)} m）`;
+      els.cutLengthOut.classList.toggle("is-negative", isNegative);
+      els.cutMeterOut.classList.toggle("is-negative", isNegative);
+
+      els.bdDiagLabel.textContent = hasDiag ? (w === h ? "対角長 (×1.41)" : "対角長 (三平方)") : (applySqrt2 ? (w > 0 ? "幅 (W)" : "高さ (H)") : "直線長");
+      els.bdDiagVal.textContent = `${fmt(diagRound, 0)} mm`;
+      els.bdTargetLabel.textContent = applySqrt2 ? "対象長 (×1.41)" : "対象長";
+      els.bdTargetVal.textContent = `${fmt(targetRound, 0)} mm`;
+      els.bdElbowVal.textContent = `- ${fmt(elbowDeductRound, 0)} mm`;
+
+      const deductDetail = `控え計 ${fmt(elbowDeductRound, 0)} mm`;
+      if (isEmptyInput) {
+        els.detailOut.textContent = `幅（W）または高さ（H）を入力してください（現在の控え計 ${fmt(elbowDeductRound, 0)} mm）`;
+      } else if (hasDiag && applySqrt2) {
+        els.detailOut.textContent =
+          `${fmt(cutM, 3)} m ｜ 対角長 ${fmt(diagRound, 0)} mm（×1.41＝${fmt(targetRound, 0)} mm） − ${deductDetail}`;
+      } else if (hasDiag) {
+        els.detailOut.textContent =
+          `${fmt(cutM, 3)} m ｜ 対角長 ${fmt(diagRound, 0)} mm − ${deductDetail}`;
+      } else if (applySqrt2) {
+        const singleLbl = w > 0 ? `幅 ${fmt(w, 0)} mm` : `高さ ${fmt(h, 0)} mm`;
+        els.detailOut.textContent =
+          `${fmt(cutM, 3)} m ｜ ${singleLbl}（×1.41＝${fmt(targetRound, 0)} mm） − ${deductDetail}`;
+      } else {
+        els.detailOut.textContent =
+          `${fmt(cutM, 3)} m ｜ 直線長 ${fmt(targetRound, 0)} mm − ${deductDetail}`;
+      }
+
+      const result = {
+        dia,
+        w,
+        h,
+        isEmptyInput,
+        hasDiag,
+        applySqrt2,
+        diagLen: diagRound,
+        targetLen: targetRound,
+        e90Count,
+        e45Count,
+        totalElbows,
+        elbowDeduct: elbowDeductRound,
+        cutLength,
+        cutM,
+        isNegative
+      };
+
+      syncFieldSliders(dia, w, h);
+      renderDiagram(result);
+      syncModalUI(result);
+      saveState();
+      return result;
+    }
+
+    function renderHistory() {
+      if (historyItems.length === 0) {
+        els.historyList.innerHTML =
+          '<li class="history-meta">まだ履歴はありません。「履歴に保存」を押すとここに残ります。</li>';
+        return;
+      }
+
+      els.historyList.innerHTML = historyItems
+        .map((item, idx) => {
+          const memoHtml = item.memo
+            ? `<span class="history-tag">${escapeHtml(item.memo)}</span>`
+            : "";
+          const lenDesc = item.hasDiag
+            ? `対角${fmt(item.diagLen, 0)}mm${item.applySqrt2 ? "×1.41" : ""}`
+            : item.applySqrt2
+            ? `${item.w > 0 ? "幅" : "高"}${fmt(item.diagLen, 0)}mm×1.41`
+            : `直線${fmt(item.targetLen, 0)}mm`;
+          return `
+          <li class="history-item">
+            <div class="history-main" data-action="load" data-idx="${idx}" title="タップしてこの条件を読み込む">
+              <div class="history-title-row">
+                <strong class="${item.cutLength < 0 ? "is-negative" : ""}">切り出し ${fmt(item.cutLength, 0)} mm</strong>（${fmt(item.cutM, 3)} m）
+                ${memoHtml}
+              </div>
+              <div class="history-meta">φ${fmt(item.dia, 0)} / 幅${fmt(item.w, 0)}×高${fmt(item.h, 0)}（${lenDesc}） / 90°×${item.e90Count}・45°×${item.e45Count}</div>
+            </div>
+            <div class="history-actions">
+              <button type="button" class="btn btn-sm" data-action="load" data-idx="${idx}">呼出</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="keepOnly" data-idx="${idx}">他を削除</button>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="delete" data-idx="${idx}">削除</button>
+            </div>
+          </li>
+        `;
+        })
+        .join("");
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyText(text, successMsg) {
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      } catch {
+        try {
+          copied = fallbackCopy(text);
+        } catch {
+          copied = false;
+        }
+      }
+      showToast(copied ? successMsg : "コピーに失敗しました");
+      return copied;
+    }
+
+    function updateElbowButtons() {
+      els.e90Btns.forEach((b) => {
+        const v = Number(b.dataset.val);
+        b.classList.toggle("active", v === e90Count);
+        b.disabled = v + e45Count > 2;
+      });
+      els.e45Btns.forEach((b) => {
+        const v = Number(b.dataset.val);
+        b.classList.toggle("active", v === e45Count);
+        b.disabled = v + e90Count > 2;
+      });
+    }
+
+    els.e90Btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = Number(btn.dataset.val);
+        if (v + e45Count > 2) return;
+        e90Count = v;
+        updateElbowButtons();
+        calculate();
+      });
+    });
+
+    els.e45Btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const v = Number(btn.dataset.val);
+        if (v + e90Count > 2) return;
+        e45Count = v;
+        updateElbowButtons();
+        calculate();
+      });
+    });
+
+    els.diaSlider.addEventListener("input", () => {
+      els.ductDia.value = String(snap25(els.diaSlider.value));
+      calculate();
+    });
+
+    els.widthSlider.addEventListener("input", () => {
+      els.ductWidth.value = String(snap5(els.widthSlider.value));
+      calculate();
+    });
+
+    els.heightSlider.addEventListener("input", () => {
+      els.ductHeight.value = String(snap5(els.heightSlider.value));
+      calculate();
+    });
+
+    [els.ductDia, els.ductWidth, els.ductHeight].forEach((input) => {
+      input.addEventListener("input", calculate);
+    });
+
+    els.copyBtn.addEventListener("click", async () => {
+      const r = calculate();
+      const memo = els.memoInput.value.trim();
+      const lines = [];
+      if (memo) lines.push(`メモ: ${memo}`);
+      lines.push(
+        `ダクト径: φ${fmt(r.dia, 0)} mm`,
+        `幅×高さ: ${fmt(r.w, 0)} × ${fmt(r.h, 0)} mm（対角長: ${fmt(r.diagLen, 0)} mm）`,
+        `計算対象長さ: ${fmt(r.targetLen, 0)} mm（${r.hasDiag ? (r.applySqrt2 ? "対角長×1.41 / 45°エルボ" : "対角長そのまま") : (r.applySqrt2 ? `${r.w > 0 ? "幅" : "高さ"}×1.41 / 45°エルボ` : "直線")}）`,
+        `エルボ: 90°×${r.e90Count} / 45°×${r.e45Count}（控え計: ${fmt(r.elbowDeduct, 0)} mm）`,
+        `切り出し寸法: ${fmt(r.cutLength, 0)} mm（${fmt(r.cutM, 3)} m）`
+      );
+      await copyText(lines.join("\n"), "詳細をコピーしました");
+    });
+
+    els.copyShortBtn.addEventListener("click", async () => {
+      const r = calculate();
+      const memo = els.memoInput.value.trim();
+      const shortText = memo
+        ? `${memo}：φ${fmt(r.dia, 0)} 切り出し ${fmt(r.cutLength, 0)} mm`
+        : `φ${fmt(r.dia, 0)} 切り出し ${fmt(r.cutLength, 0)} mm`;
+      await copyText(shortText, "寸法をコピーしました");
+    });
+
+    els.saveHistoryBtn.addEventListener("click", () => {
+      const r = calculate();
+      const memo = els.memoInput.value.trim();
+      historyItems.unshift({ ...r, memo });
+      if (historyItems.length > MAX_HISTORY) historyItems.pop();
+      renderHistory();
+      saveState();
+      showToast("履歴に保存しました");
+    });
+
+    els.historyList.addEventListener("click", (e) => {
+      const target = e.target.closest("[data-action]");
+      if (!target) return;
+      const action = target.dataset.action;
+      const idx = Number(target.dataset.idx);
+      const item = historyItems[idx];
+      if (!item) return;
+
+      if (action === "load") {
+        els.ductDia.value = String(item.dia);
+        els.ductWidth.value = String(item.w);
+        els.ductHeight.value = String(item.h);
+        els.memoInput.value = item.memo || "";
+        e90Count = item.e90Count;
+        e45Count = item.e45Count;
+        updateElbowButtons();
+        calculate();
+        showToast("履歴から条件を呼び出しました");
+      } else if (action === "keepOnly") {
+        if (historyItems.length <= 1) {
+          showToast("他の履歴はありません");
+          return;
+        }
+        historyItems = [item];
+        renderHistory();
+        saveState();
+        showToast("この履歴以外を削除しました");
+      } else if (action === "delete") {
+        historyItems.splice(idx, 1);
+        renderHistory();
+        saveState();
+        showToast("履歴を削除しました");
+      }
+    });
+
+    els.keepLatestBtn.addEventListener("click", () => {
+      if (historyItems.length <= 1) {
+        showToast(historyItems.length === 0 ? "履歴がありません" : "他の履歴はありません");
+        return;
+      }
+      historyItems = [historyItems[0]];
+      renderHistory();
+      saveState();
+      showToast("最新の履歴以外を削除しました");
+    });
+
+    els.clearHistoryBtn.addEventListener("click", () => {
+      if (historyItems.length === 0) return;
+      historyItems = [];
+      renderHistory();
+      saveState();
+      showToast("履歴を全消去しました");
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      els.ductDia.value = "150";
+      els.ductWidth.value = "0";
+      els.ductHeight.value = "0";
+      els.memoInput.value = "";
+      e90Count = 0;
+      e45Count = 2;
+      updateElbowButtons();
+      calculate();
+      showToast("初期値に戻しました");
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      els.themeToggle.textContent = document.body.classList.contains("dark")
+        ? "ライト切替"
+        : "ダーク切替";
+      calculate();
+    });
+
+    function snap5(val) {
+      const n = Number(val) || 0;
+      return Math.max(0, Math.round(n / 5) * 5);
+    }
+
+    function syncModalUI(r) {
+      if (!els.whModal) return;
+      els.modalValW.textContent = `${fmt(r.w, 0)} mm`;
+      els.modalValH.textContent = `${fmt(r.h, 0)} mm`;
+      els.modalCutPreview.textContent = `${fmt(r.cutLength, 0)} mm`;
+      els.modalCutPreview.classList.toggle("is-negative", !!r.isNegative);
+      const maxW = Math.max(2000, Math.ceil(r.w / 500) * 500);
+      const maxH = Math.max(2000, Math.ceil(r.h / 500) * 500);
+      els.sliderW.max = String(maxW);
+      els.sliderH.max = String(maxH);
+      els.sliderW.value = String(snap5(r.w));
+      els.sliderH.value = String(snap5(r.h));
+    }
+
+    function openWhModal(focusTarget) {
+      modalSnapshot = { w: els.ductWidth.value, h: els.ductHeight.value };
+      els.adjBlockW.classList.toggle("focused", focusTarget === "w");
+      els.adjBlockH.classList.toggle("focused", focusTarget === "h");
+      const r = calculate();
+      syncModalUI(r);
+      els.whModal.classList.add("open");
+    }
+
+    function closeWhModal() {
+      els.whModal.classList.remove("open");
+    }
+
+    els.openAdjWBtn.addEventListener("click", () => openWhModal("w"));
+    els.openAdjHBtn.addEventListener("click", () => openWhModal("h"));
+    els.closeModalBtn.addEventListener("click", closeWhModal);
+    els.modalDoneBtn.addEventListener("click", closeWhModal);
+
+    els.whModal.addEventListener("click", (e) => {
+      if (e.target === els.whModal) closeWhModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && els.whModal.classList.contains("open")) {
+        closeWhModal();
+      }
+    });
+
+    els.sliderW.addEventListener("input", () => {
+      els.ductWidth.value = String(snap5(els.sliderW.value));
+      els.adjBlockW.classList.add("focused");
+      els.adjBlockH.classList.remove("focused");
+      calculate();
+    });
+
+    els.sliderH.addEventListener("input", () => {
+      els.ductHeight.value = String(snap5(els.sliderH.value));
+      els.adjBlockH.classList.add("focused");
+      els.adjBlockW.classList.remove("focused");
+      calculate();
+    });
+
+    els.whModal.querySelectorAll("[data-delta]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const grid = btn.closest("[data-target]");
+        if (!grid) return;
+        const target = grid.dataset.target;
+        const delta = Number(btn.dataset.delta);
+        const inputEl = target === "w" ? els.ductWidth : els.ductHeight;
+        const next = Math.max(0, snap5((parseFloat(inputEl.value) || 0) + delta));
+        inputEl.value = String(next);
+        els.adjBlockW.classList.toggle("focused", target === "w");
+        els.adjBlockH.classList.toggle("focused", target === "h");
+        calculate();
+      });
+    });
+
+    els.whModal.querySelectorAll("[data-zero]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.zero;
+        const inputEl = target === "w" ? els.ductWidth : els.ductHeight;
+        inputEl.value = "0";
+        els.adjBlockW.classList.toggle("focused", target === "w");
+        els.adjBlockH.classList.toggle("focused", target === "h");
+        calculate();
+      });
+    });
+
+    els.modalSwapBtn.addEventListener("click", () => {
+      const tmp = els.ductWidth.value;
+      els.ductWidth.value = els.ductHeight.value;
+      els.ductHeight.value = tmp;
+      calculate();
+    });
+
+    els.modalRevertBtn.addEventListener("click", () => {
+      els.ductWidth.value = modalSnapshot.w;
+      els.ductHeight.value = modalSnapshot.h;
+      calculate();
+      showToast("調整前の値に戻しました");
+    });
+
+    function updateViewButtons() {
+      els.viewBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.view === diagramView);
+      });
+    }
+
+    els.viewBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        diagramView = btn.dataset.view === "3d" ? "3d" : "2d";
+        updateViewButtons();
+        calculate();
+      });
+    });
+
+    loadState();
+    updateViewButtons();
+    updateElbowButtons();
+    renderHistory();
+    calculate();
+  </script>
+</body>
+</html>
