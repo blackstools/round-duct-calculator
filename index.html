@@ -26,10 +26,6 @@
       --svg-elbow: #0f52ba;
       --svg-guide: #94a3b8;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --clock-on: #8a96a6;
-      --clock-off: rgba(138, 150, 166, 0.16);
-      --clock-bg: rgba(148, 163, 184, 0.09);
-      --clock-border: rgba(148, 163, 184, 0.28);
     }
 
     body.dark {
@@ -52,10 +48,6 @@
       --svg-elbow: #93c5fd;
       --svg-guide: #64748b;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
-      --clock-on: #94a3b8;
-      --clock-off: rgba(148, 163, 184, 0.14);
-      --clock-bg: rgba(148, 163, 184, 0.08);
-      --clock-border: rgba(148, 163, 184, 0.22);
     }
 
     * {
@@ -74,7 +66,7 @@
     }
 
     .container {
-      max-width: 680px;
+      max-width: 760px;
       margin: 0 auto;
     }
 
@@ -1191,21 +1183,516 @@
         justify-content: flex-end;
       }
     }
+
+    /* === テーマ切替ピル === */
+    .theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+
+    .theme-pill {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      min-height: 26px;
+      border-radius: 999px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    .theme-pill:hover {
+      color: var(--text);
+      background: var(--chip-bg);
+    }
+
+    .theme-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 82, 186, 0.28);
+    }
+
+    @media (max-width: 560px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .theme-switcher {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .theme-pill {
+        flex: 1;
+        text-align: center;
+        padding: 4px 4px;
+        font-size: 0.68rem;
+      }
+    }
+
+    /* =========================================================
+       THEME 1: ネオン (Cyber Luxury Neon Glass)
+       ========================================================= */
+    body.theme-neon {
+      --bg: #050714;
+      --card: rgba(11, 16, 36, 0.84);
+      --text: #eef7ff;
+      --muted: #8ea9cc;
+      --border: rgba(0, 240, 255, 0.34);
+      --accent: #00e5ff;
+      --accent-hover: #5cf2ff;
+      --accent-soft: rgba(0, 229, 255, 0.18);
+      --result-bg: rgba(8, 20, 48, 0.92);
+      --chip-bg: rgba(18, 28, 62, 0.88);
+      --chip-hover: rgba(28, 44, 92, 0.95);
+      --danger-bg: rgba(54, 10, 30, 0.88);
+      --danger-border: rgba(255, 42, 133, 0.72);
+      --danger-text: #ff77b7;
+      --svg-bg: #070d20;
+      --svg-duct: #00e5ff;
+      --svg-elbow: #ff38b8;
+      --svg-guide: #6379a6;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.62), 0 0 18px rgba(0, 229, 255, 0.12);
+      background-color: #050714;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(0, 229, 255, 0.20), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(255, 0, 170, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.22), transparent 50%),
+        linear-gradient(rgba(0, 229, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px, 26px 26px;
+      background-attachment: fixed;
+    }
+
+    body.theme-neon .header h1 {
+      background: linear-gradient(90deg, #5ef6ff 0%, #c084fc 52%, #ff4fd8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.42));
+    }
+
+    body.theme-neon .theme-switcher {
+      background: rgba(9, 14, 34, 0.88);
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+    }
+
+    body.theme-neon .theme-pill.active {
+      background: linear-gradient(135deg, #00e5ff 0%, #a855f7 55%, #ff2eb6 100%);
+      color: #050714;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+    }
+
+    body.theme-neon .card {
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 229, 255, 0.34);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.58), 0 0 16px rgba(0, 229, 255, 0.12), inset 0 1px 0 rgba(120, 245, 255, 0.16);
+    }
+
+    body.theme-neon .result-box,
+    body.theme-neon .result-card {
+      background: linear-gradient(135deg, rgba(6, 22, 52, 0.94) 0%, rgba(28, 12, 54, 0.92) 100%);
+      border-color: rgba(0, 229, 255, 0.52);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    body.theme-neon .result-value {
+      color: #67f8ff;
+      text-shadow: 0 0 16px rgba(0, 229, 255, 0.62);
+    }
+
+    body.theme-neon .result-value.is-negative,
+    body.theme-neon .result-meter.is-negative,
+    body.theme-neon .modal-preview .val.is-negative,
+    body.theme-neon .history-title-row strong.is-negative {
+      color: #ff66b2;
+      text-shadow: 0 0 14px rgba(255, 42, 133, 0.55);
+    }
+
+    body.theme-neon .count-btn.active,
+    body.theme-neon .chip.active,
+    body.theme-neon .btn-primary,
+    body.theme-neon .seg-btn.active,
+    body.theme-neon .tab-btn.active {
+      background: linear-gradient(135deg, #00d9ff 0%, #8b5cf6 100%);
+      border-color: #67f8ff;
+      color: #040814;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.45);
+    }
+
+    body.theme-neon .input-wrap {
+      background: rgba(5, 10, 26, 0.85);
+      border-color: rgba(0, 229, 255, 0.30);
+    }
+
+    body.theme-neon .input-wrap:focus-within {
+      border-color: #00e5ff;
+      box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.22), 0 0 14px rgba(0, 229, 255, 0.30);
+    }
+
+    body.theme-neon .label-3d {
+      background: rgba(8, 14, 34, 0.94);
+    }
+    body.theme-neon .label-3d.primary {
+      background: linear-gradient(135deg, #00d9ff, #7c3aed);
+      color: #ffffff;
+      border-color: #67f8ff;
+    }
+    body.theme-neon .label-3d.danger {
+      background: #e11d74;
+      border-color: #ff5ca8;
+    }
+    body.theme-neon .label-3d.dim-w { color: #34f5c5; border-color: #10b981; }
+    body.theme-neon .label-3d.dim-h { color: #c084fc; border-color: #a855f7; }
+    body.theme-neon .label-3d.elbow90 { color: #fde047; border-color: #facc15; }
+
+    /* =========================================================
+       THEME 2: ヒョウ柄 (Haute Couture Champagne Gold & Leopard Luxe)
+       ========================================================= */
+    body.theme-leopard {
+      --bg: #a97436;
+      --card: rgba(22, 15, 10, 0.90);
+      --text: #fff7e6;
+      --muted: #d6ba8a;
+      --border: rgba(226, 181, 95, 0.52);
+      --accent: #e4b450;
+      --accent-hover: #f5cc72;
+      --accent-soft: rgba(228, 180, 80, 0.22);
+      --result-bg: rgba(34, 23, 13, 0.95);
+      --chip-bg: rgba(44, 30, 18, 0.92);
+      --chip-hover: rgba(64, 44, 24, 0.96);
+      --danger-bg: rgba(62, 16, 18, 0.92);
+      --danger-border: rgba(248, 113, 113, 0.72);
+      --danger-text: #fca5a5;
+      --svg-bg: #17100a;
+      --svg-duct: #f0c25e;
+      --svg-elbow: #ffdf8e;
+      --svg-guide: #9e8258;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 229, 168, 0.22);
+      background-color: #b57f3d;
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 224, 150, 0.22), transparent 60%),
+        linear-gradient(180deg, rgba(18, 11, 5, 0.22), rgba(12, 7, 3, 0.42)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Crect width='140' height='140' fill='%23c48e47'/%3E%3Cg opacity='0.94'%3E%3Cpath d='M18,22 C12,13 24,6 34,11 C43,15 44,29 35,35 C27,40 14,34 18,22 Z' fill='%231b1109'/%3E%3Cellipse cx='28' cy='23' rx='7' ry='5.5' transform='rotate(-15 28 23)' fill='%238c541f'/%3E%3Cpath d='M84,18 C79,8 95,4 106,12 C115,19 112,33 101,37 C91,41 80,32 84,18 Z' fill='%231b1109'/%3E%3Cellipse cx='96' cy='22' rx='8' ry='6' transform='rotate(18 96 22)' fill='%23945a22'/%3E%3Cpath d='M52,58 C46,48 61,42 72,49 C82,56 79,71 68,75 C57,79 47,70 52,58 Z' fill='%231b1109'/%3E%3Cellipse cx='64' cy='61' rx='8' ry='6' transform='rotate(-10 64 61)' fill='%238a521d'/%3E%3Cpath d='M116,66 C110,57 123,51 132,57 C139,62 138,76 128,80 C119,83 111,76 116,66 Z' fill='%231b1109'/%3E%3Cellipse cx='125' cy='68' rx='6.5' ry='5' fill='%238f5620'/%3E%3Cpath d='M12,86 C7,76 21,71 31,78 C40,84 37,99 26,102 C16,105 8,96 12,86 Z' fill='%231b1109'/%3E%3Cellipse cx='23' cy='89' rx='7.5' ry='5.5' transform='rotate(12 23 89)' fill='%238e551f'/%3E%3Cpath d='M86,102 C80,92 95,86 106,93 C116,100 113,115 101,119 C91,122 81,113 86,102 Z' fill='%231b1109'/%3E%3Cellipse cx='98' cy='105' rx='8' ry='6' transform='rotate(-18 98 105)' fill='%23935921'/%3E%3Cpath d='M44,118 C40,110 52,106 60,112 C67,117 65,128 56,131 C48,133 41,126 44,118 Z' fill='%231b1109'/%3E%3Cellipse cx='54' cy='120' rx='6' ry='4.5' fill='%2388501c'/%3E%3Ccircle cx='58' cy='24' r='4.2' fill='%231b1109'/%3E%3Ccircle cx='126' cy='26' r='3.6' fill='%231b1109'/%3E%3Ccircle cx='16' cy='54' r='4.0' fill='%231b1109'/%3E%3Ccircle cx='92' cy='64' r='4.4' fill='%231b1109'/%3E%3Ccircle cx='54' cy='92' r='3.5' fill='%231b1109'/%3E%3Ccircle cx='124' cy='116' r='4.2' fill='%231b1109'/%3E%3Ccircle cx='16' cy='126' r='3.8' fill='%231b1109'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 100% 100%, 140px 140px;
+      background-attachment: fixed;
+    }
+
+    body.theme-leopard .header h1 {
+      background: linear-gradient(180deg, #fff5d6 0%, #f0c25e 52%, #b98224 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.85));
+    }
+
+    body.theme-leopard .theme-switcher {
+      background: rgba(18, 12, 7, 0.90);
+      border-color: rgba(226, 181, 95, 0.60);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 229, 168, 0.25);
+      backdrop-filter: blur(8px);
+    }
+
+    body.theme-leopard .theme-pill.active {
+      background: linear-gradient(135deg, #fbe29b 0%, #d89f38 60%, #a97319 100%);
+      color: #1c1208;
+      box-shadow: 0 2px 10px rgba(228, 180, 80, 0.45);
+    }
+
+    body.theme-leopard .card {
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(226, 181, 95, 0.52);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 229, 168, 0.24);
+    }
+
+    body.theme-leopard .result-box,
+    body.theme-leopard .result-card {
+      background: linear-gradient(135deg, rgba(38, 25, 13, 0.96) 0%, rgba(20, 13, 7, 0.96) 100%);
+      border-color: rgba(240, 194, 94, 0.72);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 232, 174, 0.30);
+    }
+
+    body.theme-leopard .result-value {
+      color: #ffe08a;
+      text-shadow: 0 2px 12px rgba(228, 180, 80, 0.42);
+    }
+
+    body.theme-leopard .result-value.is-negative,
+    body.theme-leopard .result-meter.is-negative,
+    body.theme-leopard .modal-preview .val.is-negative,
+    body.theme-leopard .history-title-row strong.is-negative {
+      color: #fca5a5;
+    }
+
+    body.theme-leopard .count-btn.active,
+    body.theme-leopard .chip.active,
+    body.theme-leopard .btn-primary,
+    body.theme-leopard .seg-btn.active,
+    body.theme-leopard .tab-btn.active {
+      background: linear-gradient(135deg, #fbe29b 0%, #d49b35 55%, #aa741a 100%);
+      border-color: #ffe8a3;
+      color: #1c1208;
+      box-shadow: 0 3px 12px rgba(228, 180, 80, 0.35);
+    }
+
+    body.theme-leopard .input-wrap {
+      background: rgba(14, 9, 5, 0.85);
+      border-color: rgba(226, 181, 95, 0.42);
+    }
+
+    body.theme-leopard .input-wrap:focus-within {
+      border-color: #f3c869;
+      box-shadow: 0 0 0 3px rgba(228, 180, 80, 0.25);
+    }
+
+    body.theme-leopard .label-3d {
+      background: rgba(24, 16, 10, 0.94);
+    }
+    body.theme-leopard .label-3d.primary {
+      background: linear-gradient(135deg, #f0c25e, #b98020);
+      color: #1a1007;
+      border-color: #ffe59e;
+    }
+    body.theme-leopard .label-3d.danger {
+      background: #dc2626;
+      border-color: #f87171;
+    }
+    body.theme-leopard .label-3d.dim-w { color: #5eead4; border-color: #14b8a6; }
+    body.theme-leopard .label-3d.dim-h { color: #d8b4fe; border-color: #a855f7; }
+    body.theme-leopard .label-3d.elbow90 { color: #fde047; border-color: #eab308; }
+
+    /* =========================================================
+       THEME 3: 木目調 (Bespoke Walnut & Brushed Brass Craft)
+       ========================================================= */
+    body.theme-wood {
+      --bg: #6b4226;
+      --card: rgba(252, 247, 238, 0.94);
+      --text: #2c1a0e;
+      --muted: #6f523a;
+      --border: #c9a780;
+      --accent: #8f4f18;
+      --accent-hover: #713c0e;
+      --accent-soft: rgba(143, 79, 24, 0.16);
+      --result-bg: #faf0dc;
+      --chip-bg: #f3e6cf;
+      --chip-hover: #e7d4b3;
+      --danger-bg: #fff1f0;
+      --danger-border: #e5989b;
+      --danger-text: #a4161a;
+      --svg-bg: #fcf8f0;
+      --svg-duct: #8f4f18;
+      --svg-elbow: #5e310d;
+      --svg-guide: #9a7d62;
+      --shadow: 0 8px 24px rgba(34, 17, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      background-color: #6b4226;
+      background-image:
+        linear-gradient(180deg, rgba(255, 236, 204, 0.10), rgba(28, 13, 4, 0.28)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cdefs%3E%3ClinearGradient id='w' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%236c4223'/%3E%3Cstop offset='25%25' stop-color='%23815330'/%3E%3Cstop offset='50%25' stop-color='%23653d1f'/%3E%3Cstop offset='78%25' stop-color='%238a5b35'/%3E%3Cstop offset='100%25' stop-color='%236c4223'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='240' height='240' fill='url(%23w)'/%3E%3Cg fill='none' stroke-linecap='round' opacity='0.34'%3E%3Cpath d='M0,18 Q60,12 120,20 T240,18' stroke='%233b1f0d' stroke-width='2.2'/%3E%3Cpath d='M0,38 Q75,44 145,35 T240,38' stroke='%23a67448' stroke-width='1.5'/%3E%3Cpath d='M0,58 Q55,50 115,61 T240,58' stroke='%233e210e' stroke-width='2.6'/%3E%3Cpath d='M0,82 Q80,90 160,78 T240,82' stroke='%23472611' stroke-width='1.8'/%3E%3Cpath d='M0,104 Q60,96 125,108 T240,104' stroke='%23b58252' stroke-width='1.4'/%3E%3Cpath d='M0,126 Q70,136 140,122 T240,126' stroke='%23391e0c' stroke-width='2.8'/%3E%3Cpath d='M0,152 Q50,144 120,156 T240,152' stroke='%234c2912' stroke-width='1.8'/%3E%3Cpath d='M0,174 Q85,182 155,170 T240,174' stroke='%23ad794c' stroke-width='1.5'/%3E%3Cpath d='M0,196 Q60,188 130,200 T240,196' stroke='%233d200d' stroke-width='2.4'/%3E%3Cpath d='M0,222 Q75,228 150,218 T240,222' stroke='%234b2812' stroke-width='2.0'/%3E%3C/g%3E%3Cg fill='none' stroke='%23361c0b' opacity='0.22'%3E%3Cellipse cx='120' cy='126' rx='36' ry='9' stroke-width='1.4'/%3E%3Cellipse cx='120' cy='126' rx='20' ry='4.5' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 100% 100%, 240px 240px;
+      background-attachment: fixed;
+    }
+
+    body.theme-wood .header h1 {
+      color: #fff6e6;
+      text-shadow: 0 2px 6px rgba(32, 15, 4, 0.72);
+    }
+
+    body.theme-wood .theme-switcher {
+      background: rgba(252, 246, 236, 0.94);
+      border-color: #c59b6d;
+      box-shadow: 0 4px 14px rgba(32, 15, 4, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body.theme-wood .theme-pill.active {
+      background: linear-gradient(135deg, #a86222 0%, #743d0e 100%);
+      color: #fffaf0;
+      box-shadow: 0 2px 8px rgba(96, 48, 12, 0.38);
+    }
+
+    body.theme-wood .card {
+      border: 1px solid #c9a780;
+      box-shadow: 0 8px 24px rgba(34, 17, 6, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body.theme-wood .result-box,
+    body.theme-wood .result-card {
+      background: linear-gradient(135deg, #fffaf0 0%, #f5e5c8 100%);
+      border: 1px solid #c58f48;
+      box-shadow: 0 4px 14px rgba(105, 58, 16, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    body.theme-wood .result-value {
+      color: #6b360b;
+    }
+
+    body.theme-wood .count-btn.active,
+    body.theme-wood .chip.active,
+    body.theme-wood .btn-primary,
+    body.theme-wood .seg-btn.active,
+    body.theme-wood .tab-btn.active {
+      background: linear-gradient(135deg, #a86222 0%, #743d0e 100%);
+      border-color: #743d0e;
+      color: #fffaf0;
+      box-shadow: 0 2px 8px rgba(100, 50, 12, 0.30);
+    }
+
+    body.theme-wood .input-wrap {
+      background: #fffdf9;
+      border-color: #cbb08f;
+    }
+
+    body.theme-wood .input-wrap:focus-within {
+      border-color: #8f4f18;
+      box-shadow: 0 0 0 3px rgba(143, 79, 24, 0.18);
+    }
+
+
+    /* === 数値入力・数値表示枠のワイド化 === */
+    .label-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .field label .adj-trigger {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 2px 9px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.3;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+    }
+
+    .input-wrap-num {
+      width: 100%;
+      min-height: 44px;
+    }
+
+    .input-wrap-num input[type="number"] {
+      flex: 1 1 auto;
+      width: 100%;
+      min-width: 0;
+      padding: 9px 12px;
+      font-size: 1.18rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+
+    .input-wrap-num input[type="number"]::-webkit-outer-spin-button,
+    .input-wrap-num input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .input-wrap-num .unit {
+      padding: 0 9px;
+      font-size: 0.74rem;
+      flex-shrink: 0;
+    }
+
+    .result-top > div {
+      width: 100%;
+    }
+
+    .result-value-row {
+      width: 100%;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      margin: 4px 0 8px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .result-value {
+      font-size: 2.05rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .result-meter {
+      font-size: 1.02rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .breakdown-grid {
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .breakdown-item {
+      padding: 7px 10px;
+    }
+
+    .breakdown-item .k {
+      font-size: 0.69rem;
+    }
+
+    .breakdown-item .v {
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 560px) {
+      .grid-2 {
+        gap: 6px;
+      }
+      .input-wrap-num input[type="number"] {
+        padding: 8px 10px;
+        font-size: 1.12rem;
+      }
+      .result-value-row {
+        padding: 8px 12px;
+      }
+      .result-value {
+        font-size: 1.85rem;
+      }
+      .breakdown-item {
+        padding: 6px 7px;
+      }
+      .breakdown-item .v {
+        font-size: 0.88rem;
+      }
+    }
+
   </style>
 </head>
 <body>
   <div class="container">
     <div class="header">
-      <div>
-        <h1>丸ダクト 切り出し計算ツール</h1>
-        <p>対角長（45°のみ時は×1.41／90°＋45°時は対角長）からエルボ控え（90°＝1R／45°＝0.4R）を差し引き</p>
-      </div>
-      <div class="header-right">
-        <div class="eva-clock" id="evaClock" aria-label="現在時刻">
-          <div class="eva-clock-meta"><span>TIME</span><span>NOW</span></div>
-          <svg id="evaClockSvg" viewBox="0 0 156 32" role="img" aria-label="デジタル時計"></svg>
-        </div>
-        <button type="button" class="btn" id="themeToggle">ダーク切替</button>
+      <h1>丸ダクト 切り出し計算ツール</h1>
+      <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="UIテーマ切替">
+        <button type="button" class="theme-pill active" data-theme="standard">標準</button>
+        <button type="button" class="theme-pill" data-theme="neon">ネオン</button>
+        <button type="button" class="theme-pill" data-theme="leopard">ヒョウ柄</button>
+        <button type="button" class="theme-pill" data-theme="wood">木目調</button>
       </div>
     </div>
 
@@ -1239,7 +1726,7 @@
       <div class="grid-2">
         <div class="field col-span-2">
           <label for="ductDia">ダクト径（φ）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">25mm刻み（50〜500）</span></label>
-          <div class="input-wrap">
+          <div class="input-wrap input-wrap-num">
             <input type="number" id="ductDia" inputmode="decimal" min="50" max="500" step="25" value="150" />
             <span class="unit">mm</span>
           </div>
@@ -1249,22 +1736,26 @@
         </div>
 
         <div class="field">
-          <label for="ductWidth">幅（W）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">5mm刻み</span></label>
-          <div class="input-wrap">
+          <label for="ductWidth">
+            <span>幅（W）<span class="label-sub">5mm刻み</span></span>
+            <button type="button" class="adj-trigger" id="openAdjWBtn" aria-label="幅をダイアログで調整">微調整</button>
+          </label>
+          <div class="input-wrap input-wrap-num">
             <input type="number" id="ductWidth" inputmode="decimal" min="0" step="5" value="0" />
             <span class="unit">mm</span>
-            <button type="button" class="adj-trigger" id="openAdjWBtn" aria-label="幅をダイアログで調整">調整</button>
           </div>
           <input type="range" class="field-slider" id="widthSlider" min="0" max="2000" step="5" value="0" aria-label="幅スライダー（5mm刻み）" />
           <div class="hint">片側のみなら高さは 0</div>
         </div>
 
         <div class="field">
-          <label for="ductHeight">高さ（H）<span style="font-size:0.74rem; color:var(--muted); font-weight:600;">5mm刻み</span></label>
-          <div class="input-wrap">
+          <label for="ductHeight">
+            <span>高さ（H）<span class="label-sub">5mm刻み</span></span>
+            <button type="button" class="adj-trigger" id="openAdjHBtn" aria-label="高さをダイアログで調整">微調整</button>
+          </label>
+          <div class="input-wrap input-wrap-num">
             <input type="number" id="ductHeight" inputmode="decimal" min="0" step="5" value="0" />
             <span class="unit">mm</span>
-            <button type="button" class="adj-trigger" id="openAdjHBtn" aria-label="高さをダイアログで調整">調整</button>
           </div>
           <input type="range" class="field-slider" id="heightSlider" min="0" max="2000" step="5" value="0" aria-label="高さスライダー（5mm刻み）" />
           <div class="hint">45°のみ時は×1.41（90°＋45°時は対角長）</div>
@@ -1583,7 +2074,7 @@
       resetBtn: document.getElementById("resetBtn"),
       keepLatestBtn: document.getElementById("keepLatestBtn"),
       clearHistoryBtn: document.getElementById("clearHistoryBtn"),
-      themeToggle: document.getElementById("themeToggle"),
+      themeSwitcher: document.getElementById("themeSwitcher"),
       historyList: document.getElementById("historyList"),
       toast: document.getElementById("toast"),
       whModal: document.getElementById("whModal"),
@@ -1637,6 +2128,33 @@
       }, 1700);
     }
 
+    let currentTheme = "standard";
+
+    function isDarkTheme() {
+      return (
+        document.body.classList.contains("dark") ||
+        document.body.classList.contains("theme-neon") ||
+        document.body.classList.contains("theme-leopard")
+      );
+    }
+
+    function applyTheme(themeName, shouldRedraw = true) {
+      const valid = ["standard", "neon", "leopard", "wood"].includes(themeName) ? themeName : "standard";
+      currentTheme = valid;
+      document.body.classList.remove("dark", "theme-neon", "theme-leopard", "theme-wood");
+      if (valid === "neon") document.body.classList.add("theme-neon");
+      else if (valid === "leopard") document.body.classList.add("theme-leopard");
+      else if (valid === "wood") document.body.classList.add("theme-wood");
+      if (els.themeSwitcher) {
+        els.themeSwitcher.querySelectorAll(".theme-pill").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.theme === valid);
+        });
+      }
+      if (shouldRedraw) {
+        calculate();
+      }
+    }
+
     function saveState() {
       try {
         const payload = {
@@ -1646,7 +2164,7 @@
           e90Count,
           e45Count,
           diagramView,
-          dark: document.body.classList.contains("dark"),
+          theme: currentTheme,
           historyItems
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
@@ -1672,9 +2190,10 @@
         if (data.diagramView === "2d" || data.diagramView === "3d") {
           diagramView = data.diagramView;
         }
-        if (data.dark === true) {
-          document.body.classList.add("dark");
-          els.themeToggle.textContent = "ライト切替";
+        if (typeof data.theme === "string" && ["standard", "neon", "leopard", "wood"].includes(data.theme)) {
+          applyTheme(data.theme, false);
+        } else if (data.dark === true) {
+          applyTheme("neon", false);
         }
         if (Array.isArray(data.historyItems)) {
           historyItems = data.historyItems
@@ -2291,17 +2810,22 @@
     }
 
     function fitThreeCameraToGroup() {
-      const box = new THREE.Box3().setFromObject(threeState.group);
+      const box = new THREE.Box3();
+      threeState.group.children.forEach((child) => {
+        if (!child.userData || !child.userData.ignoreFit) {
+          box.expandByObject(child);
+        }
+      });
       if (box.isEmpty()) return;
       const sphere = new THREE.Sphere();
       box.getBoundingSphere(sphere);
-      const radius = Math.max(1.4, sphere.radius);
+      const radius = Math.max(1.5, sphere.radius);
       const fovRad = (threeState.camera.fov * Math.PI) / 180;
-      // 周囲にラベル用の余白を十分に確保するため、やや引き気味にフィット
+      // ダクト径に左右されず、見やすい均一サイズで収まる距離にフィット
       const aspect = (els.stage3d.clientWidth || 560) / (els.stage3d.clientHeight || 340);
-      const narrowBoost = aspect < 1.35 ? 1.18 : 1.0;
-      const idealDist = (radius / Math.sin(fovRad / 2)) * 1.24 * narrowBoost;
-      threeState.defaultDist = Math.max(7.2, Math.min(13.2, idealDist));
+      const narrowBoost = aspect < 1.35 ? 1.12 : 1.0;
+      const idealDist = (radius / Math.sin(fovRad / 2)) * 1.18 * narrowBoost;
+      threeState.defaultDist = Math.max(6.8, Math.min(9.6, idealDist));
       if (!threeState.userRotated) {
         threeState.dist = threeState.defaultDist;
       }
@@ -2312,7 +2836,7 @@
       threeState.labels = [];
       threeState.pipeSeg = null;
 
-      const isDark = document.body.classList.contains("dark");
+      const isDark = isDarkTheme();
       const gridColor1 = isDark ? 0x334155 : 0xcbd5e1;
       const gridColor2 = isDark ? 0x1e293b : 0xe2e8f0;
       const accentHex = isDark ? 0x60a5fa : 0x0f52ba;
@@ -2324,6 +2848,7 @@
       const floorY = -1.25;
       const grid = new THREE.GridHelper(9.6, 16, gridColor1, gridColor2);
       grid.position.y = floorY;
+      grid.userData.ignoreFit = true;
       threeState.group.add(grid);
 
       const pipeMat = new THREE.MeshStandardMaterial({
@@ -2342,7 +2867,7 @@
       });
 
       // ダクトが太すぎて図形や角度を潰さないバランスの良い径
-      const pipeR = Math.max(0.14, Math.min(0.24, (r.dia || 150) / 920));
+      const pipeR = 0.21;
       const modeTitle = r.isEmptyInput
         ? "立体図（芯々基準・未入力）"
         : r.applySqrt2
@@ -2876,7 +3401,7 @@
 
       const w = els.stage3d.clientWidth || 560;
       const h = els.stage3d.clientHeight || 340;
-      const isDark = document.body.classList.contains("dark");
+      const isDark = isDarkTheme();
       const project2D = (v3) => {
         const v = v3.clone().project(threeState.camera);
         return {
@@ -3478,13 +4003,13 @@
       showToast("初期値に戻しました");
     });
 
-    els.themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      els.themeToggle.textContent = document.body.classList.contains("dark")
-        ? "ライト切替"
-        : "ダーク切替";
-      calculate();
-    });
+    if (els.themeSwitcher) {
+      els.themeSwitcher.addEventListener("click", (e) => {
+        const btn = e.target.closest(".theme-pill");
+        if (!btn) return;
+        applyTheme(btn.dataset.theme, true);
+      });
+    }
 
     function snap5(val) {
       const n = Number(val) || 0;
@@ -3600,71 +4125,6 @@
         calculate();
       });
     });
-
-    // --- エヴァンゲリオン風 7セグメントデジタル時計 ---
-    const EVA_DIGIT_MAP = {
-      "0": [1, 1, 1, 1, 1, 1, 0],
-      "1": [0, 1, 1, 0, 0, 0, 0],
-      "2": [1, 1, 0, 1, 1, 0, 1],
-      "3": [1, 1, 1, 1, 0, 0, 1],
-      "4": [0, 1, 1, 0, 0, 1, 1],
-      "5": [1, 0, 1, 1, 0, 1, 1],
-      "6": [1, 0, 1, 1, 1, 1, 1],
-      "7": [1, 1, 1, 0, 0, 0, 0],
-      "8": [1, 1, 1, 1, 1, 1, 1],
-      "9": [1, 1, 1, 1, 0, 1, 1]
-    };
-
-    // 1桁あたり 18×30 のシャープな面取り7セグメント座標（a,b,c,d,e,f,g）
-    const EVA_SEG_POLYS = [
-      "3,1 15,1 13,4 5,4",         // a (上)
-      "16,2 18,4 17,14 15,15 13,13 14,5", // b (右上)
-      "15,16 17,17 16,27 14,29 12,26 13,18", // c (右下)
-      "4,27 12,27 14,30 2,30",     // d (下)
-      "2,17 4,16 5,18 4,26 1,29 0,27", // e (左下)
-      "3,2 5,5 4,13 2,15 0,14 1,4", // f (左上)
-      "4,14 13,14 15,15.5 13,17 4,17 2,15.5" // g (中央)
-    ];
-
-    function buildEvaDigitSvg(char, x, y, scale) {
-      const mask = EVA_DIGIT_MAP[char] || EVA_DIGIT_MAP["0"];
-      const polys = EVA_SEG_POLYS.map((pts, idx) =>
-        `<polygon class="eva-seg${mask[idx] ? " on" : ""}" points="${pts}" />`
-      ).join("");
-      return `<g transform="translate(${x}, ${y}) scale(${scale}) skewX(-7)">${polys}</g>`;
-    }
-
-    function updateEvaClock() {
-      const svg = document.getElementById("evaClockSvg");
-      if (!svg) return;
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const ss = String(now.getSeconds()).padStart(2, "0");
-      const colonDim = now.getMilliseconds() >= 550 ? " dim" : "";
-
-      // HH:MM はメインサイズ(scale 1.0)、:SS はエヴァタイマー風にやや小ぶり(scale 0.72)で下揃え
-      const parts = [
-        buildEvaDigitSvg(hh[0], 4, 1, 1.0),
-        buildEvaDigitSvg(hh[1], 26, 1, 1.0),
-        `<g transform="translate(49, 1) skewX(-7)">` +
-          `<rect class="eva-colon${colonDim}" x="0" y="7" width="3.4" height="4.2" rx="0.6" />` +
-          `<rect class="eva-colon${colonDim}" x="0" y="19" width="3.4" height="4.2" rx="0.6" />` +
-        `</g>`,
-        buildEvaDigitSvg(mm[0], 57, 1, 1.0),
-        buildEvaDigitSvg(mm[1], 79, 1, 1.0),
-        `<g transform="translate(102, 9.4) skewX(-7)">` +
-          `<rect class="eva-colon${colonDim}" x="0" y="4.5" width="2.5" height="3.2" rx="0.5" />` +
-          `<rect class="eva-colon${colonDim}" x="0" y="13.5" width="2.5" height="3.2" rx="0.5" />` +
-        `</g>`,
-        buildEvaDigitSvg(ss[0], 109, 9.4, 0.72),
-        buildEvaDigitSvg(ss[1], 125, 9.4, 0.72)
-      ];
-      svg.innerHTML = parts.join("");
-    }
-
-    updateEvaClock();
-    setInterval(updateEvaClock, 500);
 
     // --- 2D図（SVG）のピンチイン/アウト・ズームパン・ホイール拡縮 ---
     const zoom2dState = {
