@@ -647,11 +647,49 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
 
+    .stage-2d {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 8px;
+      touch-action: pan-y;
+    }
+
+    .stage-2d.is-zoomed {
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .stage-2d.is-zoomed:active {
+      cursor: grabbing;
+    }
+
     .diagram-wrap svg {
       width: 100%;
       height: auto;
       display: block;
       max-height: 205px;
+    }
+
+    .stage-2d-reset {
+      position: absolute;
+      right: 6px;
+      top: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.92;
+      display: none;
+      z-index: 5;
+    }
+
+    .stage-2d.is-zoomed .stage-2d-reset {
+      display: inline-block;
     }
 
     .stage-3d {
@@ -1274,7 +1312,10 @@
             <button type="button" class="view-btn" data-view="3d">立体図</button>
           </div>
         </div>
-        <svg id="ductDiagram" viewBox="0 0 560 240" role="img" aria-label="丸ダクト切り出し模式図"></svg>
+        <div class="stage-2d" id="stage2d">
+          <svg id="ductDiagram" viewBox="0 0 560 240" role="img" aria-label="丸ダクト切り出し模式図"></svg>
+          <button type="button" class="stage-2d-reset" id="resetZoom2dBtn">倍率リセット</button>
+        </div>
         <div class="stage-3d" id="stage3d" aria-label="3D立体ダクトビュー">
           <canvas id="canvas3d"></canvas>
           <svg class="stage-3d-leaders" id="leaders3d" aria-hidden="true"></svg>
@@ -1285,7 +1326,7 @@
               <button type="button" class="stage-3d-reset" id="resetCam3dBtn">視点リセット</button>
             </div>
           </div>
-          <div class="stage-3d-hint">ドラッグで回転</div>
+          <div class="stage-3d-hint">ドラッグ回転・ピンチ拡縮</div>
         </div>
       </div>
 
@@ -1525,7 +1566,9 @@
       bdTargetVal: document.getElementById("bdTargetVal"),
       bdElbowVal: document.getElementById("bdElbowVal"),
       detailOut: document.getElementById("detailOut"),
+      stage2d: document.getElementById("stage2d"),
       ductDiagram: document.getElementById("ductDiagram"),
+      resetZoom2dBtn: document.getElementById("resetZoom2dBtn"),
       viewBtns: document.querySelectorAll("#viewModeGroup .view-btn"),
       stage3d: document.getElementById("stage3d"),
       canvas3d: document.getElementById("canvas3d"),
@@ -1985,35 +2028,80 @@
         threeState.target = new THREE.Vector3(0, 0.25, 0);
         threeState.inited = true;
 
-        // ドラッグ回転（マウス＆タッチ両対応）
-        const onDown = (x, y) => {
-          threeState.dragging = true;
-          threeState.lastX = x;
-          threeState.lastY = y;
-        };
-        const onMove = (x, y) => {
-          if (!threeState.dragging) return;
-          const dx = x - threeState.lastX;
-          const dy = y - threeState.lastY;
-          threeState.lastX = x;
-          threeState.lastY = y;
-          threeState.userRotated = true;
-          threeState.yaw -= dx * 0.008;
-          threeState.pitch = Math.max(0.08, Math.min(1.25, threeState.pitch + dy * 0.008));
-          renderThreeFrame();
-        };
-        const onUp = () => {
-          threeState.dragging = false;
+        // 1本指ドラッグ回転 ＆ 2本指ピンチイン/アウト（マウスホイール拡縮にも対応）
+        const activePointers = new Map();
+        let prevPinchDist = 0;
+
+        const getPinchDist = () => {
+          const pts = Array.from(activePointers.values());
+          if (pts.length < 2) return 0;
+          return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
         };
 
         els.stage3d.addEventListener("pointerdown", (e) => {
           if (e.target.closest("button")) return;
-          els.stage3d.setPointerCapture(e.pointerId);
-          onDown(e.clientX, e.clientY);
+          try { els.stage3d.setPointerCapture(e.pointerId); } catch {}
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (activePointers.size === 1) {
+            threeState.dragging = true;
+            threeState.lastX = e.clientX;
+            threeState.lastY = e.clientY;
+            prevPinchDist = 0;
+          } else if (activePointers.size === 2) {
+            threeState.dragging = false;
+            prevPinchDist = getPinchDist();
+          }
         });
-        els.stage3d.addEventListener("pointermove", (e) => onMove(e.clientX, e.clientY));
-        els.stage3d.addEventListener("pointerup", onUp);
-        els.stage3d.addEventListener("pointercancel", onUp);
+
+        els.stage3d.addEventListener("pointermove", (e) => {
+          if (!activePointers.has(e.pointerId)) return;
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+          if (activePointers.size >= 2) {
+            const curDist = getPinchDist();
+            if (prevPinchDist > 8 && curDist > 8) {
+              const ratio = prevPinchDist / curDist;
+              threeState.userRotated = true;
+              threeState.dist = Math.max(3.2, Math.min(18.0, threeState.dist * ratio));
+              renderThreeFrame();
+            }
+            prevPinchDist = curDist;
+            return;
+          }
+
+          if (!threeState.dragging) return;
+          const dx = e.clientX - threeState.lastX;
+          const dy = e.clientY - threeState.lastY;
+          threeState.lastX = e.clientX;
+          threeState.lastY = e.clientY;
+          threeState.userRotated = true;
+          threeState.yaw -= dx * 0.008;
+          threeState.pitch = Math.max(0.08, Math.min(1.25, threeState.pitch + dy * 0.008));
+          renderThreeFrame();
+        });
+
+        const onPointerEnd = (e) => {
+          activePointers.delete(e.pointerId);
+          prevPinchDist = 0;
+          if (activePointers.size === 1) {
+            const remaining = Array.from(activePointers.values())[0];
+            threeState.dragging = true;
+            threeState.lastX = remaining.x;
+            threeState.lastY = remaining.y;
+          } else if (activePointers.size === 0) {
+            threeState.dragging = false;
+          }
+        };
+        els.stage3d.addEventListener("pointerup", onPointerEnd);
+        els.stage3d.addEventListener("pointercancel", onPointerEnd);
+
+        els.stage3d.addEventListener("wheel", (e) => {
+          e.preventDefault();
+          threeState.userRotated = true;
+          const factor = 1 + Math.max(-0.25, Math.min(0.25, e.deltaY * 0.0012));
+          threeState.dist = Math.max(3.2, Math.min(18.0, threeState.dist * factor));
+          renderThreeFrame();
+        }, { passive: false });
 
         els.resetCam3dBtn.addEventListener("click", () => {
           threeState.userRotated = false;
@@ -2941,7 +3029,7 @@
 
       if (diagramView === "3d") {
         if (initThree3D()) {
-          svg.style.display = "none";
+          if (els.stage2d) els.stage2d.style.display = "none";
           els.stage3d.classList.add("active");
           resizeThree3D();
           buildThreeScene(r, leftElbow, rightElbow, elbowSummary);
@@ -2950,13 +3038,13 @@
         }
         // オフライン等でThree.jsが使えない場合のSVGフォールバック
         els.stage3d.classList.remove("active");
-        svg.style.display = "block";
+        if (els.stage2d) els.stage2d.style.display = "block";
         render3DSideDiagram(r, leftElbow, rightElbow, elbowSummary);
         return;
       }
 
       els.stage3d.classList.remove("active");
-      svg.style.display = "block";
+      if (els.stage2d) els.stage2d.style.display = "block";
 
       if (r.isEmptyInput) {
         const leftSvg = leftElbow ? buildElbowPart(leftElbow, 150, 118, 0, false) : "";
@@ -3577,6 +3665,124 @@
 
     updateEvaClock();
     setInterval(updateEvaClock, 500);
+
+    // --- 2D図（SVG）のピンチイン/アウト・ズームパン・ホイール拡縮 ---
+    const zoom2dState = {
+      scale: 1,
+      vx: 0,
+      vy: 0,
+      baseW: 560,
+      baseH: 240,
+      pinchDist: 0,
+      panning: false,
+      lastX: 0,
+      lastY: 0
+    };
+
+    function apply2DViewBox() {
+      const s = zoom2dState.scale;
+      const vw = zoom2dState.baseW / s;
+      const vh = zoom2dState.baseH / s;
+      zoom2dState.vx = Math.max(0, Math.min(zoom2dState.baseW - vw, zoom2dState.vx));
+      zoom2dState.vy = Math.max(0, Math.min(zoom2dState.baseH - vh, zoom2dState.vy));
+      els.ductDiagram.setAttribute(
+        "viewBox",
+        `${zoom2dState.vx.toFixed(2)} ${zoom2dState.vy.toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`
+      );
+      if (els.stage2d) {
+        els.stage2d.classList.toggle("is-zoomed", s > 1.02);
+      }
+    }
+
+    function reset2DZoom() {
+      zoom2dState.scale = 1;
+      zoom2dState.vx = 0;
+      zoom2dState.vy = 0;
+      apply2DViewBox();
+    }
+
+    if (els.resetZoom2dBtn) {
+      els.resetZoom2dBtn.addEventListener("click", reset2DZoom);
+    }
+
+    if (els.stage2d) {
+      const zoom2dAt = (nextScale, clientX, clientY) => {
+        const clamped = Math.max(1, Math.min(3.5, nextScale));
+        const rect = els.ductDiagram.getBoundingClientRect();
+        const rx = rect.width > 0 ? Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) : 0.5;
+        const ry = rect.height > 0 ? Math.max(0, Math.min(1, (clientY - rect.top) / rect.height)) : 0.5;
+        const oldW = zoom2dState.baseW / zoom2dState.scale;
+        const oldH = zoom2dState.baseH / zoom2dState.scale;
+        const focusX = zoom2dState.vx + rx * oldW;
+        const focusY = zoom2dState.vy + ry * oldH;
+        zoom2dState.scale = clamped;
+        const newW = zoom2dState.baseW / clamped;
+        const newH = zoom2dState.baseH / clamped;
+        zoom2dState.vx = focusX - rx * newW;
+        zoom2dState.vy = focusY - ry * newH;
+        apply2DViewBox();
+      };
+
+      els.stage2d.addEventListener("touchstart", (e) => {
+        if (e.target.closest("button")) return;
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          zoom2dState.panning = false;
+          zoom2dState.pinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        } else if (e.touches.length === 1 && zoom2dState.scale > 1.02) {
+          zoom2dState.panning = true;
+          zoom2dState.lastX = e.touches[0].clientX;
+          zoom2dState.lastY = e.touches[0].clientY;
+        }
+      }, { passive: false });
+
+      els.stage2d.addEventListener("touchmove", (e) => {
+        if (e.touches.length === 2) {
+          e.preventDefault();
+          const curDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (zoom2dState.pinchDist > 8 && curDist > 8) {
+            const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2;
+            zoom2dAt(zoom2dState.scale * (curDist / zoom2dState.pinchDist), cx, cy);
+          }
+          zoom2dState.pinchDist = curDist;
+        } else if (e.touches.length === 1 && zoom2dState.panning && zoom2dState.scale > 1.02) {
+          e.preventDefault();
+          const rect = els.ductDiagram.getBoundingClientRect();
+          const dx = e.touches[0].clientX - zoom2dState.lastX;
+          const dy = e.touches[0].clientY - zoom2dState.lastY;
+          zoom2dState.lastX = e.touches[0].clientX;
+          zoom2dState.lastY = e.touches[0].clientY;
+          if (rect.width > 0 && rect.height > 0) {
+            const vw = zoom2dState.baseW / zoom2dState.scale;
+            const vh = zoom2dState.baseH / zoom2dState.scale;
+            zoom2dState.vx -= (dx / rect.width) * vw;
+            zoom2dState.vy -= (dy / rect.height) * vh;
+            apply2DViewBox();
+          }
+        }
+      }, { passive: false });
+
+      els.stage2d.addEventListener("touchend", (e) => {
+        if (e.touches.length < 2) zoom2dState.pinchDist = 0;
+        if (e.touches.length === 0) zoom2dState.panning = false;
+      });
+
+      els.stage2d.addEventListener("wheel", (e) => {
+        if (!e.ctrlKey && zoom2dState.scale <= 1.02 && e.deltaY > 0) return;
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.89;
+        zoom2dAt(zoom2dState.scale * factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      els.stage2d.addEventListener("dblclick", reset2DZoom);
+    }
 
     loadState();
     updateViewButtons();
