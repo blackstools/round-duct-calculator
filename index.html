@@ -26,6 +26,10 @@
       --svg-elbow: #0f52ba;
       --svg-guide: #94a3b8;
       --shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --clock-on: #8a96a6;
+      --clock-off: rgba(138, 150, 166, 0.16);
+      --clock-bg: rgba(148, 163, 184, 0.09);
+      --clock-border: rgba(148, 163, 184, 0.28);
     }
 
     body.dark {
@@ -48,6 +52,10 @@
       --svg-elbow: #93c5fd;
       --svg-guide: #64748b;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+      --clock-on: #94a3b8;
+      --clock-off: rgba(148, 163, 184, 0.14);
+      --clock-bg: rgba(148, 163, 184, 0.08);
+      --clock-border: rgba(148, 163, 184, 0.22);
     }
 
     * {
@@ -89,6 +97,66 @@
       margin: 3px 0 0;
       font-size: 0.8rem;
       color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .eva-clock {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 5px;
+      padding: 6px 10px;
+      min-height: 42px;
+      border-radius: 9px;
+      background: var(--clock-bg);
+      border: 1px solid var(--clock-border);
+      user-select: none;
+    }
+
+    .eva-clock-meta {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-self: center;
+      line-height: 1.05;
+      letter-spacing: 0.08em;
+      font-size: 0.56rem;
+      font-weight: 800;
+      color: var(--clock-on);
+      opacity: 0.85;
+      border-right: 1px solid var(--clock-border);
+      padding-right: 6px;
+      margin-right: 1px;
+    }
+
+    .eva-clock svg {
+      display: block;
+      height: 24px;
+      width: auto;
+      overflow: visible;
+    }
+
+    .eva-seg {
+      fill: var(--clock-off);
+      transition: fill 0.12s ease;
+    }
+
+    .eva-seg.on {
+      fill: var(--clock-on);
+    }
+
+    .eva-colon {
+      fill: var(--clock-on);
+      transition: opacity 0.18s ease;
+    }
+
+    .eva-colon.dim {
+      opacity: 0.35;
     }
 
     .btn {
@@ -249,6 +317,145 @@
       accent-color: var(--accent);
       cursor: pointer;
       display: block;
+    }
+
+    .kattsuke-hint {
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--chip-bg);
+      line-height: 1.5;
+      opacity: 0.9;
+    }
+
+    .kattsuke-hint .kh-active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .theory-details {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .theory-details summary {
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      touch-action: manipulation;
+    }
+
+    .theory-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .theory-details summary .theory-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .theory-details summary .theory-chev {
+      font-size: 0.78rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+    }
+
+    .theory-details[open] summary .theory-chev {
+      transform: rotate(180deg);
+    }
+
+    .theory-body {
+      padding: 0 16px 16px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.82rem;
+      color: var(--text);
+    }
+
+    .theory-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 12px 0 8px;
+      font-weight: 700;
+    }
+
+    .theory-formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    .theory-formula-box {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+
+    .theory-formula-box .tf-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .theory-formula-box .tf-eq {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .theory-formula-box .tf-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .theory-svg-wrap {
+      background: var(--svg-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin: 8px 0 10px;
+    }
+
+    .theory-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .theory-points {
+      margin: 6px 0 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.77rem;
+      line-height: 1.6;
+    }
+
+    .theory-points strong {
+      color: var(--text);
+    }
+
+    @media (max-width: 560px) {
+      .theory-formula-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .slider-scale {
@@ -450,14 +657,24 @@
     .stage-3d {
       position: relative;
       width: 100%;
-      height: 300px;
+      height: 340px;
       border-radius: 10px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.08), transparent 70%), var(--svg-bg);
+      background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.07), transparent 72%), var(--svg-bg);
       display: none;
       touch-action: none;
       cursor: grab;
       user-select: none;
+    }
+
+    .stage-3d-leaders {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      max-height: none !important;
+      pointer-events: none;
+      overflow: visible;
     }
 
     .stage-3d:active {
@@ -484,32 +701,38 @@
     .label-3d {
       position: absolute;
       transform: translate(-50%, -50%);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 800;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 1.25;
       white-space: nowrap;
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text);
       border: 1px solid var(--border);
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
-      opacity: 0.96;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+
+    body.dark .label-3d {
+      background: rgba(22, 30, 42, 0.94);
     }
 
     .label-3d.primary {
       background: var(--accent);
       color: #ffffff;
       border-color: var(--accent);
-      font-size: 0.78rem;
-      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
     }
 
     .label-3d.danger {
       background: #dc2626;
       color: #ffffff;
       border-color: #dc2626;
-      font-size: 0.78rem;
-      padding: 3px 10px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 3px 9px;
     }
 
     body.dark .label-3d.danger {
@@ -897,6 +1120,10 @@
       .header {
         flex-wrap: wrap;
       }
+      .header-right {
+        width: 100%;
+        justify-content: space-between;
+      }
       .card,
       .result-box {
         padding: 14px;
@@ -936,9 +1163,15 @@
     <div class="header">
       <div>
         <h1>丸ダクト 切り出し計算ツール</h1>
-        <p>対角長（45°時は×1.41）からエルボ控え（90°＝1R／45°＝0.4R）を差し引き</p>
+        <p>対角長（45°のみ時は×1.41／90°＋45°時は対角長）からエルボ控え（90°＝1R／45°＝0.4R）を差し引き</p>
       </div>
-      <button type="button" class="btn" id="themeToggle">ダーク切替</button>
+      <div class="header-right">
+        <div class="eva-clock" id="evaClock" aria-label="現在時刻">
+          <div class="eva-clock-meta"><span>TIME</span><span>NOW</span></div>
+          <svg id="evaClockSvg" viewBox="0 0 156 32" role="img" aria-label="デジタル時計"></svg>
+        </div>
+        <button type="button" class="btn" id="themeToggle">ダーク切替</button>
+      </div>
     </div>
 
     <div class="card">
@@ -977,6 +1210,7 @@
           </div>
           <input type="range" class="field-slider" id="diaSlider" min="50" max="500" step="25" value="150" aria-label="ダクト径スライダー（25mm刻み）" />
           <div class="slider-scale"><span>φ50</span><span>φ150</span><span>φ275</span><span>φ400</span><span>φ500</span></div>
+          <div class="kattsuke-hint" id="kattsukeHint">かっつけ高さ目安（直管0）：45°×2＝85mm ／ 90°+45°＝149mm（垂直210mm）</div>
         </div>
 
         <div class="field">
@@ -998,7 +1232,7 @@
             <button type="button" class="adj-trigger" id="openAdjHBtn" aria-label="高さをダイアログで調整">調整</button>
           </div>
           <input type="range" class="field-slider" id="heightSlider" min="0" max="2000" step="5" value="0" aria-label="高さスライダー（5mm刻み）" />
-          <div class="hint">45°エルボ時は片側のみでも×1.41</div>
+          <div class="hint">45°のみ時は×1.41（90°＋45°時は対角長）</div>
         </div>
       </div>
 
@@ -1046,6 +1280,7 @@
         <svg id="ductDiagram" viewBox="0 0 560 240" role="img" aria-label="丸ダクト切り出し模式図"></svg>
         <div class="stage-3d" id="stage3d" aria-label="3D立体ダクトビュー">
           <canvas id="canvas3d"></canvas>
+          <svg class="stage-3d-leaders" id="leaders3d" aria-hidden="true"></svg>
           <div class="stage-3d-overlay" id="overlay3d"></div>
           <div class="stage-3d-hud">
             <div class="stage-3d-title" id="title3d">立体図（上斜め俯瞰）<span>ドラッグで角度調整可</span></div>
@@ -1070,6 +1305,118 @@
         <button type="button" class="btn" id="resetBtn">初期値に戻す</button>
       </div>
     </div>
+
+    <details class="theory-details" id="theoryDetails">
+      <summary>
+        <div>理論<span class="theory-badge">かっつけ高さ・計算式の考え方（タップで開閉）</span></div>
+        <span class="theory-chev">▼</span>
+      </summary>
+      <div class="theory-body">
+        <div class="theory-sub">現在のダクト径（<span id="theoryDiaLbl">φ150</span>）でのかっつけ高さ</div>
+        <div class="theory-formula-grid">
+          <div class="theory-formula-box">
+            <div class="tf-title">45°×2 かっつけ（最小振り高さ）</div>
+            <div class="tf-eq" id="theoryK45Eq">120 ÷ 1.41 ＝ 85 mm</div>
+            <div class="tf-note">控え計 0.8R（0.4R×2）を 1.41 で割った値（約 0.57φ）</div>
+          </div>
+          <div class="theory-formula-box">
+            <div class="tf-title">90°＋45° かっつけ（斜め45° ／ 垂直）</div>
+            <div class="tf-eq" id="theoryK9045Eq">斜め 149 mm（理論 150 mm） ／ 垂直 210 mm</div>
+            <div class="tf-note">控え計 1.4R（1R＋0.4R）。斜め45°時はほぼダクト径 φ と同じ</div>
+          </div>
+        </div>
+
+        <div class="theory-sub">90°＋45° かっつけのイメージ図解</div>
+        <div class="theory-svg-wrap">
+          <svg viewBox="0 0 680 316" role="img" aria-label="90度と45度エルボのかっつけイメージ図解">
+            <line x1="340" y1="20" x2="340" y2="298" fill="none" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="0 4" stroke-linecap="round" />
+
+            <text x="170" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="14" font-weight="700">① 斜め 45° かっつけ</text>
+            <text x="170" y="48" text-anchor="middle" dominant-baseline="central" fill="var(--muted)" font-size="12">高さ H ＝ 幅 W ≒ ダクト径 φ</text>
+
+            <path d="M 199 140 L 250 140 L 250 176 L 199 176 Z" fill="var(--chip-bg)" stroke="var(--border)" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M 140 164 A 83 83 0 0 1 199 140 L 199 176 A 47 47 0 0 0 166 190 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M 93 211 L 140 164 L 166 190 L 119 237 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" />
+            <circle cx="106" cy="224" r="18" fill="#f59e0b" fill-opacity="0.26" stroke="#d97706" stroke-width="1.6" />
+            <circle cx="106" cy="224" r="11" fill="var(--card)" stroke="#d97706" stroke-width="1.2" />
+
+            <line x1="140" y1="164" x2="166" y2="190" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+
+            <line x1="106" y1="224" x2="172" y2="158" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="172" y1="158" x2="254" y2="158" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="106" y1="224" x2="172" y2="224" fill="none" stroke="#10b981" stroke-width="1.5" />
+            <line x1="172" y1="224" x2="172" y2="158" fill="none" stroke="#8b5cf6" stroke-width="1.5" />
+            <circle cx="106" cy="224" r="3" fill="var(--text)" />
+            <circle cx="172" cy="158" r="3" fill="var(--text)" />
+
+            <line x1="106" y1="244" x2="106" y2="262" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="172" y1="228" x2="172" y2="262" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="106" y1="258" x2="172" y2="258" fill="none" stroke="#10b981" stroke-width="1.5" />
+            <text x="139" y="276" text-anchor="middle" dominant-baseline="central" fill="#10b981" font-size="12" font-weight="700">W ≒ φ</text>
+
+            <line x1="176" y1="158" x2="270" y2="158" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="176" y1="224" x2="270" y2="224" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="266" y1="158" x2="266" y2="224" fill="none" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="276" y="191" dominant-baseline="central" fill="#8b5cf6" font-size="12" font-weight="700">H ≒ φ</text>
+
+            <line x1="145" y1="169" x2="112" y2="120" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="145" cy="169" r="2.5" fill="#dc2626" />
+            <text x="20" y="108" dominant-baseline="central" fill="var(--muted)" font-size="12">継ぎ目（直管 0）</text>
+
+            <line x1="184" y1="142" x2="206" y2="106" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="184" cy="142" r="2" fill="var(--text)" />
+            <text x="214" y="100" dominant-baseline="central" fill="var(--accent)" font-size="12" font-weight="700">45° (0.4R)</text>
+
+            <line x1="94" y1="238" x2="64" y2="266" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="94" cy="238" r="2" fill="var(--text)" />
+            <text x="20" y="280" dominant-baseline="central" fill="#d97706" font-size="12" font-weight="700">90° (1R)</text>
+            <text x="20" y="297" dominant-baseline="central" fill="var(--muted)" font-size="11">手前向き開口</text>
+
+            <text x="510" y="28" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="14" font-weight="700">② 垂直（直線）かっつけ</text>
+            <text x="510" y="48" text-anchor="middle" dominant-baseline="central" fill="var(--muted)" font-size="12">高さ H ＝ 1.4 × φ（1R ＋ 0.4R）</text>
+
+            <path d="M 378 216 L 420 216 L 420 252 L 378 252 Z" fill="var(--chip-bg)" stroke="var(--border)" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M 485 119 L 510 94 L 535 119 L 510 144 Z" fill="var(--chip-bg)" stroke="var(--border)" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M 420 252 A 78 78 0 0 0 498 174 L 462 174 A 42 42 0 0 1 420 216 Z" fill="#f59e0b" fill-opacity="0.22" stroke="#d97706" stroke-width="1.6" stroke-linejoin="round" />
+            <path d="M 462 174 A 78 78 0 0 1 485 119 L 510 144 A 42 42 0 0 0 498 174 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6" stroke-linejoin="round" />
+
+            <line x1="462" y1="174" x2="498" y2="174" fill="none" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+
+            <line x1="374" y1="234" x2="480" y2="234" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="480" y1="234" x2="480" y2="149" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <line x1="480" y1="149" x2="528" y2="101" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3" />
+            <circle cx="480" cy="234" r="3" fill="var(--text)" />
+            <circle cx="480" cy="149" r="3" fill="var(--text)" />
+
+            <line x1="484" y1="149" x2="572" y2="149" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="502" y1="174" x2="572" y2="174" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="484" y1="234" x2="572" y2="234" fill="none" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 3" />
+            <line x1="566" y1="149" x2="566" y2="234" fill="none" stroke="#8b5cf6" stroke-width="1.5" />
+            <text x="578" y="184" dominant-baseline="central" fill="#8b5cf6" font-size="12" font-weight="700">H ＝ 1.4φ</text>
+            <text x="578" y="204" dominant-baseline="central" fill="var(--muted)" font-size="11">(1R＋0.4R)</text>
+
+            <line x1="458" y1="174" x2="438" y2="152" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="458" cy="174" r="2.5" fill="#dc2626" />
+            <text x="354" y="138" dominant-baseline="central" fill="var(--muted)" font-size="12">継ぎ目（直管 0）</text>
+
+            <line x1="514" y1="126" x2="546" y2="106" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="514" cy="126" r="2" fill="var(--text)" />
+            <text x="554" y="102" dominant-baseline="central" fill="var(--accent)" font-size="12" font-weight="700">45° (0.4R)</text>
+
+            <line x1="456" y1="246" x2="442" y2="274" fill="none" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="0 4" stroke-linecap="round" />
+            <circle cx="456" cy="246" r="2" fill="var(--text)" />
+            <text x="396" y="286" dominant-baseline="central" fill="#d97706" font-size="12" font-weight="700">90° (1R)</text>
+          </svg>
+        </div>
+
+        <ul class="theory-points">
+          <li><strong>かっつけとは</strong>：直管（切り出し寸法 0mm）を挟まず、エルボ同士を継ぎ手の入りしろ分だけで直接つなぐ最小オフセット状態です。</li>
+          <li><strong>45°×2 のかっつけ</strong>：エルボ控え計 0.8R がそのまま斜め長になるため、高さ H ＝ 0.8φ ÷ 1.41（約 0.57φ）になります。</li>
+          <li><strong>90°＋45° のかっつけ</strong>：エルボ控え計 1.4R が芯〜芯の距離になります。斜め 45° 方向なら 1.4φ ÷ 1.41 ≒ 1.0φ（理論上はぴったりダクト径 φ）、垂直立ち上げならそのまま 1.4φ になります。</li>
+          <li>現場ではニップルの当たり分や実エルボの曲率（0.414R）により +3〜5mm ほど余裕が出る場合があります。</li>
+        </ul>
+      </div>
+    </details>
 
     <div class="card">
       <div class="section-head">
@@ -1164,6 +1511,10 @@
       memoInput: document.getElementById("memoInput"),
       lblE90: document.getElementById("lblE90"),
       lblE45: document.getElementById("lblE45"),
+      kattsukeHint: document.getElementById("kattsukeHint"),
+      theoryDiaLbl: document.getElementById("theoryDiaLbl"),
+      theoryK45Eq: document.getElementById("theoryK45Eq"),
+      theoryK9045Eq: document.getElementById("theoryK9045Eq"),
       e90Btns: document.querySelectorAll("#e90Group .count-btn"),
       e45Btns: document.querySelectorAll("#e45Group .count-btn"),
       diaSlider: document.getElementById("diaSlider"),
@@ -1181,6 +1532,7 @@
       viewBtns: document.querySelectorAll("#viewModeGroup .view-btn"),
       stage3d: document.getElementById("stage3d"),
       canvas3d: document.getElementById("canvas3d"),
+      leaders3d: document.getElementById("leaders3d"),
       overlay3d: document.getElementById("overlay3d"),
       title3d: document.getElementById("title3d"),
       resetCam3dBtn: document.getElementById("resetCam3dBtn"),
@@ -1585,9 +1937,12 @@
       group: null,
       grid: null,
       labels: [],
-      yaw: -0.18,    // 真横基準からわずかに斜め
-      pitch: 0.42,   // 上斜めから見下ろす角度
-      dist: 7.4,
+      pipeSeg: null,
+      yaw: -0.24,    // 立体感の出る上斜め視点
+      pitch: 0.38,   // 上斜めから見下ろす角度
+      dist: 7.2,
+      defaultDist: 7.2,
+      userRotated: false,
       target: null,
       dragging: false,
       lastX: 0,
@@ -1645,6 +2000,7 @@
           const dy = y - threeState.lastY;
           threeState.lastX = x;
           threeState.lastY = y;
+          threeState.userRotated = true;
           threeState.yaw -= dx * 0.008;
           threeState.pitch = Math.max(0.08, Math.min(1.25, threeState.pitch + dy * 0.008));
           renderThreeFrame();
@@ -1663,9 +2019,10 @@
         els.stage3d.addEventListener("pointercancel", onUp);
 
         els.resetCam3dBtn.addEventListener("click", () => {
-          threeState.yaw = -0.18;
-          threeState.pitch = 0.42;
-          threeState.dist = 7.4;
+          threeState.userRotated = false;
+          threeState.yaw = -0.24;
+          threeState.pitch = 0.38;
+          threeState.dist = threeState.defaultDist || 7.2;
           renderThreeFrame();
         });
 
@@ -1685,7 +2042,7 @@
     function resizeThree3D() {
       if (!threeState.inited) return;
       const w = els.stage3d.clientWidth || 560;
-      const h = els.stage3d.clientHeight || 300;
+      const h = els.stage3d.clientHeight || 340;
       threeState.renderer.setSize(w, h, false);
       threeState.camera.aspect = w / h;
       threeState.camera.updateProjectionMatrix();
@@ -1848,233 +2205,335 @@
       return { pIn, pOut, pCorner, uOut, tangentLen, is90 };
     }
 
+    function fitThreeCameraToGroup() {
+      const box = new THREE.Box3().setFromObject(threeState.group);
+      if (box.isEmpty()) return;
+      const sphere = new THREE.Sphere();
+      box.getBoundingSphere(sphere);
+      const radius = Math.max(1.4, sphere.radius);
+      const fovRad = (threeState.camera.fov * Math.PI) / 180;
+      // 周囲にラベル用の余白を十分に確保するため、やや引き気味にフィット
+      const aspect = (els.stage3d.clientWidth || 560) / (els.stage3d.clientHeight || 340);
+      const narrowBoost = aspect < 1.35 ? 1.18 : 1.0;
+      const idealDist = (radius / Math.sin(fovRad / 2)) * 1.24 * narrowBoost;
+      threeState.defaultDist = Math.max(7.2, Math.min(13.2, idealDist));
+      if (!threeState.userRotated) {
+        threeState.dist = threeState.defaultDist;
+      }
+    }
+
     function buildThreeScene(r, leftElbow, rightElbow, elbowSummary) {
       clearThreeGroup();
       threeState.labels = [];
+      threeState.pipeSeg = null;
 
       const isDark = document.body.classList.contains("dark");
       const gridColor1 = isDark ? 0x334155 : 0xcbd5e1;
       const gridColor2 = isDark ? 0x1e293b : 0xe2e8f0;
       const accentHex = isDark ? 0x60a5fa : 0x0f52ba;
       const axisHex = isDark ? 0x94a3b8 : 0x475569;
+      const widthHex = isDark ? 0x34d399 : 0x10b981;
+      const heightHex = isDark ? 0xa78bfa : 0x8b5cf6;
+      const cutCls = r.isNegative ? "danger" : "primary";
 
-      const floorY = -1.15;
-      const grid = new THREE.GridHelper(9.5, 19, gridColor1, gridColor2);
+      const floorY = -1.25;
+      const grid = new THREE.GridHelper(9.6, 16, gridColor1, gridColor2);
       grid.position.y = floorY;
       threeState.group.add(grid);
 
       const pipeMat = new THREE.MeshStandardMaterial({
-        color: isDark ? 0x60a5fa : 0x3b82f6,
-        metalness: 0.62,
-        roughness: 0.26
+        color: r.isNegative ? (isDark ? 0xf87171 : 0xdc2626) : (isDark ? 0x60a5fa : 0x3b82f6),
+        metalness: 0.58,
+        roughness: 0.28
       });
+      const flangeColor = r.isNegative ? (isDark ? 0xfca5a5 : 0xb91c1c) : (isDark ? 0x93c5fd : 0x1d4ed8);
       const stubMat = new THREE.MeshStandardMaterial({
         color: isDark ? 0x64748b : 0x94a3b8,
-        metalness: 0.4,
+        metalness: 0.35,
         roughness: 0.45,
         transparent: true,
         opacity: 0.24,
         depthWrite: false
       });
 
-      const pipeR = Math.max(0.18, Math.min(0.32, (r.dia || 150) / 760));
+      // ダクトが太すぎて図形や角度を潰さないバランスの良い径
+      const pipeR = Math.max(0.14, Math.min(0.24, (r.dia || 150) / 920));
       const modeTitle = r.isEmptyInput
         ? "立体図（芯々基準・未入力）"
         : r.applySqrt2
         ? "立体図・芯々基準（45°振り ×1.41）"
         : r.hasDiag
-        ? "立体図・芯々基準（対角ライン）"
-        : "立体図・芯々基準（直線）";
-      els.title3d.innerHTML = `${escapeHtml(modeTitle)}<span>φ${fmt(r.dia, 0)} ｜ ${escapeHtml(elbowSummary)}（点＝エルボ芯）</span>`;
+        ? (r.e90Count > 0 && r.e45Count > 0 ? "立体図・芯々基準（90°＋45° 対角）" : "立体図・芯々基準（対角ライン）")
+        : (r.h > 0 && r.w === 0 ? "立体図・芯々基準（垂直立ち上がり）" : "立体図・芯々基準（水平直線）");
+      els.title3d.innerHTML = `${escapeHtml(modeTitle)}<span>φ${fmt(r.dia, 0)} ｜ ${escapeHtml(elbowSummary)}</span>`;
 
-      const widthHex = isDark ? 0x34d399 : 0x10b981;
-      const heightHex = isDark ? 0xa78bfa : 0x8b5cf6;
-      const cutCls = r.isNegative ? "danger" : "primary";
+      const elbowTanFactor = (t) => (t === "90" ? 1.0 : t === "45" ? 0.4142 : 0);
+      const elbowLabelText = (t) => `${t}° (${t === "90" ? "1R" : "0.4R"})`;
 
+      // ---------------------------------------------------------
+      // ケース1：未入力 または 45°振りなしの片側直線（Wのみ＝水平 / Hのみ＝垂直）
+      // ---------------------------------------------------------
       if (r.isEmptyInput || (!r.hasDiag && !r.applySqrt2)) {
-        // 未入力 または 45°なしの直線：両端の芯 pL, pR を固定し、控え(1R / 0.4R)を引いた内側を切り出し直管にする
-        const yPipe = 0.2;
-        const pL = new THREE.Vector3(-1.85, yPipe, 0);
-        const pR = new THREE.Vector3(1.85, yPipe, 0);
-        const bendR = Math.min(pipeR * 2.0, 0.58);
+        const isVertical = !r.isEmptyInput && r.h > 0 && r.w === 0;
+        const sumTan = elbowTanFactor(leftElbow) + elbowTanFactor(rightElbow);
+        const span = 3.1;
+        const bendR = Math.min(pipeR * 2.0, sumTan > 0 ? (span * 0.54) / sumTan : pipeR * 2.0);
 
-        let sL = pL.clone();
-        let sR = pR.clone();
-
-        if (leftElbow) {
-          const dOutL = leftElbow === "90"
+        let pA, pB, dir, dOutA, dOutB;
+        if (isVertical) {
+          const y0 = floorY + 0.55;
+          const y1 = y0 + span * 0.85;
+          pA = new THREE.Vector3(0, y0, 0);
+          pB = new THREE.Vector3(0, y1, 0);
+          dir = new THREE.Vector3(0, 1, 0);
+          dOutA = leftElbow === "90"
+            ? new THREE.Vector3(-1, 0, 0)
+            : new THREE.Vector3(-1, -1, 0).normalize();
+          dOutB = rightElbow === "90"
+            ? new THREE.Vector3(1, 0, 0)
+            : new THREE.Vector3(1, 1, 0).normalize();
+        } else {
+          const yPipe = 0.2;
+          pA = new THREE.Vector3(-span / 2, yPipe, 0);
+          pB = new THREE.Vector3(span / 2, yPipe, 0);
+          dir = new THREE.Vector3(1, 0, 0);
+          dOutA = leftElbow === "90"
             ? new THREE.Vector3(0, 0, 1)
             : new THREE.Vector3(-1, 0, 1).normalize();
-          const infoL = addCornerElbow3D(pL, new THREE.Vector3(1, 0, 0), dOutL, leftElbow, pipeR, bendR, stubMat);
-          sL = infoL.pIn;
+          dOutB = rightElbow === "90"
+            ? new THREE.Vector3(0, 0, -1)
+            : new THREE.Vector3(1, 0, -1).normalize();
+        }
+
+        let sA = pA.clone();
+        let sB = pB.clone();
+
+        if (leftElbow) {
+          const infoA = addCornerElbow3D(pA, dir.clone(), dOutA, leftElbow, pipeR, bendR, stubMat);
+          sA = infoA.pIn;
+          const ancA = infoA.pOut.clone();
           threeState.labels.push({
-            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.35)).add(new THREE.Vector3(0, -0.2, 0)),
-            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoL.is90 ? "elbow90" : "elbow"
+            anchor: ancA,
+            pos: ancA.clone().addScaledVector(dOutA, 0.75).add(new THREE.Vector3(-0.35, -0.42, 0.15)),
+            text: elbowLabelText(leftElbow),
+            cls: infoA.is90 ? "elbow90" : "elbow",
+            priority: 2
           });
         }
         if (rightElbow) {
-          const dOutR = rightElbow === "90"
-            ? new THREE.Vector3(0, 0, -1)
-            : new THREE.Vector3(1, 0, -1).normalize();
-          const infoR = addCornerElbow3D(pR, new THREE.Vector3(-1, 0, 0), dOutR, rightElbow, pipeR, bendR, stubMat);
-          sR = infoR.pIn;
+          const infoB = addCornerElbow3D(pB, dir.clone().negate(), dOutB, rightElbow, pipeR, bendR, stubMat);
+          sB = infoB.pIn;
+          const ancB = infoB.pOut.clone();
           threeState.labels.push({
-            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.35)).add(new THREE.Vector3(0, 0.22, 0)),
-            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoR.is90 ? "elbow90" : "elbow"
+            anchor: ancB,
+            pos: ancB.clone().addScaledVector(dOutB, 0.75).add(new THREE.Vector3(0.35, 0.42, -0.15)),
+            text: elbowLabelText(rightElbow),
+            cls: infoB.is90 ? "elbow90" : "elbow",
+            priority: 2
           });
         }
 
-        addLine3D(pL, pR, accentHex, true, 0.5);
-        addCylinderBetween(sL, sR, pipeR, pipeMat);
-        for (let t = 0.25; t <= 0.76; t += 0.25) {
-          const rp = new THREE.Vector3().lerpVectors(sL, sR, t);
-          addFlangeRing(rp, new THREE.Vector3(1, 0, 0), pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+        addLine3D(pA, pB, isVertical ? heightHex : widthHex, true, 0.55);
+        addCylinderBetween(sA, sB, pipeR, pipeMat);
+        threeState.pipeSeg = { a: sA.clone(), b: sB.clone() };
+        if (sA.distanceTo(sB) > 0.35) {
+          for (let t = 0.25; t <= 0.76; t += 0.25) {
+            const rp = new THREE.Vector3().lerpVectors(sA, sB, t);
+            addFlangeRing(rp, dir, pipeR * 0.99, flangeColor);
+          }
         }
 
-        threeState.labels.push({
-          pos: new THREE.Vector3(0, yPipe + pipeR + 0.45, 0),
-          text: r.isEmptyInput ? "幅(W)・高さ(H)を入力" : `切り出し ${fmt(r.cutLength, 0)} mm`,
-          cls: r.isEmptyInput ? "" : cutCls
-        });
-        threeState.target.set(0, 0.15, 0);
+        const midPipe = sA.clone().add(sB).multiplyScalar(0.5);
+        if (isVertical) {
+          threeState.labels.push({
+            anchor: midPipe.clone().add(new THREE.Vector3(pipeR, 0, 0)),
+            pos: midPipe.clone().add(new THREE.Vector3(pipeR + 1.15, 0.28, 0)),
+            text: `切り出し ${fmt(r.cutLength, 0)} mm`,
+            cls: cutCls,
+            priority: 1
+          });
+          threeState.labels.push({
+            anchor: midPipe.clone().add(new THREE.Vector3(-pipeR, 0, 0)),
+            pos: midPipe.clone().add(new THREE.Vector3(-pipeR - 1.1, -0.18, 0)),
+            text: `H ${fmt(r.h, 0)} mm`,
+            cls: "dim-h",
+            priority: 2
+          });
+          threeState.target.set(0, (pA.y + pB.y) / 2, 0);
+        } else {
+          threeState.labels.push({
+            anchor: midPipe.clone().add(new THREE.Vector3(0, pipeR, 0)),
+            pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.95, 0)),
+            text: r.isEmptyInput ? "幅(W)・高さ(H)を入力" : `切り出し ${fmt(r.cutLength, 0)} mm`,
+            cls: r.isEmptyInput ? "" : cutCls,
+            priority: 1
+          });
+          if (!r.isEmptyInput) {
+            threeState.labels.push({
+              anchor: midPipe.clone().add(new THREE.Vector3(0, -pipeR, 0)),
+              pos: midPipe.clone().add(new THREE.Vector3(0, -pipeR - 0.85, 0.25)),
+              text: `W ${fmt(r.w, 0)} mm`,
+              cls: "dim-w",
+              priority: 2
+            });
+          }
+          threeState.target.set(0, 0.18, 0);
+        }
+        fitThreeCameraToGroup();
         return;
       }
 
-      // 45°エルボあり＋片側のみ入力（幅Wのみ、または高さHのみ）：厳密45°立体の三角形プレート＋幅・高さ・対角(×1.41)をリッチ表示
+      // ---------------------------------------------------------
+      // ケース2：45°のみ＋片側のみ入力（幅Wのみ＝水平45°振り / 高さHのみ＝垂直45°立ち上がり）
+      // ---------------------------------------------------------
       if (r.applySqrt2 && !r.hasDiag) {
         const isWidthOnly = r.w > 0;
-        const span = 1.95;
-        const horiz90Front = new THREE.Vector3(0, 0, 1);
+        const span = 1.9;
 
         let pStart, pCorner, pEnd;
         if (isWidthOnly) {
-          const y0 = floorY + 0.85;
+          const y0 = floorY + 0.95;
           pStart = new THREE.Vector3(-span / 2, y0, span / 2);
           pCorner = new THREE.Vector3(span / 2, y0, span / 2);
           pEnd = new THREE.Vector3(span / 2, y0, -span / 2);
           const pOpp = new THREE.Vector3(-span / 2, y0, -span / 2);
-          // 45°振り三角形＋補助枠
           addTrianglePlane3D(pStart, pCorner, pEnd, widthHex, isDark ? 0.18 : 0.14);
           addTrianglePlane3D(pStart, pOpp, pEnd, accentHex, 0.05);
           addLine3D(pStart, pOpp, axisHex, true, 0.35);
           addLine3D(pOpp, pEnd, axisHex, true, 0.35);
           addLine3D(pStart, pCorner, accentHex, false, 0.95);
           addLine3D(pCorner, pEnd, widthHex, false, 1.0);
-          addLine3D(pStart, pEnd, accentHex, true, 0.9);
-          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.24, widthHex);
+          addLine3D(pStart, pEnd, accentHex, true, 0.85);
+          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.22, widthHex);
         } else {
-          const y0 = floorY + 0.55;
+          const y0 = floorY + 0.5;
           const y1 = y0 + span;
           pStart = new THREE.Vector3(-span / 2, y0, 0);
           pCorner = new THREE.Vector3(span / 2, y0, 0);
           pEnd = new THREE.Vector3(span / 2, y1, 0);
           const pTopL = new THREE.Vector3(-span / 2, y1, 0);
-          // 45°立ち上がり三角形＋補助枠
           addTrianglePlane3D(pStart, pCorner, pEnd, heightHex, isDark ? 0.18 : 0.14);
           addTrianglePlane3D(pStart, pTopL, pEnd, accentHex, 0.05);
           addLine3D(pStart, pTopL, axisHex, true, 0.35);
           addLine3D(pTopL, pEnd, axisHex, true, 0.35);
           addLine3D(pStart, pCorner, accentHex, false, 0.95);
           addLine3D(pCorner, pEnd, heightHex, false, 1.0);
-          addLine3D(pStart, pEnd, accentHex, true, 0.9);
-          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.24, heightHex);
+          addLine3D(pStart, pEnd, accentHex, true, 0.85);
+          addRightAngleMarker3D(pCorner, pStart, pEnd, 0.22, heightHex);
         }
 
         const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
         const totalLen3D = pStart.distanceTo(pEnd);
-        const sumTanFactor =
-          (leftElbow === "90" ? 1.0 : leftElbow === "45" ? 0.4142 : 0) +
-          (rightElbow === "90" ? 1.0 : rightElbow === "45" ? 0.4142 : 0);
-        const maxBendR = sumTanFactor > 0 ? (totalLen3D * 0.62) / sumTanFactor : pipeR * 2.0;
-        const bendR = Math.min(pipeR * 2.0, maxBendR);
+        const sumTan = elbowTanFactor(leftElbow) + elbowTanFactor(rightElbow);
+        const bendR = Math.min(pipeR * 2.0, sumTan > 0 ? (totalLen3D * 0.56) / sumTan : pipeR * 2.0);
 
         let sStart = pStart.clone();
         let sEnd = pEnd.clone();
 
         if (leftElbow) {
-          const dOutL = leftElbow === "90" ? horiz90Front.clone() : new THREE.Vector3(-1, 0, 0);
+          const dOutL = new THREE.Vector3(-1, 0, 0);
           const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
           sStart = infoL.pIn;
           threeState.labels.push({
-            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
-            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoL.is90 ? "elbow90" : "elbow"
+            anchor: infoL.pOut.clone(),
+            pos: infoL.pOut.clone().add(new THREE.Vector3(-0.75, -0.45, 0.25)),
+            text: elbowLabelText(leftElbow),
+            cls: "elbow",
+            priority: 3
           });
         }
         if (rightElbow) {
-          const dOutR = rightElbow === "90" ? horiz90Front.clone().negate() : new THREE.Vector3(1, 0, 0);
+          const dOutR = new THREE.Vector3(1, 0, 0);
           const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
           sEnd = infoR.pIn;
           threeState.labels.push({
-            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.08)),
-            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoR.is90 ? "elbow90" : "elbow"
+            anchor: infoR.pOut.clone(),
+            pos: infoR.pOut.clone().add(new THREE.Vector3(0.75, 0.48, -0.15)),
+            text: elbowLabelText(rightElbow),
+            cls: "elbow",
+            priority: 3
           });
         }
 
         addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
-        if (sStart.distanceTo(sEnd) > 0.4) {
+        threeState.pipeSeg = { a: sStart.clone(), b: sEnd.clone() };
+        if (sStart.distanceTo(sEnd) > 0.35) {
           for (let t = 0.25; t <= 0.76; t += 0.25) {
             const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
-            addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+            addFlangeRing(rp, dir, pipeR * 0.99, flangeColor);
           }
         }
 
         const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
         threeState.labels.push({
-          pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.46, 0)),
+          anchor: midPipe.clone().add(new THREE.Vector3(0, pipeR, 0)),
+          pos: midPipe.clone().add(new THREE.Vector3(-0.35, pipeR + 0.95, -0.15)),
           text: `切り出し ${fmt(r.cutLength, 0)} mm`,
-          cls: cutCls
+          cls: cutCls,
+          priority: 1
         });
         threeState.labels.push({
-          pos: midPipe.clone().add(new THREE.Vector3(-0.15, -pipeR - 0.3, 0.1)),
-          text: `対角(×1.41) ${fmt(r.targetLen, 0)} mm`,
-          cls: "accent"
+          anchor: midPipe.clone().add(new THREE.Vector3(0, -pipeR, 0)),
+          pos: midPipe.clone().add(new THREE.Vector3(-0.85, -0.65, 0.25)),
+          text: `斜め ${fmt(r.targetLen, 0)} mm`,
+          cls: "accent",
+          priority: 2
         });
         if (isWidthOnly) {
+          const midW = pCorner.clone().lerp(pEnd, 0.5);
+          const midD = pStart.clone().lerp(pCorner, 0.5);
           threeState.labels.push({
-            pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.36, -0.05, 0.05)),
-            text: `幅 W ${fmt(r.w, 0)} mm`,
-            cls: "dim-w"
+            anchor: midW,
+            pos: midW.clone().add(new THREE.Vector3(0.9, -0.1, 0.1)),
+            text: `W ${fmt(r.w, 0)} mm`,
+            cls: "dim-w",
+            priority: 2
           });
           threeState.labels.push({
-            pos: pCorner.clone().add(new THREE.Vector3(0.18, 0.36, 0.14)),
-            text: `高さ H 0 mm`,
-            cls: "dim-h"
+            anchor: midD,
+            pos: midD.clone().add(new THREE.Vector3(0.25, -0.5, 0.65)),
+            text: `奥行 ${fmt(r.w, 0)} mm`,
+            cls: "accent",
+            priority: 3
           });
           threeState.target.set(0, pStart.y, 0);
         } else {
+          const midH = pCorner.clone().lerp(pEnd, 0.5);
+          const midD = pStart.clone().lerp(pCorner, 0.5);
           threeState.labels.push({
-            pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.42, 0, 0)),
-            text: `高さ H ${fmt(r.h, 0)} mm`,
-            cls: "dim-h"
+            anchor: midH,
+            pos: midH.clone().add(new THREE.Vector3(0.95, 0, 0)),
+            text: `H ${fmt(r.h, 0)} mm`,
+            cls: "dim-h",
+            priority: 2
           });
           threeState.labels.push({
-            pos: pStart.clone().lerp(pCorner, 0.5).add(new THREE.Vector3(0, -0.26, 0.18)),
-            text: `幅 W 0 mm`,
-            cls: "dim-w"
+            anchor: midD,
+            pos: midD.clone().add(new THREE.Vector3(0.15, -0.6, 0.25)),
+            text: `奥行 ${fmt(r.h, 0)} mm`,
+            cls: "accent",
+            priority: 3
           });
           threeState.target.set(0, (pStart.y + pEnd.y) / 2, 0);
         }
+        fitThreeCameraToGroup();
         return;
       }
 
-      // W・H両方あり＋45°エルボあり（×1.41振り）：リッチ立体ボックス＋面シェーディング＋色分け寸法
+      // ---------------------------------------------------------
+      // ケース3：45°のみ＋W・H両方あり（立体45°振り・×1.41）
+      // ---------------------------------------------------------
       if (r.applySqrt2) {
-        // 左の芯 A(x0, y0, z0) と 右の芯 G(x1, y1, z1) が幅W・高さH・奥行きDの角に厳密一致！
         const rawDiag = Math.hypot(r.w, r.h) || 1;
-        const targetDiag3D = 2.15;
-        const dySpan = Math.max(0.45, (r.h / rawDiag) * targetDiag3D);
-        const dzSpan = Math.max(0.45, (r.w / rawDiag) * targetDiag3D);
-        const dxSpan = Math.hypot(dySpan, dzSpan); // 厳密に45.0°になる奥行き
+        const targetDiag3D = 1.95;
+        const dySpan = Math.max(0.35, (r.h / rawDiag) * targetDiag3D);
+        const dzSpan = Math.max(0.35, (r.w / rawDiag) * targetDiag3D);
+        const dxSpan = Math.hypot(dySpan, dzSpan);
 
         const x0 = -dxSpan / 2, x1 = dxSpan / 2;
-        const y0 = floorY + 0.55, y1 = y0 + dySpan;
+        const y0 = floorY + 0.5, y1 = y0 + dySpan;
         const z0 = dzSpan / 2, z1 = -dzSpan / 2;
 
-        // ボックスの8頂点：A=左エルボ芯、G=右エルボ芯
         const A = new THREE.Vector3(x0, y0, z0);
         const B = new THREE.Vector3(x1, y0, z0);
         const C = new THREE.Vector3(x1, y0, z1);
@@ -2089,14 +2548,9 @@
         const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
         const totalLen3D = pStart.distanceTo(pEnd);
 
-        // 控えの合計が直管を潰さない範囲で実比率(1R=2*pipeR)の曲率半径を設定
-        const sumTanFactor =
-          (leftElbow === "90" ? 1.0 : leftElbow === "45" ? 0.4142 : 0) +
-          (rightElbow === "90" ? 1.0 : rightElbow === "45" ? 0.4142 : 0);
-        const maxBendR = sumTanFactor > 0 ? (totalLen3D * 0.62) / sumTanFactor : pipeR * 2.0;
-        const bendR = Math.min(pipeR * 2.0, maxBendR);
+        const sumTan = elbowTanFactor(leftElbow) + elbowTanFactor(rightElbow);
+        const bendR = Math.min(pipeR * 2.0, sumTan > 0 ? (totalLen3D * 0.56) / sumTan : pipeR * 2.0);
 
-        // 立体感を強調する半透明シェーディング面（底面・幅×高さの直角三角形・45°対角スイープ面）
         const floorGeo = new THREE.PlaneGeometry(dxSpan, dzSpan);
         const floorMat = new THREE.MeshBasicMaterial({ color: accentHex, transparent: true, opacity: isDark ? 0.1 : 0.07, side: THREE.DoubleSide, depthWrite: false });
         const floorMesh = new THREE.Mesh(floorGeo, floorMat);
@@ -2106,103 +2560,116 @@
         addTrianglePlane3D(B, C, G, heightHex, isDark ? 0.16 : 0.11);
         addTrianglePlane3D(A, B, G, accentHex, isDark ? 0.13 : 0.09);
 
-        // ボックス補助線
-        addLine3D(A, D, axisHex, true, 0.35);
-        addLine3D(D, C, axisHex, true, 0.35);
-        addLine3D(D, H, axisHex, true, 0.35);
-        addLine3D(A, E, axisHex, true, 0.35);
-        addLine3D(E, F, axisHex, true, 0.35);
-        addLine3D(E, H, axisHex, true, 0.35);
-        addLine3D(H, G, axisHex, true, 0.35);
-        addLine3D(F, G, axisHex, true, 0.35);
-        addLine3D(B, F, axisHex, true, 0.35);
+        addLine3D(A, D, axisHex, true, 0.3);
+        addLine3D(D, C, axisHex, true, 0.3);
+        addLine3D(D, H, axisHex, true, 0.3);
+        addLine3D(A, E, axisHex, true, 0.3);
+        addLine3D(E, F, axisHex, true, 0.3);
+        addLine3D(E, H, axisHex, true, 0.3);
+        addLine3D(H, G, axisHex, true, 0.3);
+        addLine3D(F, G, axisHex, true, 0.3);
+        addLine3D(B, F, axisHex, true, 0.3);
 
-        // 色分け強調された4軸：奥行き(A→B)、幅W(B→C)、高さH(C→G)、対角(B→G・A→H)＋直角記号
         addLine3D(A, B, accentHex, false, 0.95);
         addLine3D(B, C, widthHex, false, 1.0);
         addLine3D(C, G, heightHex, false, 1.0);
         addLine3D(B, G, accentHex, true, 0.95);
-        addLine3D(A, H, accentHex, true, 0.65);
-        addRightAngleMarker3D(B, A, C, 0.2, accentHex);
-        addRightAngleMarker3D(C, B, G, 0.2, heightHex);
-
-        // 90°エルボの出口方向を幅(W＝Z軸)と完全に平行・水平（手前固定: (0, 0, 1)）
-        // （45°エルボの出口＝X軸 (1, 0, 0) に対して厳密に90°直交し、幅Wの辺と完全平行・水平になる）
-        const horiz90Front = new THREE.Vector3(0, 0, 1);
+        addLine3D(A, H, accentHex, true, 0.5);
+        addRightAngleMarker3D(B, A, C, 0.19, accentHex);
+        addRightAngleMarker3D(C, B, G, 0.19, heightHex);
 
         let sStart = pStart.clone();
         let sEnd = pEnd.clone();
 
-        // 左エルボ：芯は厳密に A(x0, y0, z0)、直管方向 dIn = +dir
         if (leftElbow) {
-          const dOutL = leftElbow === "90" ? horiz90Front.clone() : new THREE.Vector3(-1, 0, 0);
+          const dOutL = new THREE.Vector3(-1, 0, 0);
           const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
           sStart = infoL.pIn;
           threeState.labels.push({
-            pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
-            text: `${leftElbow}° (${leftElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoL.is90 ? "elbow90" : "elbow"
+            anchor: infoL.pOut.clone(),
+            pos: infoL.pOut.clone().add(new THREE.Vector3(-0.75, -0.35, 0.28)),
+            text: elbowLabelText(leftElbow),
+            cls: "elbow",
+            priority: 3
           });
         }
-
-        // 右エルボ：芯は厳密に G(x1, y1, z1)、直管方向 dIn = -dir
         if (rightElbow) {
-          const dOutR = rightElbow === "90" ? horiz90Front.clone().negate() : new THREE.Vector3(1, 0, 0);
+          const dOutR = new THREE.Vector3(1, 0, 0);
           const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
           sEnd = infoR.pIn;
           threeState.labels.push({
-            pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.08)),
-            text: `${rightElbow}° (${rightElbow === "90" ? "1R" : "0.4R"})`,
-            cls: infoR.is90 ? "elbow90" : "elbow"
+            anchor: infoR.pOut.clone(),
+            pos: infoR.pOut.clone().add(new THREE.Vector3(0.75, 0.42, -0.15)),
+            text: elbowLabelText(rightElbow),
+            cls: "elbow",
+            priority: 3
           });
         }
 
-        // 切り出し直管（左の継ぎ目 sStart 〜 右の継ぎ目 sEnd）
         addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
-        if (sStart.distanceTo(sEnd) > 0.4) {
+        threeState.pipeSeg = { a: sStart.clone(), b: sEnd.clone() };
+        if (sStart.distanceTo(sEnd) > 0.35) {
           for (let t = 0.25; t <= 0.76; t += 0.25) {
             const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
-            addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+            addFlangeRing(rp, dir, pipeR * 0.99, flangeColor);
           }
         }
 
         const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
+        const midDiag = B.clone().lerp(G, 0.5);
+        const midDepth = A.clone().lerp(B, 0.5);
+        const midW = B.clone().lerp(C, 0.5);
+        const midH = C.clone().lerp(G, 0.5);
+
         threeState.labels.push({
-          pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.45, 0)),
+          anchor: midPipe.clone().add(new THREE.Vector3(0, pipeR, 0)),
+          pos: midPipe.clone().add(new THREE.Vector3(-0.45, pipeR + 0.95, -0.25)),
           text: `切り出し ${fmt(r.cutLength, 0)} mm`,
-          cls: cutCls
+          cls: cutCls,
+          priority: 1
         });
         threeState.labels.push({
-          pos: B.clone().lerp(G, 0.5).add(new THREE.Vector3(0.14, 0.14, 0.18)),
+          anchor: midDiag,
+          pos: midDiag.clone().add(new THREE.Vector3(0.75, 0.35, 0.55)),
           text: `対角 ${fmt(r.diagLen, 0)} mm`,
-          cls: "accent"
+          cls: "accent",
+          priority: 2
         });
         threeState.labels.push({
-          pos: A.clone().lerp(B, 0.5).add(new THREE.Vector3(0, -0.22, 0.2)),
-          text: `奥行き ${fmt(r.diagLen, 0)} mm`,
-          cls: "accent"
+          anchor: midDepth,
+          pos: midDepth.clone().add(new THREE.Vector3(-0.1, -0.58, 0.65)),
+          text: `奥行 ${fmt(r.diagLen, 0)} mm`,
+          cls: "accent",
+          priority: 3
         });
         threeState.labels.push({
-          pos: B.clone().lerp(C, 0.5).add(new THREE.Vector3(0.32, -0.14, 0.1)),
-          text: `幅 W ${fmt(r.w, 0)} mm`,
-          cls: "dim-w"
+          anchor: midW,
+          pos: midW.clone().add(new THREE.Vector3(0.88, -0.42, 0.28)),
+          text: `W ${fmt(r.w, 0)} mm`,
+          cls: "dim-w",
+          priority: 2
         });
         threeState.labels.push({
-          pos: C.clone().lerp(G, 0.5).add(new THREE.Vector3(0.38, 0, -0.05)),
-          text: `高さ H ${fmt(r.h, 0)} mm`,
-          cls: "dim-h"
+          anchor: midH,
+          pos: midH.clone().add(new THREE.Vector3(0.95, 0.08, -0.35)),
+          text: `H ${fmt(r.h, 0)} mm`,
+          cls: "dim-h",
+          priority: 2
         });
         threeState.target.set(0, (y0 + y1) / 2, 0);
+        fitThreeCameraToGroup();
         return;
       }
 
-      // 45°なし＋W・H両方あり（90°エルボ×1〜2 または 0個）：幅W(X) × 高さH(Y) の対角直管
-      const maxDim = Math.max(r.w, r.h, 1);
-      const scale = 2.35 / maxDim;
-      const dxSpan = Math.max(1.8, Math.min(3.2, r.w * scale * 1.2));
-      const dySpan = Math.max(0.85, Math.min(1.9, r.h * scale * 1.1));
+      // ---------------------------------------------------------
+      // ケース4：W・H両方あり＋対角長そのまま（0個、90°×1、90°×2、または 90°×1＋45°×1）
+      // ---------------------------------------------------------
+      const rawDiag = Math.hypot(r.w, r.h) || 1;
+      const targetDiag3D = 2.95;
+      const dxSpan = Math.max(0.55, (r.w / rawDiag) * targetDiag3D);
+      const dySpan = Math.max(0.55, (r.h / rawDiag) * targetDiag3D);
       const x0 = -dxSpan / 2, x1 = dxSpan / 2;
-      const y0 = floorY + 0.65, y1 = y0 + dySpan;
+      const y0 = floorY + 0.55, y1 = y0 + dySpan;
 
       const pStart = new THREE.Vector3(x0, y0, 0);
       const pEnd = new THREE.Vector3(x1, y1, 0);
@@ -2210,70 +2677,111 @@
       const dir = new THREE.Vector3().subVectors(pEnd, pStart).normalize();
       const totalLen3D = pStart.distanceTo(pEnd);
 
-      const count90 = (leftElbow ? 1 : 0) + (rightElbow ? 1 : 0);
-      const maxBendR = count90 > 0 ? (totalLen3D * 0.62) / count90 : pipeR * 2.0;
-      const bendR = Math.min(pipeR * 2.0, maxBendR);
+      const sumTan = elbowTanFactor(leftElbow) + elbowTanFactor(rightElbow);
+      const bendR = Math.min(pipeR * 2.0, sumTan > 0 ? (totalLen3D * 0.56) / sumTan : pipeR * 2.0);
 
-      addTrianglePlane3D(pStart, pCorner, pEnd, accentHex, isDark ? 0.12 : 0.08);
-      addLine3D(pStart, pCorner, widthHex, false, 0.95);
-      addLine3D(pCorner, pEnd, heightHex, false, 0.95);
-      addLine3D(pStart, pEnd, accentHex, true, 0.75);
-      addRightAngleMarker3D(pCorner, pStart, pEnd, 0.22, accentHex);
+      addTrianglePlane3D(pStart, pCorner, pEnd, accentHex, isDark ? 0.13 : 0.09);
+      addLine3D(pStart, pCorner, widthHex, false, 1.0);
+      addLine3D(pCorner, pEnd, heightHex, false, 1.0);
+      addLine3D(pStart, pEnd, accentHex, true, 0.8);
+      addRightAngleMarker3D(pCorner, pStart, pEnd, 0.21, accentHex);
 
       let sStart = pStart.clone();
       let sEnd = pEnd.clone();
+      const perpCW = new THREE.Vector3(dir.y, -dir.x, 0).normalize();
 
       if (leftElbow) {
-        const dOutL = new THREE.Vector3(0, 0, 1);
+        const dOutL = leftElbow === "90"
+          ? new THREE.Vector3(0, 0, 1)
+          : dir.clone().negate().multiplyScalar(Math.SQRT1_2).addScaledVector(perpCW, -Math.SQRT1_2).normalize();
         const infoL = addCornerElbow3D(pStart, dir.clone(), dOutL, leftElbow, pipeR, bendR, stubMat);
         sStart = infoL.pIn;
         threeState.labels.push({
-          pos: infoL.pOut.clone().add(dOutL.clone().multiplyScalar(0.32)).add(new THREE.Vector3(-0.1, -0.22, 0.1)),
-          text: `${leftElbow}° (1R)`,
-          cls: "elbow90"
+          anchor: infoL.pOut.clone(),
+          pos: infoL.pOut.clone().addScaledVector(dOutL, 0.72).add(new THREE.Vector3(-0.45, -0.36, 0.2)),
+          text: elbowLabelText(leftElbow),
+          cls: infoL.is90 ? "elbow90" : "elbow",
+          priority: 3
         });
       }
       if (rightElbow) {
-        const dOutR = new THREE.Vector3(0, 0, -1);
+        const dOutR = rightElbow === "90"
+          ? new THREE.Vector3(0, 0, -1)
+          : dir.clone().multiplyScalar(Math.SQRT1_2).addScaledVector(perpCW, Math.SQRT1_2).normalize();
         const infoR = addCornerElbow3D(pEnd, dir.clone().negate(), dOutR, rightElbow, pipeR, bendR, stubMat);
         sEnd = infoR.pIn;
         threeState.labels.push({
-          pos: infoR.pOut.clone().add(dOutR.clone().multiplyScalar(0.32)).add(new THREE.Vector3(0.1, 0.22, -0.1)),
-          text: `${rightElbow}° (1R)`,
-          cls: "elbow90"
+          anchor: infoR.pOut.clone(),
+          pos: infoR.pOut.clone().addScaledVector(dOutR, 0.72).add(new THREE.Vector3(0.45, 0.42, -0.15)),
+          text: elbowLabelText(rightElbow),
+          cls: infoR.is90 ? "elbow90" : "elbow",
+          priority: 3
         });
       }
 
       addCylinderBetween(sStart, sEnd, pipeR, pipeMat);
-      if (sStart.distanceTo(sEnd) > 0.4) {
+      threeState.pipeSeg = { a: sStart.clone(), b: sEnd.clone() };
+      if (sStart.distanceTo(sEnd) > 0.35) {
         for (let t = 0.25; t <= 0.76; t += 0.25) {
           const rp = new THREE.Vector3().lerpVectors(sStart, sEnd, t);
-          addFlangeRing(rp, dir, pipeR * 0.99, isDark ? 0x93c5fd : 0x1d4ed8);
+          addFlangeRing(rp, dir, pipeR * 0.99, flangeColor);
         }
       }
 
       const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
+      const midW = pStart.clone().lerp(pCorner, 0.5);
+      const midH = pCorner.clone().lerp(pEnd, 0.5);
+      // 直管の上側法線（左上方へ逃がしてダクト本体に被らせない）
+      const upNormal = new THREE.Vector3(-dir.y, dir.x, 0).normalize();
+
       threeState.labels.push({
-        pos: midPipe.clone().add(new THREE.Vector3(0, pipeR + 0.45, 0)),
+        anchor: midPipe.clone().addScaledVector(upNormal, pipeR),
+        pos: midPipe.clone().addScaledVector(upNormal, pipeR + 0.98),
         text: `切り出し ${fmt(r.cutLength, 0)} mm`,
-        cls: cutCls
+        cls: cutCls,
+        priority: 1
       });
       threeState.labels.push({
-        pos: midPipe.clone().add(new THREE.Vector3(0.15, -pipeR - 0.3, 0)),
+        anchor: midPipe.clone().addScaledVector(upNormal, -pipeR),
+        pos: midPipe.clone().addScaledVector(upNormal, -pipeR - 0.78),
         text: `対角 ${fmt(r.diagLen, 0)} mm`,
-        cls: "accent"
+        cls: "accent",
+        priority: 2
       });
       threeState.labels.push({
-        pos: pStart.clone().lerp(pCorner, 0.5).add(new THREE.Vector3(0, -0.26, 0.1)),
-        text: `幅 W ${fmt(r.w, 0)} mm`,
-        cls: "dim-w"
+        anchor: midW,
+        pos: midW.clone().add(new THREE.Vector3(0.1, -0.62, 0.25)),
+        text: `W ${fmt(r.w, 0)} mm`,
+        cls: "dim-w",
+        priority: 2
       });
       threeState.labels.push({
-        pos: pCorner.clone().lerp(pEnd, 0.5).add(new THREE.Vector3(0.4, 0, 0)),
-        text: `高さ H ${fmt(r.h, 0)} mm`,
-        cls: "dim-h"
+        anchor: midH,
+        pos: midH.clone().add(new THREE.Vector3(0.95, 0, 0)),
+        text: `H ${fmt(r.h, 0)} mm`,
+        cls: "dim-h",
+        priority: 2
       });
       threeState.target.set(0, (y0 + y1) / 2, 0);
+      fitThreeCameraToGroup();
+    }
+
+    function distPointToSeg2D(px, py, ax, ay, bx, by) {
+      const dx = bx - ax;
+      const dy = by - ay;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 1e-4) return { dist: Math.hypot(px - ax, py - ay), nx: 0, ny: -1 };
+      const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+      const cx = ax + t * dx;
+      const cy = ay + t * dy;
+      const vx = px - cx;
+      const vy = py - cy;
+      const d = Math.hypot(vx, vy);
+      if (d < 1e-3) {
+        const len = Math.sqrt(lenSq);
+        return { dist: 0, nx: -dy / len, ny: dx / len };
+      }
+      return { dist: d, nx: vx / d, ny: vy / d };
     }
 
     function renderThreeFrame() {
@@ -2281,21 +2789,146 @@
       updateThreeCamera();
       threeState.renderer.render(threeState.scene, threeState.camera);
 
-      // 3D座標→2D画面座標へラベルを投影
       const w = els.stage3d.clientWidth || 560;
-      const h = els.stage3d.clientHeight || 300;
-      const htmlParts = [];
+      const h = els.stage3d.clientHeight || 340;
+      const isDark = document.body.classList.contains("dark");
+      const project2D = (v3) => {
+        const v = v3.clone().project(threeState.camera);
+        return {
+          x: (v.x * 0.5 + 0.5) * w,
+          y: (-v.y * 0.5 + 0.5) * h,
+          z: v.z
+        };
+      };
+
+      // 直管の2D投影線分（ラベルが直管本体に被らないように避ける）
+      let pipe2D = null;
+      if (threeState.pipeSeg) {
+        const pa = project2D(threeState.pipeSeg.a);
+        const pb = project2D(threeState.pipeSeg.b);
+        if (pa.z <= 1 && pb.z <= 1) {
+          pipe2D = { ax: pa.x, ay: pa.y, bx: pb.x, by: pb.y };
+        }
+      }
+
+      // 各ラベルを2D座標へ投影し、推定サイズを計算
+      const nodes = [];
       threeState.labels.forEach((item) => {
-        const v = item.pos.clone().project(threeState.camera);
-        if (v.z > 1) return;
-        const x = (v.x * 0.5 + 0.5) * w;
-        const y = (-v.y * 0.5 + 0.5) * h;
-        const clampedX = Math.max(46, Math.min(w - 46, x));
-        const clampedY = Math.max(44, Math.min(h - 18, y));
-        htmlParts.push(
-          `<div class="label-3d ${item.cls}" style="left:${clampedX.toFixed(1)}px;top:${clampedY.toFixed(1)}px;">${escapeHtml(item.text)}</div>`
-        );
+        const p = project2D(item.pos);
+        if (p.z > 1) return;
+        const anc = item.anchor ? project2D(item.anchor) : { x: p.x, y: p.y, z: p.z };
+        const isPrimary = item.cls === "primary" || item.cls === "danger";
+        // 日本語・英数字混在の文字幅を概算（余裕を持たせて重なり防止）
+        let charUnits = 0;
+        for (const ch of item.text) {
+          charUnits += ch.charCodeAt(0) > 127 ? 1.05 : 0.62;
+        }
+        const fontPx = isPrimary ? 12 : 11;
+        const boxW = Math.max(58, charUnits * fontPx + (isPrimary ? 24 : 18));
+        const boxH = isPrimary ? 26 : 22;
+
+        nodes.push({
+          item,
+          ax: anc.x,
+          ay: anc.y,
+          x: p.x,
+          y: p.y,
+          bw: boxW,
+          bh: boxH,
+          priority: item.priority || 2
+        });
       });
+
+      // 安全領域（上部HUDや下部ヒントと被らない範囲）
+      const padTop = 54;
+      const padBottom = 26;
+      const padSide = 8;
+
+      const clampNode = (n) => {
+        const halfW = n.bw / 2;
+        const halfH = n.bh / 2;
+        n.x = Math.max(padSide + halfW, Math.min(w - padSide - halfW, n.x));
+        n.y = Math.max(padTop + halfH, Math.min(h - padBottom - halfH, n.y));
+      };
+
+      nodes.forEach(clampNode);
+
+      // 反復レイアウト調整：直管本体との被り回避 ＋ ラベル同士の重なり解消
+      const pipeClearance = 34;
+      for (let iter = 0; iter < 24; iter++) {
+        // 1. 直管シルエットから押し出す
+        if (pipe2D) {
+          for (const n of nodes) {
+            const res = distPointToSeg2D(n.x, n.y, pipe2D.ax, pipe2D.ay, pipe2D.bx, pipe2D.by);
+            const minClear = pipeClearance + n.bh * 0.45;
+            if (res.dist < minClear) {
+              const push = (minClear - res.dist) * 0.55;
+              n.x += res.nx * push;
+              n.y += res.ny * push;
+              clampNode(n);
+            }
+          }
+        }
+
+        // 2. ラベル同士の重なりを解消
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const a = nodes[i];
+            const b = nodes[j];
+            const overlapX = (a.bw + b.bw) / 2 + 6 - Math.abs(a.x - b.x);
+            const overlapY = (a.bh + b.bh) / 2 + 5 - Math.abs(a.y - b.y);
+            if (overlapX > 0 && overlapY > 0) {
+              // 縦方向に逃がす方が見やすい
+              const dySign = a.y <= b.y ? -1 : 1;
+              const dxSign = a.x <= b.x ? -1 : 1;
+              const wA = a.priority < b.priority ? 0.25 : a.priority > b.priority ? 0.75 : 0.5;
+              const wB = 1 - wA;
+              if (overlapY <= overlapX * 1.15) {
+                const shift = overlapY + 1;
+                a.y += dySign * shift * wA;
+                b.y -= dySign * shift * wB;
+              } else {
+                const shift = overlapX + 1;
+                a.x += dxSign * shift * wA;
+                b.x -= dxSign * shift * wB;
+              }
+              clampNode(a);
+              clampNode(b);
+            }
+          }
+        }
+      }
+
+      // 引き出し線（SVG）とラベルHTMLを描画
+      const lineStroke = (cls) => {
+        if (cls === "danger") return isDark ? "#f87171" : "#dc2626";
+        if (cls === "primary" || cls === "accent") return isDark ? "#60a5fa" : "#0f52ba";
+        if (cls === "dim-w") return isDark ? "#34d399" : "#10b981";
+        if (cls === "dim-h") return isDark ? "#a78bfa" : "#8b5cf6";
+        if (cls === "elbow90") return isDark ? "#fbbf24" : "#d97706";
+        return isDark ? "#94a3b8" : "#64748b";
+      };
+
+      const leaderParts = [];
+      const htmlParts = [];
+      for (const n of nodes) {
+        const dist = Math.hypot(n.x - n.ax, n.y - n.ay);
+        if (dist > 14) {
+          const col = lineStroke(n.item.cls);
+          leaderParts.push(
+            `<line x1="${n.ax.toFixed(1)}" y1="${n.ay.toFixed(1)}" x2="${n.x.toFixed(1)}" y2="${n.y.toFixed(1)}" stroke="${col}" stroke-width="1.2" stroke-dasharray="3 2" stroke-opacity="0.65" />` +
+            `<circle cx="${n.ax.toFixed(1)}" cy="${n.ay.toFixed(1)}" r="2.6" fill="${col}" fill-opacity="0.85" />`
+          );
+        }
+        htmlParts.push(
+          `<div class="label-3d ${n.item.cls}" style="left:${n.x.toFixed(1)}px;top:${n.y.toFixed(1)}px;">${escapeHtml(n.item.text)}</div>`
+        );
+      }
+
+      if (els.leaders3d) {
+        els.leaders3d.setAttribute("viewBox", `0 0 ${w} ${h}`);
+        els.leaders3d.innerHTML = leaderParts.join("");
+      }
       els.overlay3d.innerHTML = htmlParts.join("");
     }
 
@@ -2442,10 +3075,31 @@
       els.lblE90.textContent = fmtAuto(r90, 1);
       els.lblE45.textContent = fmtAuto(r45, 1);
 
+      const k45Sum = Math.round(r45 * 2);
+      const k45H = Math.round((r45 * 2) / 1.41);
+      const k9045Sum = Math.round(r90 + r45);
+      const k9045DiagH = Math.round((r90 + r45) / 1.41);
+      const k90x2H = Math.round(r90 * 2);
+      if (els.kattsukeHint) {
+        const is45x2 = e90Count === 0 && e45Count === 2;
+        const is9045 = e90Count === 1 && e45Count === 1;
+        const is90x2 = e90Count === 2 && e45Count === 0;
+        els.kattsukeHint.innerHTML =
+          `かっつけ高さ目安（直管0）：` +
+          `<span class="${is45x2 ? "kh-active" : ""}">45°×2＝${fmt(k45H, 0)}mm</span>` +
+          ` ／ <span class="${is9045 ? "kh-active" : ""}">90°+45°＝斜め${fmt(k9045DiagH, 0)}mm（垂直${fmt(k9045Sum, 0)}mm）</span>` +
+          ` ／ <span class="${is90x2 ? "kh-active" : ""}">90°×2＝${fmt(k90x2H, 0)}mm</span>`;
+      }
+      if (els.theoryDiaLbl) els.theoryDiaLbl.textContent = `φ${fmt(dia, 0)}`;
+      if (els.theoryK45Eq) els.theoryK45Eq.textContent = `${fmt(k45Sum, 0)} ÷ 1.41 ＝ ${fmt(k45H, 0)} mm`;
+      if (els.theoryK9045Eq) {
+        els.theoryK9045Eq.textContent = `斜め ${fmt(k9045DiagH, 0)} mm（理論 ${fmt(Math.round(dia), 0)} mm） ／ 垂直 ${fmt(k9045Sum, 0)} mm`;
+      }
+
       const isEmptyInput = w === 0 && h === 0;
       const hasDiag = w > 0 && h > 0;
       const diagRound = hasDiag && w === h ? Math.round(w * 1.41) : Math.round(Math.hypot(w, h));
-      const applySqrt2 = !isEmptyInput && e45Count > 0;
+      const applySqrt2 = !isEmptyInput && e45Count > 0 && e90Count === 0;
       const targetRound = applySqrt2 ? Math.round(diagRound * 1.41) : diagRound;
       const totalElbows = e90Count + e45Count;
       const elbowDeductRound = Math.round(e90Count * r90 + e45Count * r45);
@@ -2861,6 +3515,71 @@
         calculate();
       });
     });
+
+    // --- エヴァンゲリオン風 7セグメントデジタル時計 ---
+    const EVA_DIGIT_MAP = {
+      "0": [1, 1, 1, 1, 1, 1, 0],
+      "1": [0, 1, 1, 0, 0, 0, 0],
+      "2": [1, 1, 0, 1, 1, 0, 1],
+      "3": [1, 1, 1, 1, 0, 0, 1],
+      "4": [0, 1, 1, 0, 0, 1, 1],
+      "5": [1, 0, 1, 1, 0, 1, 1],
+      "6": [1, 0, 1, 1, 1, 1, 1],
+      "7": [1, 1, 1, 0, 0, 0, 0],
+      "8": [1, 1, 1, 1, 1, 1, 1],
+      "9": [1, 1, 1, 1, 0, 1, 1]
+    };
+
+    // 1桁あたり 18×30 のシャープな面取り7セグメント座標（a,b,c,d,e,f,g）
+    const EVA_SEG_POLYS = [
+      "3,1 15,1 13,4 5,4",         // a (上)
+      "16,2 18,4 17,14 15,15 13,13 14,5", // b (右上)
+      "15,16 17,17 16,27 14,29 12,26 13,18", // c (右下)
+      "4,27 12,27 14,30 2,30",     // d (下)
+      "2,17 4,16 5,18 4,26 1,29 0,27", // e (左下)
+      "3,2 5,5 4,13 2,15 0,14 1,4", // f (左上)
+      "4,14 13,14 15,15.5 13,17 4,17 2,15.5" // g (中央)
+    ];
+
+    function buildEvaDigitSvg(char, x, y, scale) {
+      const mask = EVA_DIGIT_MAP[char] || EVA_DIGIT_MAP["0"];
+      const polys = EVA_SEG_POLYS.map((pts, idx) =>
+        `<polygon class="eva-seg${mask[idx] ? " on" : ""}" points="${pts}" />`
+      ).join("");
+      return `<g transform="translate(${x}, ${y}) scale(${scale}) skewX(-7)">${polys}</g>`;
+    }
+
+    function updateEvaClock() {
+      const svg = document.getElementById("evaClockSvg");
+      if (!svg) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const ss = String(now.getSeconds()).padStart(2, "0");
+      const colonDim = now.getMilliseconds() >= 550 ? " dim" : "";
+
+      // HH:MM はメインサイズ(scale 1.0)、:SS はエヴァタイマー風にやや小ぶり(scale 0.72)で下揃え
+      const parts = [
+        buildEvaDigitSvg(hh[0], 4, 1, 1.0),
+        buildEvaDigitSvg(hh[1], 26, 1, 1.0),
+        `<g transform="translate(49, 1) skewX(-7)">` +
+          `<rect class="eva-colon${colonDim}" x="0" y="7" width="3.4" height="4.2" rx="0.6" />` +
+          `<rect class="eva-colon${colonDim}" x="0" y="19" width="3.4" height="4.2" rx="0.6" />` +
+        `</g>`,
+        buildEvaDigitSvg(mm[0], 57, 1, 1.0),
+        buildEvaDigitSvg(mm[1], 79, 1, 1.0),
+        `<g transform="translate(102, 9.4) skewX(-7)">` +
+          `<rect class="eva-colon${colonDim}" x="0" y="4.5" width="2.5" height="3.2" rx="0.5" />` +
+          `<rect class="eva-colon${colonDim}" x="0" y="13.5" width="2.5" height="3.2" rx="0.5" />` +
+        `</g>`,
+        buildEvaDigitSvg(ss[0], 109, 9.4, 0.72),
+        buildEvaDigitSvg(ss[1], 125, 9.4, 0.72)
+      ];
+      svg.innerHTML = parts.join("");
+    }
+
+    updateEvaClock();
+    setInterval(updateEvaClock, 500);
 
     loadState();
     updateViewButtons();
