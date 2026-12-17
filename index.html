@@ -444,9 +444,398 @@
       color: var(--text);
     }
 
+    .spec-banner {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      border-radius: 9px;
+      padding: 8px 11px;
+      margin: 10px 0;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .spec-banner strong {
+      color: var(--accent);
+    }
+
+    .spec-table-wrap {
+      overflow-x: auto;
+      margin: 10px 0;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      text-align: left;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .spec-table th {
+      background: var(--chip-bg);
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 0.72rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .spec-table tbody tr {
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+
+    .spec-table tbody tr:hover {
+      background: var(--chip-bg);
+    }
+
+    .spec-table tbody tr.is-selected {
+      background: var(--accent-soft);
+    }
+
+    .spec-table tbody tr.is-selected td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .spec-row-hint {
+      display: inline-block;
+      margin-left: 5px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      opacity: 0.85;
+    }
+
+    .spec-detail-card {
+      background: var(--svg-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin: 10px 0 6px;
+    }
+
+    .spec-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .spec-detail-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .spec-detail-dia {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .spec-detail-svg {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+
+    .spec-detail-svg svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .spec-detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .spec-metric-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 8px;
+    }
+
+    .spec-metric-box .mk {
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .spec-metric-box .mv {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-top: 1px;
+    }
+
+    .spec-detail-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .maker-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 10px 0 8px;
+    }
+
+    .maker-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+    }
+
+    .maker-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      min-height: 28px;
+      border-radius: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .maker-tab:hover {
+      color: var(--text);
+    }
+
+    .maker-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+    }
+
+    .maker-doc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      min-height: 30px;
+      border-radius: 7px;
+      border: 1px solid var(--accent);
+      background: var(--card);
+      color: var(--accent);
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .maker-doc-link:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .maker-spec-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--chip-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .branch-kind-toggle {
+      display: inline-flex;
+      gap: 3px;
+      padding: 2px;
+      border-radius: 7px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .branch-kind-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 2px 8px;
+      min-height: 22px;
+      border-radius: 5px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .branch-kind-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .fukagawa-size-bar {
+      display: none;
+      background: var(--svg-bg);
+      border: 1.5px solid var(--accent);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin: 8px 0 10px;
+      gap: 8px;
+    }
+
+    .fukagawa-size-bar.is-visible {
+      display: block;
+    }
+
+    .fukagawa-size-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .fukagawa-size-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .fukagawa-size-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+
+    .fukagawa-size-ctrl label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .fukagawa-select-row {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .fukagawa-select-row select {
+      flex: 1;
+      min-width: 0;
+      min-height: 34px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .fukagawa-step-btn {
+      min-width: 32px;
+      min-height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .fukagawa-step-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .fukagawa-dim-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .fukagawa-dim-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .fukagawa-dim-chip strong {
+      color: var(--accent);
+    }
+
     @media (max-width: 560px) {
       .theory-formula-grid {
         grid-template-columns: 1fr;
+      }
+      .spec-detail-metrics {
+        grid-template-columns: 1fr;
+      }
+      .fukagawa-size-grid {
+        grid-template-columns: 1fr;
+      }
+      .maker-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .maker-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .maker-doc-link {
+        justify-content: center;
       }
     }
 
@@ -687,10 +1076,11 @@
     .stage-3d {
       position: relative;
       width: 100%;
-      height: 250px;
+      height: 280px;
       border-radius: 10px;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 30%, rgba(59, 130, 246, 0.07), transparent 72%), var(--svg-bg);
+      background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.14), transparent 72%), var(--svg-bg);
+      border: 1px solid var(--border);
       display: none;
       touch-action: none;
       cursor: grab;
@@ -1556,7 +1946,6 @@
       box-shadow: 0 0 0 3px rgba(143, 79, 24, 0.18);
     }
 
-
     /* === 数値入力・数値表示枠のワイド化 === */
     .label-sub {
       font-size: 0.68rem;
@@ -1681,7 +2070,6 @@
         font-size: 0.88rem;
       }
     }
-
   </style>
 </head>
 <body>
@@ -1947,6 +2335,183 @@
       </div>
     </details>
 
+    <details class="theory-details" id="fittingSpecDetails">
+      <summary>
+        <div>継ぎ手規格<span class="theory-badge">JIS A 4009・芯〜差込口図面＆サイズ確認（タップで開閉）</span></div>
+        <span class="theory-chev">▼</span>
+      </summary>
+      <div class="theory-body">
+        <div class="maker-bar">
+          <div class="maker-tabs" id="makerTabs" role="tablist" aria-label="規格表示">
+            <button type="button" class="maker-tab active" data-maker="jis">JIS共通標準</button>
+          </div>
+          <a id="makerDocLink" class="maker-doc-link" href="https://www.kurimoto.co.jp/download/data/j03/catalog_spiralduct.pdf" target="_blank" rel="noopener noreferrer">
+            JIS標準・参考カタログPDFを開く ↗
+          </a>
+        </div>
+
+        <div class="fukagawa-size-bar is-visible" id="kurimotoSizeBar" aria-label="JIS共通標準 継手サイズ変更パネル">
+          <div class="fukagawa-size-head">
+            <div class="fukagawa-size-title">JIS共通標準 継手 サイズ指定・寸法確認</div>
+          </div>
+          <div class="fukagawa-size-grid">
+            <div class="fukagawa-size-ctrl">
+              <label for="kmDia1Select" id="kmDia1Label">主口径（呼び径 D1）</label>
+              <div class="fukagawa-select-row">
+                <button type="button" class="fukagawa-step-btn" id="kmDia1DecBtn" aria-label="主口径を1サイズ下げる">−</button>
+                <select id="kmDia1Select"></select>
+                <button type="button" class="fukagawa-step-btn" id="kmDia1IncBtn" aria-label="主口径を1サイズ上げる">＋</button>
+              </div>
+            </div>
+            <div class="fukagawa-size-ctrl" id="kmDia2Wrap">
+              <label for="kmDia2Select" id="kmDia2Label">相手径（T管枝管 / R管小径 D2）</label>
+              <div class="fukagawa-select-row">
+                <button type="button" class="fukagawa-step-btn" id="kmDia2DecBtn" aria-label="相手径を1サイズ下げる">−</button>
+                <select id="kmDia2Select"></select>
+                <button type="button" class="fukagawa-step-btn" id="kmDia2IncBtn" aria-label="相手径を1サイズ上げる">＋</button>
+              </div>
+            </div>
+          </div>
+          <div class="fukagawa-dim-strip" id="kmDimStrip"></div>
+        </div>
+
+        <div class="spec-banner" id="specBannerBox">
+          <strong>【JIS共通標準規格（芯〜差込口基準）】</strong>
+          各メーカーの標準継ぎ手は <strong>JIS A 4009</strong> および <strong>公共建築工事標準仕様書</strong> に基づく共通基準で製作されています。直管の切り出し計算では、以下の<strong>「芯（交点・中心）から差込口（ビード突き当たり）までの距離」</strong>をそのまま基準寸法として使用します（現在の設定径：<strong id="specBannerDia">φ150</strong>）。
+        </div>
+
+        <div class="theory-sub">芯から継ぎ手の差込口（ビード）までの距離図面</div>
+        <div class="theory-svg-wrap">
+          <svg viewBox="0 0 680 265" role="img" aria-label="芯から継ぎ手の差込口までの距離図面">
+            <!-- 上段：エルボ（90°・45°）の芯〜差込口距離 -->
+            <text x="16" y="20" dominant-baseline="central" fill="var(--text)" font-size="13" font-weight="800">① エルボ：芯（交点）から差込口（ビード）までの距離</text>
+
+            <!-- 90°エルボ -->
+            <rect x="34" y="64" width="110" height="44" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.6" />
+            <text x="89" y="86" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="11" font-weight="700">切り出し直管</text>
+            <line x1="144" y1="58" x2="144" y2="114" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 144 64 L 182 64 A 48 48 0 0 1 230 112 L 230 132 L 186 132 L 186 112 A 4 4 0 0 0 182 108 L 144 108 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" />
+            <line x1="28" y1="86" x2="208" y2="86" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" />
+            <line x1="208" y1="86" x2="208" y2="146" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" />
+            <circle cx="208" cy="86" r="3.6" fill="var(--accent)" />
+            <line x1="144" y1="42" x2="144" y2="56" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2" />
+            <line x1="208" y1="42" x2="208" y2="80" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2" />
+            <line x1="144" y1="48" x2="208" y2="48" stroke="var(--accent)" stroke-width="2" />
+            <text x="176" y="36" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-size="11.5" font-weight="800">芯〜差込口 ＝ 1.0R (φ)</text>
+            <text x="144" y="128" text-anchor="middle" dominant-baseline="central" fill="#dc2626" font-size="10.5" font-weight="700">差込口(ビード)</text>
+            <text x="220" y="86" dominant-baseline="central" fill="var(--accent)" font-size="10.5" font-weight="800">芯</text>
+
+            <!-- 45°エルボ -->
+            <rect x="336" y="70" width="104" height="40" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.6" />
+            <line x1="440" y1="64" x2="440" y2="116" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M 440 70 L 464 70 L 494 40 L 522 68 L 490 100 A 24 24 0 0 0 474 110 L 440 110 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" />
+            <line x1="330" y1="90" x2="474" y2="90" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" />
+            <line x1="474" y1="90" x2="518" y2="46" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="4 3" />
+            <circle cx="474" cy="90" r="3.6" fill="var(--accent)" />
+            <line x1="440" y1="42" x2="440" y2="62" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2" />
+            <line x1="474" y1="42" x2="474" y2="84" stroke="var(--accent)" stroke-width="1.1" stroke-dasharray="2 2" />
+            <line x1="440" y1="48" x2="474" y2="48" stroke="var(--accent)" stroke-width="2" />
+            <text x="457" y="36" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-size="11.5" font-weight="800">芯〜差込口 ＝ 0.4R</text>
+            <text x="440" y="128" text-anchor="middle" dominant-baseline="central" fill="#dc2626" font-size="10.5" font-weight="700">差込口(ビード)</text>
+            <text x="546" y="88" dominant-baseline="central" fill="var(--muted)" font-size="11">ビード位置までの距離を</text>
+            <text x="546" y="106" dominant-baseline="central" fill="var(--muted)" font-size="11">芯々長から差し引きます</text>
+
+            <!-- 区切り線 -->
+            <line x1="16" y1="152" x2="664" y2="152" stroke="var(--border)" stroke-width="1.1" stroke-dasharray="4 4" />
+
+            <!-- 下段：T管・レジューサー・FD/VD の芯〜差込口距離 -->
+            <text x="16" y="170" dominant-baseline="central" fill="var(--text)" font-size="13" font-weight="800">② T管・異径レジューサー・ダンパー（FD/VD）：中心（芯）から各差込口までの距離</text>
+
+            <!-- 直管左右 -->
+            <rect x="44" y="206" width="116" height="38" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.5" />
+            <rect x="364" y="206" width="116" height="38" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.5" />
+            <!-- 継ぎ手本体（差込口〜差込口） -->
+            <rect x="160" y="203" width="204" height="44" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+            <line x1="160" y1="197" x2="160" y2="253" stroke="#dc2626" stroke-width="2.4" />
+            <line x1="364" y1="197" x2="364" y2="253" stroke="#dc2626" stroke-width="2.4" />
+            <!-- 中心芯線 -->
+            <line x1="262" y1="186" x2="262" y2="255" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3" />
+            <circle cx="262" cy="225" r="3.6" fill="var(--accent)" />
+            <!-- 芯〜左右差込口の距離 -->
+            <line x1="160" y1="192" x2="262" y2="192" stroke="var(--accent)" stroke-width="1.8" />
+            <line x1="262" y1="192" x2="364" y2="192" stroke="var(--accent)" stroke-width="1.8" />
+            <text x="211" y="182" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-size="11" font-weight="800">芯〜差込口 (L/2)</text>
+            <text x="313" y="182" text-anchor="middle" dominant-baseline="central" fill="var(--accent)" font-size="11" font-weight="800">芯〜差込口 (L/2)</text>
+            <text x="262" y="225" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="11" font-weight="800">差込口間（有効長 L）</text>
+
+            <text x="500" y="212" dominant-baseline="central" fill="var(--text)" font-size="11.5" font-weight="700">● 各継ぎ手の見方：</text>
+            <text x="500" y="230" dominant-baseline="central" fill="var(--muted)" font-size="11">下の表をタップすると、現在の</text>
+            <text x="500" y="246" dominant-baseline="central" fill="var(--muted)" font-size="11">ダクト径での芯〜差込口数値を表示</text>
+          </svg>
+        </div>
+
+        <div class="spec-table-wrap">
+          <table class="spec-table" id="fittingSpecTable">
+            <thead>
+              <tr>
+                <th>継ぎ手の種類（タップで図解）</th>
+                <th>芯〜差込口までの距離（現在φ）</th>
+                <th id="tblSpecHeadNote">計算式・現場での基準（JIS共通標準）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-selected" data-fitting="press-elbow">
+                <td><strong>90°／45° プレスエルボ</strong><span class="spec-row-hint">▶図解</span></td>
+                <td><span class="spec-badge" id="tblDistPress">90°: 150mm / 45°: 60mm</span></td>
+                <td id="tblNotePress">90°＝<strong>1.0×φ</strong>、45°＝<strong>0.4×φ</strong>（芯〜ビード突き当たり）。</td>
+              </tr>
+              <tr data-fitting="segment-elbow">
+                <td><strong>エビ曲（セグメントエルボ）</strong><span class="spec-row-hint">▶図解</span></td>
+                <td><span class="spec-badge" id="tblDistSegment">1.5R: 225mm (1R: 150mm)</span></td>
+                <td id="tblNoteSegment">φ225〜φ250以上の大口径は標準 <strong>1.5×φ</strong>（特注で 1.0×φ）。</td>
+              </tr>
+              <tr data-fitting="tee">
+                <td><strong>T管・Y管（枝管）</strong><span class="spec-row-hint">▶図解</span></td>
+                <td><span class="spec-badge" id="tblDistTee">片側 125mm（全長 250mm）</span></td>
+                <td>分岐芯〜差込口の目安は <strong>0.5φ＋50mm</strong>（主管両端間 L＝φ＋100mm）。</td>
+              </tr>
+              <tr data-fitting="reducer">
+                <td><strong>レジューサー（異径管）</strong><span class="spec-row-hint">▶図解</span></td>
+                <td><span class="spec-badge" id="tblDistReducer">中心から L/2（目安 75〜125mm）</span></td>
+                <td>中心〜大径・小径差込口は <strong>有効長 L ÷ 2</strong>（径差が大きいほど長くなります）。</td>
+              </tr>
+              <tr data-fitting="damper">
+                <td><strong>FD・VD（各種ダンパー）</strong><span class="spec-row-hint">▶図解</span></td>
+                <td><span class="spec-badge" id="tblDistDamper">VD: 60mm / FD: 95mm</span></td>
+                <td id="tblNoteDamper">ダクト径に応じて段階的に長くなります（羽根芯〜前後差込口＝有効長 L ÷ 2）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="spec-detail-card" id="fittingDetailCard" aria-live="polite">
+          <div class="spec-detail-head">
+            <div class="spec-detail-title" id="fittingDetailTitle">90°／45° プレスエルボの芯〜差込口図解</div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div class="branch-kind-toggle" id="branchKindToggle" style="display:none;" role="group" aria-label="T管・Y管切替">
+                <button type="button" class="branch-kind-btn active" data-branch="tee">T管（90°分岐）</button>
+                <button type="button" class="branch-kind-btn" data-branch="y">Y管（45°分岐）</button>
+              </div>
+              <span class="spec-detail-dia" id="fittingDetailDia">現在の設定径：φ150</span>
+              <span class="maker-spec-pill" id="fittingDetailMaker">JIS共通標準</span>
+            </div>
+          </div>
+          <div class="spec-detail-svg" id="fittingDetailSvg"></div>
+          <div class="spec-detail-metrics">
+            <div class="spec-metric-box">
+              <div class="mk">芯〜差込口（ビード）までの距離</div>
+              <div class="mv" id="fittingMetricS">90°＝150 mm ／ 45°＝60 mm</div>
+            </div>
+            <div class="spec-metric-box">
+              <div class="mk">切り出し計算での差し引き基準</div>
+              <div class="mv" id="fittingMetricL">1個あたり 1.0R / 0.4R を差し引く</div>
+            </div>
+          </div>
+          <div class="spec-detail-note" id="fittingDetailNote"></div>
+        </div>
+      </div>
+    </details>
+
     <div class="card">
       <div class="section-head">
         <div class="section-title">計算履歴（直近10件・タップで呼出）</div>
@@ -2030,6 +2595,12 @@
     let e90Count = 0;
     let e45Count = 2;
     let diagramView = "2d";
+    let selectedFittingKey = "press-elbow";
+    let selectedBranchKind = "tee";
+    let selectedMakerKey = "jis";
+    const KURIMOTO_SIZES = [75, 100, 125, 150, 175, 200, 225, 250, 275, 300, 325, 350, 400, 450, 500];
+    let kurimotoD1 = 150;
+    let kurimotoD2 = 100;
     let historyItems = [];
     let toastTimer = null;
 
@@ -2076,6 +2647,40 @@
       clearHistoryBtn: document.getElementById("clearHistoryBtn"),
       themeSwitcher: document.getElementById("themeSwitcher"),
       historyList: document.getElementById("historyList"),
+      fittingSpecTable: document.getElementById("fittingSpecTable"),
+      makerTabs: document.getElementById("makerTabs"),
+      makerDocLink: document.getElementById("makerDocLink"),
+      kurimotoSizeBar: document.getElementById("kurimotoSizeBar"),
+      applyKurimotoDiaBtn: document.getElementById("applyKurimotoDiaBtn"),
+      kmDia1Label: document.getElementById("kmDia1Label"),
+      kmDia1Select: document.getElementById("kmDia1Select"),
+      kmDia1DecBtn: document.getElementById("kmDia1DecBtn"),
+      kmDia1IncBtn: document.getElementById("kmDia1IncBtn"),
+      kmDia2Wrap: document.getElementById("kmDia2Wrap"),
+      kmDia2Label: document.getElementById("kmDia2Label"),
+      kmDia2Select: document.getElementById("kmDia2Select"),
+      kmDia2DecBtn: document.getElementById("kmDia2DecBtn"),
+      kmDia2IncBtn: document.getElementById("kmDia2IncBtn"),
+      kmDimStrip: document.getElementById("kmDimStrip"),
+      specBannerBox: document.getElementById("specBannerBox"),
+      specBannerDia: document.getElementById("specBannerDia"),
+      tblSpecHeadNote: document.getElementById("tblSpecHeadNote"),
+      tblDistPress: document.getElementById("tblDistPress"),
+      tblNotePress: document.getElementById("tblNotePress"),
+      tblDistSegment: document.getElementById("tblDistSegment"),
+      tblNoteSegment: document.getElementById("tblNoteSegment"),
+      tblDistTee: document.getElementById("tblDistTee"),
+      tblDistReducer: document.getElementById("tblDistReducer"),
+      tblDistDamper: document.getElementById("tblDistDamper"),
+      tblNoteDamper: document.getElementById("tblNoteDamper"),
+      fittingDetailTitle: document.getElementById("fittingDetailTitle"),
+      fittingDetailDia: document.getElementById("fittingDetailDia"),
+      fittingDetailMaker: document.getElementById("fittingDetailMaker"),
+      branchKindToggle: document.getElementById("branchKindToggle"),
+      fittingDetailSvg: document.getElementById("fittingDetailSvg"),
+      fittingMetricS: document.getElementById("fittingMetricS"),
+      fittingMetricL: document.getElementById("fittingMetricL"),
+      fittingDetailNote: document.getElementById("fittingDetailNote"),
       toast: document.getElementById("toast"),
       whModal: document.getElementById("whModal"),
       openAdjWBtn: document.getElementById("openAdjWBtn"),
@@ -2518,22 +3123,31 @@
           alpha: true
         });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
 
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(36, 16 / 9, 0.1, 100);
 
-        const amb = new THREE.AmbientLight(0xffffff, 0.72);
+        const amb = new THREE.AmbientLight(0xffffff, 0.65);
         scene.add(amb);
 
-        const dir1 = new THREE.DirectionalLight(0xffffff, 0.95);
+        const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x334155, 0.45);
+        scene.add(hemi);
+
+        const dir1 = new THREE.DirectionalLight(0xffffff, 1.05);
         dir1.position.set(5, 10, 7);
+        dir1.castShadow = true;
+        dir1.shadow.mapSize.set(1024, 1024);
         scene.add(dir1);
 
-        const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.5);
+        const dir2 = new THREE.DirectionalLight(0x93c5fd, 0.55);
         dir2.position.set(-6, 4, -5);
         scene.add(dir2);
 
-        const rim = new THREE.DirectionalLight(0xe0f2fe, 0.35);
+        const rim = new THREE.DirectionalLight(0xe0f2fe, 0.42);
         rim.position.set(0, -4, 6);
         scene.add(rim);
 
@@ -2733,37 +3347,28 @@
     }
 
     // 芯（交点 pCorner）を厳密に固定して半透明3Dエルボを描画する関数
-    // dIn: 芯から切り出し直管側へ向かう単位ベクトル
-    // dOut: 芯から外側接続ダクト側へ向かう単位ベクトル
-    // 2接線の交点が寸分違わず pCorner（幅・高さ・奥行きの基準点）に一致する！
     function addCornerElbow3D(pCorner, dIn, dOut, elbowType, pipeR, bendR, stubMat) {
       const is90 = elbowType === "90";
       const colorHex = is90 ? 0xf59e0b : 0x2563eb;
       const uIn = dIn.clone().normalize();
       const uOut = dOut.clone().normalize();
 
-      // 2ベクトルがなす内角 phi と曲がり角 alpha = PI - phi
       const dot = Math.max(-0.9999, Math.min(0.9999, uIn.dot(uOut)));
       const phi = Math.acos(dot);
-      const alpha = Math.PI - phi; // 90°エルボなら PI/2、45°エルボなら PI/4
+      const alpha = Math.PI - phi;
       const halfAlpha = alpha / 2;
 
-      // 芯から継ぎ目までの距離（控え長 T = R * tan(alpha / 2)：90°=1.0R, 45°≈0.414R）
       const tangentLen = bendR * Math.tan(halfAlpha);
 
-      // 直管との継ぎ目 P_in、外側接続管との継ぎ目 P_out
       const pIn = pCorner.clone().addScaledVector(uIn, tangentLen);
       const pOut = pCorner.clone().addScaledVector(uOut, tangentLen);
 
-      // 円弧の中心 C：二等分線方向に R / cos(alpha/2) だけ内側
       const bis = uIn.clone().add(uOut).normalize();
       const centerDist = bendR / Math.cos(halfAlpha);
       const center = pCorner.clone().addScaledVector(bis, centerDist);
 
-      // C→pIn と C→pOut の単位ベクトルで厳密な円弧を生成
       const e1 = pIn.clone().sub(center).normalize();
       const e2Raw = pOut.clone().sub(center).normalize();
-      // e1と直交する円弧平面内ベクトル e2Perp
       const e2Perp = e2Raw.clone().addScaledVector(e1, -e2Raw.dot(e1)).normalize();
 
       class CornerArcCurve extends THREE.Curve {
@@ -2789,11 +3394,9 @@
       });
       threeState.group.add(new THREE.Mesh(tubeGeom, elbowMat));
 
-      // 継ぎ目フランジリング（直管側 P_in ＆ 出口側 P_out）
       addFlangeRing(pIn, uIn, pipeR, colorHex);
       addFlangeRing(pOut, uOut, pipeR * 0.99, colorHex);
 
-      // 芯（交点 pCorner）と芯線（P_in → pCorner → P_out）を視覚化して位置を明示
       addLine3D(pIn, pCorner, colorHex, true, 0.95);
       addLine3D(pCorner, pOut, colorHex, true, 0.95);
       const dotGeom = new THREE.SphereGeometry(pipeR * 0.22, 16, 16);
@@ -2802,7 +3405,6 @@
       dotMesh.position.copy(pCorner);
       threeState.group.add(dotMesh);
 
-      // エルボ出口から外へ伸びる短い接続ダクト（芯 pCorner の延長線上）
       const pStubEnd = pOut.clone().addScaledVector(uOut, 0.55);
       addCylinderBetween(pOut, pStubEnd, pipeR * 0.92, stubMat);
 
@@ -2821,7 +3423,6 @@
       box.getBoundingSphere(sphere);
       const radius = Math.max(1.5, sphere.radius);
       const fovRad = (threeState.camera.fov * Math.PI) / 180;
-      // ダクト径に左右されず、見やすい均一サイズで収まる距離にフィット
       const aspect = (els.stage3d.clientWidth || 560) / (els.stage3d.clientHeight || 340);
       const narrowBoost = aspect < 1.35 ? 1.12 : 1.0;
       const idealDist = (radius / Math.sin(fovRad / 2)) * 1.18 * narrowBoost;
@@ -2851,10 +3452,26 @@
       grid.userData.ignoreFit = true;
       threeState.group.add(grid);
 
+      // 基準床面のソフトな反射/マットプレート
+      const basePlateGeo = new THREE.PlaneGeometry(9.6, 9.6);
+      const basePlateMat = new THREE.MeshStandardMaterial({
+        color: isDark ? 0x0f172a : 0xe2e8f0,
+        roughness: 0.85,
+        metalness: 0.05,
+        transparent: true,
+        opacity: isDark ? 0.35 : 0.45,
+        depthWrite: false
+      });
+      const basePlate = new THREE.Mesh(basePlateGeo, basePlateMat);
+      basePlate.rotation.x = -Math.PI / 2;
+      basePlate.position.y = floorY - 0.005;
+      basePlate.userData.ignoreFit = true;
+      threeState.group.add(basePlate);
+
       const pipeMat = new THREE.MeshStandardMaterial({
         color: r.isNegative ? (isDark ? 0xf87171 : 0xdc2626) : (isDark ? 0x60a5fa : 0x3b82f6),
-        metalness: 0.58,
-        roughness: 0.28
+        metalness: 0.68,
+        roughness: 0.22
       });
       const flangeColor = r.isNegative ? (isDark ? 0xfca5a5 : 0xb91c1c) : (isDark ? 0x93c5fd : 0x1d4ed8);
       const stubMat = new THREE.MeshStandardMaterial({
@@ -2866,7 +3483,6 @@
         depthWrite: false
       });
 
-      // ダクトが太すぎて図形や角度を潰さないバランスの良い径
       const pipeR = 0.21;
       const modeTitle = r.isEmptyInput
         ? "立体図（芯々基準・未入力）"
@@ -2880,9 +3496,7 @@
       const elbowTanFactor = (t) => (t === "90" ? 1.0 : t === "45" ? 0.4142 : 0);
       const elbowLabelText = (t) => `${t}° (${t === "90" ? "1R" : "0.4R"})`;
 
-      // ---------------------------------------------------------
       // ケース1：未入力 または 45°振りなしの片側直線（Wのみ＝水平 / Hのみ＝垂直）
-      // ---------------------------------------------------------
       if (r.isEmptyInput || (!r.hasDiag && !r.applySqrt2)) {
         const isVertical = !r.isEmptyInput && r.h > 0 && r.w === 0;
         const sumTan = elbowTanFactor(leftElbow) + elbowTanFactor(rightElbow);
@@ -2945,7 +3559,9 @@
 
         addLine3D(pA, pB, isVertical ? heightHex : widthHex, true, 0.55);
         addCylinderBetween(sA, sB, pipeR, pipeMat);
-        threeState.pipeSeg = { a: sA.clone(), b: sB.clone() };
+      addFlangeRing(sA, dir, pipeR * 1.02, flangeColor);
+      addFlangeRing(sB, dir, pipeR * 1.02, flangeColor);
+      threeState.pipeSeg = { a: sA.clone(), b: sB.clone() };
         if (sA.distanceTo(sB) > 0.35) {
           for (let t = 0.25; t <= 0.76; t += 0.25) {
             const rp = new THREE.Vector3().lerpVectors(sA, sB, t);
@@ -2993,9 +3609,7 @@
         return;
       }
 
-      // ---------------------------------------------------------
       // ケース2：45°のみ＋片側のみ入力（幅Wのみ＝水平45°振り / 高さHのみ＝垂直45°立ち上がり）
-      // ---------------------------------------------------------
       if (r.applySqrt2 && !r.hasDiag) {
         const isWidthOnly = r.w > 0;
         const span = 1.9;
@@ -3130,9 +3744,7 @@
         return;
       }
 
-      // ---------------------------------------------------------
       // ケース3：45°のみ＋W・H両方あり（立体45°振り・×1.41）
-      // ---------------------------------------------------------
       if (r.applySqrt2) {
         const rawDiag = Math.hypot(r.w, r.h) || 1;
         const targetDiag3D = 1.95;
@@ -3271,9 +3883,7 @@
         return;
       }
 
-      // ---------------------------------------------------------
       // ケース4：W・H両方あり＋対角長そのまま（0個、90°×1、90°×2、または 90°×1＋45°×1）
-      // ---------------------------------------------------------
       const rawDiag = Math.hypot(r.w, r.h) || 1;
       const targetDiag3D = 2.95;
       const dxSpan = Math.max(0.55, (r.w / rawDiag) * targetDiag3D);
@@ -3341,7 +3951,6 @@
       const midPipe = sStart.clone().add(sEnd).multiplyScalar(0.5);
       const midW = pStart.clone().lerp(pCorner, 0.5);
       const midH = pCorner.clone().lerp(pEnd, 0.5);
-      // 直管の上側法線（左上方へ逃がしてダクト本体に被らせない）
       const upNormal = new THREE.Vector3(-dir.y, dir.x, 0).normalize();
 
       threeState.labels.push({
@@ -3411,7 +4020,6 @@
         };
       };
 
-      // 直管の2D投影線分（ラベルが直管本体に被らないように避ける）
       let pipe2D = null;
       if (threeState.pipeSeg) {
         const pa = project2D(threeState.pipeSeg.a);
@@ -3421,14 +4029,12 @@
         }
       }
 
-      // 各ラベルを2D座標へ投影し、推定サイズを計算
       const nodes = [];
       threeState.labels.forEach((item) => {
         const p = project2D(item.pos);
         if (p.z > 1) return;
         const anc = item.anchor ? project2D(item.anchor) : { x: p.x, y: p.y, z: p.z };
         const isPrimary = item.cls === "primary" || item.cls === "danger";
-        // 日本語・英数字混在の文字幅を概算（余裕を持たせて重なり防止）
         let charUnits = 0;
         for (const ch of item.text) {
           charUnits += ch.charCodeAt(0) > 127 ? 1.05 : 0.62;
@@ -3449,7 +4055,6 @@
         });
       });
 
-      // 安全領域（上部HUDや下部ヒントと被らない範囲）
       const padTop = 54;
       const padBottom = 26;
       const padSide = 8;
@@ -3463,10 +4068,8 @@
 
       nodes.forEach(clampNode);
 
-      // 反復レイアウト調整：直管本体との被り回避 ＋ ラベル同士の重なり解消
       const pipeClearance = 34;
       for (let iter = 0; iter < 24; iter++) {
-        // 1. 直管シルエットから押し出す
         if (pipe2D) {
           for (const n of nodes) {
             const res = distPointToSeg2D(n.x, n.y, pipe2D.ax, pipe2D.ay, pipe2D.bx, pipe2D.by);
@@ -3480,7 +4083,6 @@
           }
         }
 
-        // 2. ラベル同士の重なりを解消
         for (let i = 0; i < nodes.length; i++) {
           for (let j = i + 1; j < nodes.length; j++) {
             const a = nodes[i];
@@ -3488,7 +4090,6 @@
             const overlapX = (a.bw + b.bw) / 2 + 6 - Math.abs(a.x - b.x);
             const overlapY = (a.bh + b.bh) / 2 + 5 - Math.abs(a.y - b.y);
             if (overlapX > 0 && overlapY > 0) {
-              // 縦方向に逃がす方が見やすい
               const dySign = a.y <= b.y ? -1 : 1;
               const dxSign = a.x <= b.x ? -1 : 1;
               const wA = a.priority < b.priority ? 0.25 : a.priority > b.priority ? 0.75 : 0.5;
@@ -3509,7 +4110,6 @@
         }
       }
 
-      // 引き出し線（SVG）とラベルHTMLを描画
       const lineStroke = (cls) => {
         if (cls === "danger") return isDark ? "#f87171" : "#dc2626";
         if (cls === "primary" || cls === "accent") return isDark ? "#60a5fa" : "#0f52ba";
@@ -3561,7 +4161,6 @@
           renderThreeFrame();
           return;
         }
-        // オフライン等でThree.jsが使えない場合のSVGフォールバック
         els.stage3d.classList.remove("active");
         if (els.stage2d) els.stage2d.style.display = "block";
         render3DSideDiagram(r, leftElbow, rightElbow, elbowSummary);
@@ -3625,7 +4224,6 @@
         return;
       }
 
-      // 2D図（W・H両方あり）：ダクトは常に真横（水平）表記＋両端の半透明エルボ＋幅・高さ・対角寸法
       const x1 = leftElbow ? 135 : 105;
       const x2 = rightElbow ? 425 : 455;
       const cy = 122;
@@ -3643,28 +4241,23 @@
         : "";
 
       svg.innerHTML = `
-        <!-- 半透明エルボ（使用継ぎ手） -->
         ${leftSvg}
         ${rightSvg}
 
-        <!-- 真横（水平）の切り出し直管 -->
         <rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" fill="var(--svg-duct)" fill-opacity="0.22" stroke="var(--svg-duct)" stroke-width="2.2" />
         <line x1="${x1 + 4}" y1="${cy - 6}" x2="${x2 - 4}" y2="${cy - 6}" stroke="#ffffff" stroke-width="2" opacity="0.55" />
         <text x="280" y="${cy + 4}" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">φ${fmt(r.dia, 0)} 直管</text>
 
-        <!-- 切り出し寸法ラインとバッジ -->
         <line x1="${x1}" y1="88" x2="${x2}" y2="88" stroke="var(--accent)" stroke-width="1.5" />
         <line x1="${x1}" y1="81" x2="${x1}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
         <line x1="${x2}" y1="81" x2="${x2}" y2="95" stroke="var(--accent)" stroke-width="1.5" />
         <rect x="200" y="59" width="160" height="23" rx="11.5" fill="var(--card)" stroke="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" stroke-width="1.3" />
         <text x="280" y="74.5" text-anchor="middle" fill="${r.isNegative ? "var(--danger-text)" : "var(--accent)"}" font-size="12" font-weight="800">切り出し ${fmt(r.cutLength, 0)} mm</text>
 
-        <!-- 端〜端の基準寸法ライン（対象長） -->
         <line x1="95" y1="186" x2="465" y2="186" stroke="var(--svg-guide)" stroke-width="1.3" stroke-dasharray="4 3" />
         <circle cx="95" cy="186" r="3.5" fill="var(--accent)" />
         <circle cx="465" cy="186" r="3.5" fill="var(--accent)" />
 
-        <!-- 幅・高さ・対角の寸法まとめ -->
         <text x="280" y="207" text-anchor="middle" fill="var(--text)" font-size="11.5" font-weight="700">幅 W = ${fmt(r.w, 0)} mm ／ 高さ H = ${fmt(r.h, 0)} mm ／ 対角 ${fmt(r.diagLen, 0)} mm${r.applySqrt2 ? `（×1.41＝${fmt(r.targetLen, 0)} mm）` : ""}</text>
 
         ${leftTag}
@@ -3705,6 +4298,7 @@
       if (els.theoryK9045Eq) {
         els.theoryK9045Eq.textContent = `斜め ${fmt(k9045DiagH, 0)} mm（理論 ${fmt(Math.round(dia), 0)} mm） ／ 垂直 ${fmt(k9045Sum, 0)} mm`;
       }
+      renderFittingDetail(dia);
 
       const isEmptyInput = w === 0 && h === 0;
       const hasDiag = w > 0 && h > 0;
@@ -4008,6 +4602,431 @@
         const btn = e.target.closest(".theme-pill");
         if (!btn) return;
         applyTheme(btn.dataset.theme, true);
+      });
+    }
+
+    const MAKER_PROFILES = {
+      jis: {
+        name: "JIS共通標準",
+        docLabel: "JIS標準・参考カタログPDFを開く ↗",
+        docUrl: "https://www.kurimoto.co.jp/download/data/j03/catalog_spiralduct.pdf",
+        pressMaxDia: 200,
+        pressNote: "90°＝<strong>1.0×φ</strong>、45°＝<strong>0.4×φ</strong>（JIS A 4009 準拠の標準プレス基準）。",
+        segmentNote: "φ225〜φ250以上の大口径は標準 <strong>1.5×φ</strong>（特注で 1.0×φ）。",
+        banner: (dia) =>
+          `<strong>【JIS共通標準（JIS A 4009／公共建築工事標準仕様書）】</strong>` +
+          `各社共通のJIS標準基準で寸法を表示しています。上で口径（D1・D2）を変更し、「この口径を計算ツールへ反映」から計算ツールへ反映できます（現在：<strong id="specBannerDia">φ${fmt(dia, 0)}</strong>）。`
+      }
+    };
+
+    function getDamperSpecByDia(dia) {
+      // ダクト径に応じた一般的な丸型VD・FDの差込口間（有効長L）と羽根芯〜差込口（L/2）の目安
+      let vdL = 110;
+      let fdL = 190;
+      if (dia >= 375) {
+        vdL = 340;
+        fdL = 340;
+      } else if (dia >= 325) {
+        vdL = 240;
+        fdL = 270;
+      } else if (dia >= 275) {
+        vdL = 190;
+        fdL = 240;
+      } else if (dia >= 225) {
+        vdL = 190;
+        fdL = 190;
+      } else {
+        vdL = 110;
+        fdL = 190;
+      }
+      return {
+        vdL,
+        vdHalf: Math.round(vdL / 2),
+        fdL,
+        fdHalf: Math.round(fdL / 2)
+      };
+    }
+
+    function nearestKurimotoSize(val) {
+      const target = Number(val) || 150;
+      let best = KURIMOTO_SIZES[0];
+      let minDiff = Math.abs(target - best);
+      for (const s of KURIMOTO_SIZES) {
+        const diff = Math.abs(target - s);
+        if (diff < minDiff) {
+          minDiff = diff;
+          best = s;
+        }
+      }
+      return best;
+    }
+
+    function getKurimotoReducerSpec(d1, d2) {
+      const big = Math.max(d1, d2);
+      const small = Math.min(d1, d2);
+      const diff = big - small;
+      // クリモト R管（レジューサー）標準有効長L（ビード間）の径差連動目安
+      let validL = 150;
+      if (diff <= 0) validL = 100;
+      else if (diff <= 50) validL = 150;
+      else if (diff <= 150) validL = 200;
+      else if (diff <= 225) validL = 250;
+      else validL = 300;
+      return {
+        big,
+        small,
+        diff,
+        validL,
+        halfL: Math.round(validL / 2)
+      };
+    }
+
+    function populateKurimotoSelects() {
+      if (!els.kmDia1Select || !els.kmDia2Select) return;
+      if (els.kmDia1Select.options.length === 0) {
+        els.kmDia1Select.innerHTML = KURIMOTO_SIZES.map((s) => `<option value="${s}">φ${s} mm</option>`).join("");
+      }
+      const allowedD2 = KURIMOTO_SIZES.filter((s) => s <= kurimotoD1);
+      if (selectedFittingKey === "reducer" && allowedD2.length > 1) {
+        const smallerList = allowedD2.filter((s) => s < kurimotoD1);
+        if (!smallerList.includes(kurimotoD2)) {
+          kurimotoD2 = smallerList[smallerList.length - 1];
+        }
+        els.kmDia2Select.innerHTML = smallerList.map((s) => `<option value="${s}">φ${s} mm</option>`).join("");
+      } else {
+        if (!allowedD2.includes(kurimotoD2)) {
+          kurimotoD2 = allowedD2[allowedD2.length - 1];
+        }
+        els.kmDia2Select.innerHTML = allowedD2.map((s) => `<option value="${s}">φ${s} mm</option>`).join("");
+      }
+      els.kmDia1Select.value = String(kurimotoD1);
+      els.kmDia2Select.value = String(kurimotoD2);
+    }
+
+    function renderFittingDetail(diaInput) {
+      if (!els.fittingDetailSvg) return;
+      const d = kurimotoD1;
+      const d2 = Math.min(kurimotoD2, d);
+      const isKurimoto = false;
+      const maker = MAKER_PROFILES.jis;
+      const r10 = Math.round(d * 1.0);
+      const r04 = Math.round(d * 0.4);
+      const r15 = Math.round(d * 1.5);
+      // T管：主管の分岐芯〜差込口 = 0.5×枝管径 + 50mm、枝管側の芯〜差込口 = 0.5×主管径 + 50mm
+      const teeMainHalf = Math.round(d2 * 0.5 + 50);
+      const teeMainFull = teeMainHalf * 2;
+      const teeBranchHalf = Math.round(d * 0.5 + 50);
+      // Y管（45°斜め分岐）：主管の分岐芯〜差込口目安 = 0.7×枝管径 + 60mm、45°枝管側の芯〜差込口目安 = 0.7×主管径 + 60mm
+      const yMainHalf = Math.round(d2 * 0.7 + 60);
+      const yMainFull = yMainHalf * 2;
+      const yBranchHalf = Math.round(d * 0.7 + 60);
+      const reducerSpec = getKurimotoReducerSpec(d, d2);
+      const damper = getDamperSpecByDia(d);
+      const isOverPress = d > maker.pressMaxDia;
+
+      if (els.branchKindToggle) {
+        const showBranchToggle = selectedFittingKey === "tee";
+        els.branchKindToggle.style.display = showBranchToggle ? "inline-flex" : "none";
+        els.branchKindToggle.querySelectorAll(".branch-kind-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.branch === selectedBranchKind);
+        });
+      }
+
+      if (els.kurimotoSizeBar) {
+        els.kurimotoSizeBar.classList.add("is-visible");
+        populateKurimotoSelects();
+        const showD2 = selectedFittingKey === "tee" || selectedFittingKey === "reducer";
+        if (els.kmDia2Wrap) els.kmDia2Wrap.style.opacity = showD2 ? "1" : "0.55";
+        if (els.kmDia1Label) {
+          els.kmDia1Label.textContent = selectedFittingKey === "tee"
+            ? "主管径（D1）"
+            : selectedFittingKey === "reducer"
+            ? "大径側（D1）"
+            : "呼び径（φ / D1）";
+        }
+        if (els.kmDia2Label) {
+          els.kmDia2Label.textContent = selectedFittingKey === "tee"
+            ? "枝管径（D2）"
+            : selectedFittingKey === "reducer"
+            ? "小径側（D2）"
+            : "相手径（T管・R管用 D2）";
+        }
+        if (els.kmDimStrip) {
+          const finishOuter = `${d - 3}〜${d - 2} mm`;
+          const elbowTypeTxt = isOverPress ? `エビ曲 1.5R（${fmt(r15, 0)}mm）` : `プレス 1.0R（${fmt(r10, 0)}mm）`;
+          els.kmDimStrip.innerHTML =
+            `<span class="fukagawa-dim-chip">選択サイズ: <strong>φ${fmt(d, 0)}${showD2 ? ` × φ${fmt(d2, 0)}` : ""}</strong></span>` +
+            `<span class="fukagawa-dim-chip">継手仕上外径目安: <strong>約 ${finishOuter}</strong>（表記 -2〜3mm）</span>` +
+            `<span class="fukagawa-dim-chip">90°標準: <strong>${elbowTypeTxt}</strong></span>`;
+        }
+      }
+
+      if (els.makerDocLink) {
+        els.makerDocLink.href = maker.docUrl;
+        els.makerDocLink.textContent = maker.docLabel;
+      }
+      if (els.specBannerBox) {
+        els.specBannerBox.innerHTML = maker.banner(d);
+      }
+      if (els.tblSpecHeadNote) {
+        els.tblSpecHeadNote.textContent = "計算式・現場での基準（JIS共通標準）";
+      }
+      if (els.tblDistPress) {
+        els.tblDistPress.textContent = isOverPress
+          ? `※エビ曲圏（1R目安:${fmt(r10, 0)}mm）`
+          : `90°: ${fmt(r10, 0)}mm / 45°: ${fmt(r04, 0)}mm`;
+      }
+      if (els.tblNotePress) els.tblNotePress.innerHTML = maker.pressNote;
+      if (els.tblDistSegment) els.tblDistSegment.textContent = `1.5R: ${fmt(r15, 0)}mm (1R: ${fmt(r10, 0)}mm)`;
+      if (els.tblNoteSegment) els.tblNoteSegment.innerHTML = maker.segmentNote;
+      if (els.tblDistTee) {
+        if (selectedFittingKey === "tee" && selectedBranchKind === "y") {
+          els.tblDistTee.textContent = `Y管 主管片側 ${fmt(yMainHalf, 0)}mm / 45°枝 ${fmt(yBranchHalf, 0)}mm`;
+        } else {
+          els.tblDistTee.textContent = `T管 主管片側 ${fmt(teeMainHalf, 0)}mm / 枝側 ${fmt(teeBranchHalf, 0)}mm`;
+        }
+      }
+      if (els.tblDistReducer) {
+        els.tblDistReducer.textContent = `φ${fmt(reducerSpec.big, 0)}×φ${fmt(reducerSpec.small, 0)}: 片側 ${fmt(reducerSpec.halfL, 0)}mm（L=${fmt(reducerSpec.validL, 0)}mm）`;
+      }
+      if (els.tblDistDamper) {
+        els.tblDistDamper.textContent = `VD:${fmt(damper.vdHalf, 0)}mm / FD:${fmt(damper.fdHalf, 0)}mm`;
+      }
+      if (els.tblNoteDamper) {
+        els.tblNoteDamper.innerHTML = `φ${fmt(d, 0)} 目安：VD有効長 <strong>約${fmt(damper.vdL, 0)}mm</strong> ／ FD有効長 <strong>約${fmt(damper.fdL, 0)}mm</strong>（実物・承認図で最終確認）。`;
+      }
+
+      if (els.makerTabs) {
+        els.makerTabs.querySelectorAll(".maker-tab").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.maker === "jis");
+        });
+      }
+
+      const specs = {
+        "press-elbow": {
+          title: "90°／45° プレスエルボ（芯〜差込口の距離）",
+          metricS: `90° ＝ ${fmt(r10, 0)} mm（1.0R） ／ 45° ＝ ${fmt(r04, 0)} mm（0.4R）`,
+          metricL: isOverPress
+            ? `※φ${fmt(d, 0)} はエビ曲（1.5R＝${fmt(r15, 0)}mm）が標準`
+            : `両端 45°×2 計 ${fmt(r04 * 2, 0)} mm ／ 90°+45° 計 ${fmt(r10 + r04, 0)} mm`,
+          note: `【JIS共通標準】芯（中心線の交点）から直管が突き当たる差込口（ビード）までの距離です。${isOverPress ? `選択中の φ${fmt(d, 0)} は標準プレス上限（φ${maker.pressMaxDia}）を超えるため、エビ曲（1.5R）か特注1Rかをご確認ください。` : "JIS A 4009 準拠の共通寸法としてそのまま芯々長から差し引いて直管を切り出せます。"}`,
+          svg: `
+            <svg viewBox="0 0 560 155" role="img" aria-label="プレスエルボ 芯から差込口までの距離図解">
+              <rect x="26" y="56" width="112" height="42" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.6" />
+              <text x="82" y="77" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="10.5" font-weight="700">切り出し直管</text>
+              <line x1="138" y1="50" x2="138" y2="104" stroke="#dc2626" stroke-width="2.6" />
+              <path d="M 138 56 L 172 56 A 44 44 0 0 1 216 100 L 216 122 L 174 122 L 174 100 A 4 4 0 0 0 170 96 L 138 96 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" />
+              <line x1="26" y1="77" x2="195" y2="77" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+              <line x1="195" y1="77" x2="195" y2="142" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+              <circle cx="195" cy="77" r="3.5" fill="var(--accent)" />
+              <line x1="138" y1="36" x2="195" y2="36" stroke="var(--accent)" stroke-width="2" />
+              <line x1="138" y1="30" x2="138" y2="48" stroke="var(--accent)" stroke-width="1.2" />
+              <line x1="195" y1="30" x2="195" y2="72" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="166" y="21" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">芯〜差込口 ＝ ${fmt(r10, 0)}mm</text>
+              <text x="138" y="118" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">差込口</text>
+              <text x="195" y="148" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">90°プレス（1.0×φ）</text>
+
+              <line x1="275" y1="14" x2="275" y2="146" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+
+              <rect x="302" y="64" width="102" height="40" fill="var(--svg-duct)" fill-opacity="0.16" stroke="var(--svg-duct)" stroke-width="1.6" />
+              <line x1="404" y1="58" x2="404" y2="110" stroke="#dc2626" stroke-width="2.6" />
+              <path d="M 404 64 L 428 64 L 456 36 L 484 64 L 454 94 A 22 22 0 0 0 438 104 L 404 104 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" />
+              <line x1="302" y1="84" x2="438" y2="84" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+              <line x1="438" y1="84" x2="480" y2="42" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+              <circle cx="438" cy="84" r="3.5" fill="var(--accent)" />
+              <line x1="404" y1="40" x2="438" y2="40" stroke="var(--accent)" stroke-width="2" />
+              <line x1="404" y1="34" x2="404" y2="56" stroke="var(--accent)" stroke-width="1.2" />
+              <line x1="438" y1="34" x2="438" y2="78" stroke="var(--accent)" stroke-width="1.2" />
+              <text x="421" y="25" text-anchor="middle" fill="var(--accent)" font-size="11.5" font-weight="800">芯〜差込口 ＝ ${fmt(r04, 0)}mm</text>
+              <text x="404" y="122" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">差込口</text>
+              <text x="456" y="148" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700">45°プレス（0.4×φ）</text>
+            </svg>
+          `
+        },
+        "tee": selectedBranchKind === "y"
+          ? {
+              title: `JIS Y管・45°分岐（主管 φ${fmt(d, 0)} × 枝管 φ${fmt(d2, 0)}）`,
+              metricS: `主管片側 ≒ ${fmt(yMainHalf, 0)} mm ／ 45°枝管芯〜口 ≒ ${fmt(yBranchHalf, 0)} mm`,
+              metricL: `主管 差込口間（有効長 L）≒ ${fmt(yMainFull, 0)} mm（45°斜め枝管）`,
+              note: `【JIS共通標準・Y管】45°角度で斜め分岐するY管の芯（主管中心線と枝管中心線の交点）から各差込口（ビード）までの距離目安です。T管（90°直角分岐）と区別して図示しています。`,
+              svg: `
+                <svg viewBox="0 0 560 162" role="img" aria-label="Y管 45度分岐 芯から差込口までの距離図解">
+                  <rect x="34" y="42" width="108" height="38" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+                  <rect x="418" y="42" width="108" height="38" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+                  <!-- Y管 主管部 -->
+                  <rect x="142" y="42" width="276" height="38" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" />
+                  <!-- Y管 45°斜め分岐枝管（右上45°方向へ分岐） -->
+                  <polygon points="274,42 308,42 396,104 370,130 274,66" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round" />
+                  <line x1="142" y1="36" x2="142" y2="86" stroke="#dc2626" stroke-width="2.4" />
+                  <line x1="418" y1="36" x2="418" y2="86" stroke="#dc2626" stroke-width="2.4" />
+                  <!-- 45°枝管の差込口（ビード） -->
+                  <line x1="364" y1="124" x2="402" y2="100" stroke="#dc2626" stroke-width="2.4" />
+                  <!-- 主管芯線・分岐交点・45°分岐芯線 -->
+                  <line x1="34" y1="61" x2="526" y2="61" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+                  <line x1="288" y1="61" x2="383" y2="112" stroke="var(--accent)" stroke-width="1.4" stroke-dasharray="4 3" />
+                  <circle cx="288" cy="61" r="4" fill="var(--accent)" />
+                  <line x1="142" y1="25" x2="288" y2="25" stroke="var(--accent)" stroke-width="2" />
+                  <line x1="288" y1="25" x2="418" y2="25" stroke="var(--accent)" stroke-width="2" />
+                  <text x="215" y="14" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">主管芯〜口 ≒ ${fmt(yMainHalf, 0)}mm</text>
+                  <text x="353" y="14" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">主管芯〜口 ≒ ${fmt(yMainHalf, 0)}mm</text>
+                  <text x="86" y="61" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="10.5" font-weight="800">主管 φ${fmt(d, 0)}</text>
+                  <text x="415" y="128" dominant-baseline="central" fill="var(--text)" font-size="10.5" font-weight="800">45°枝 φ${fmt(d2, 0)}</text>
+                  <text x="415" y="145" dominant-baseline="central" fill="var(--accent)" font-size="11" font-weight="800">45°芯〜口 ≒ ${fmt(yBranchHalf, 0)}mm</text>
+                </svg>
+              `
+            }
+          : {
+              title: `JIS T管・90°分岐（主管 φ${fmt(d, 0)} × 枝管 φ${fmt(d2, 0)}）`,
+              metricS: `主管片側 ≒ ${fmt(teeMainHalf, 0)} mm ／ 90°枝管側 ≒ ${fmt(teeBranchHalf, 0)} mm`,
+              metricL: `主管 差込口間（有効長 L）≒ ${fmt(teeMainFull, 0)} mm（φ${fmt(d2, 0)}＋100）`,
+              note: `【JIS共通標準・T管】90°直角に分岐するT管の芯（中心線の交点）から主管・枝管それぞれの差込口（ビード）までの距離です。45°分岐のY管に切り替える場合は上の「Y管（45°分岐）」を押してください。`,
+              svg: `
+                <svg viewBox="0 0 560 155" role="img" aria-label="T管 90度分岐 芯から差込口までの距離図解">
+                  <rect x="44" y="42" width="112" height="38" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+                  <rect x="404" y="42" width="112" height="38" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+                  <path d="M 156 42 L 404 42 L 404 80 L 304 80 L 304 128 L 256 128 L 256 80 L 156 80 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round" />
+                  <line x1="156" y1="36" x2="156" y2="86" stroke="#dc2626" stroke-width="2.4" />
+                  <line x1="404" y1="36" x2="404" y2="86" stroke="#dc2626" stroke-width="2.4" />
+                  <line x1="250" y1="128" x2="310" y2="128" stroke="#dc2626" stroke-width="2.4" />
+                  <line x1="44" y1="61" x2="516" y2="61" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+                  <line x1="280" y1="22" x2="280" y2="144" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="3 3" />
+                  <circle cx="280" cy="61" r="3.8" fill="var(--accent)" />
+                  <line x1="156" y1="26" x2="280" y2="26" stroke="var(--accent)" stroke-width="2" />
+                  <line x1="280" y1="26" x2="404" y2="26" stroke="var(--accent)" stroke-width="2" />
+                  <text x="218" y="15" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">主管芯〜口 ≒ ${fmt(teeMainHalf, 0)}mm</text>
+                  <text x="342" y="15" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">主管芯〜口 ≒ ${fmt(teeMainHalf, 0)}mm</text>
+                  <text x="98" y="61" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="10.5" font-weight="800">主管 φ${fmt(d, 0)}</text>
+                  <text x="280" y="144" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="800">90°枝管 φ${fmt(d2, 0)}</text>
+                  <line x1="330" y1="61" x2="330" y2="128" stroke="var(--accent)" stroke-width="1.8" />
+                  <text x="340" y="98" dominant-baseline="central" fill="var(--accent)" font-size="11" font-weight="800">枝管側 芯〜口 ≒ ${fmt(teeBranchHalf, 0)}mm</text>
+                </svg>
+              `
+            },
+        "reducer": {
+          title: `JIS R管（レジューサー φ${fmt(reducerSpec.big, 0)} × φ${fmt(reducerSpec.small, 0)}）`,
+          metricS: `中心〜大径/小径 差込口 ＝ ${fmt(reducerSpec.halfL, 0)} mm（L ÷ 2）`,
+          metricL: `両端差込口間（有効長 L）＝ 約 ${fmt(reducerSpec.validL, 0)} mm（径差 ${fmt(reducerSpec.diff, 0)} mm）`,
+          note: `【JIS共通標準】R管（レジューサー）は大径（φ${fmt(reducerSpec.big, 0)}）と小径（φ${fmt(reducerSpec.small, 0)}）の径差に応じてテーパー長が変わります。仕上がり外径は表記より -2〜3mm となります。`,
+          svg: `
+            <svg viewBox="0 0 560 148" role="img" aria-label="レジューサー 中心から差込口までの距離図解">
+              <rect x="44" y="44" width="112" height="56" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+              <rect x="404" y="56" width="112" height="32" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+              <polygon points="156,44 206,44 354,56 404,56 404,88 354,88 206,100 156,100" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.7" stroke-linejoin="round" />
+              <line x1="156" y1="38" x2="156" y2="106" stroke="#dc2626" stroke-width="2.4" />
+              <line x1="404" y1="48" x2="404" y2="96" stroke="#dc2626" stroke-width="2.4" />
+              <line x1="280" y1="26" x2="280" y2="112" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3" />
+              <circle cx="280" cy="72" r="3.6" fill="var(--accent)" />
+              <line x1="156" y1="28" x2="280" y2="28" stroke="var(--accent)" stroke-width="2" />
+              <line x1="280" y1="28" x2="404" y2="28" stroke="var(--accent)" stroke-width="2" />
+              <text x="218" y="17" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">中心〜大径口 ＝ ${fmt(reducerSpec.halfL, 0)}mm</text>
+              <text x="342" y="17" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="800">中心〜小径口 ＝ ${fmt(reducerSpec.halfL, 0)}mm</text>
+              <text x="100" y="72" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="11" font-weight="800">大径 φ${fmt(reducerSpec.big, 0)}</text>
+              <text x="460" y="72" text-anchor="middle" dominant-baseline="central" fill="var(--text)" font-size="11" font-weight="800">小径 φ${fmt(reducerSpec.small, 0)}</text>
+              <text x="280" y="128" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">両端の差込口間（有効長 L ＝ 約 ${fmt(reducerSpec.validL, 0)} mm）</text>
+            </svg>
+          `
+        },
+        "damper": {
+          title: "FD・VD（各種ダンパー・羽根芯〜差込口の距離）",
+          metricS: `φ${fmt(d, 0)} 目安：VD ≒ ${fmt(damper.vdHalf, 0)} mm ／ FD ≒ ${fmt(damper.fdHalf, 0)} mm`,
+          metricL: `前後差込口間（有効長 L）：VD 約${fmt(damper.vdL, 0)}mm ／ FD 約${fmt(damper.fdL, 0)}mm`,
+          note: `【${maker.name}】ダンパーは径が大きくなるほど内部羽根も大きくなるため、ケーシング長が段階的に長くなります。最終的には現物のビード間または承認図の有効長 L を差し引いてください。`,
+          svg: `
+            <svg viewBox="0 0 560 150" role="img" aria-label="ダンパー 芯から差込口までの距離図解">
+              <rect x="48" y="54" width="124" height="44" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+              <rect x="388" y="54" width="124" height="44" fill="var(--svg-duct)" fill-opacity="0.15" stroke="var(--svg-duct)" stroke-width="1.5" />
+              <rect x="172" y="48" width="216" height="56" rx="4" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8" />
+              <line x1="172" y1="42" x2="172" y2="110" stroke="#dc2626" stroke-width="2.4" />
+              <line x1="388" y1="42" x2="388" y2="110" stroke="#dc2626" stroke-width="2.4" />
+              <line x1="214" y1="76" x2="346" y2="76" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" />
+              <line x1="280" y1="26" x2="280" y2="114" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="3 3" />
+              <circle cx="280" cy="76" r="4.5" fill="var(--accent)" />
+              <line x1="172" y1="30" x2="280" y2="30" stroke="var(--accent)" stroke-width="2" />
+              <line x1="280" y1="30" x2="388" y2="30" stroke="var(--accent)" stroke-width="2" />
+              <text x="226" y="18" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">VD:${fmt(damper.vdHalf, 0)} / FD:${fmt(damper.fdHalf, 0)}mm</text>
+              <text x="334" y="18" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800">VD:${fmt(damper.vdHalf, 0)} / FD:${fmt(damper.fdHalf, 0)}mm</text>
+              <text x="280" y="132" text-anchor="middle" fill="var(--text)" font-size="11" font-weight="700">φ${fmt(d, 0)} 前後差込口間 L 目安：VD 約${fmt(damper.vdL, 0)}mm ／ FD 約${fmt(damper.fdL, 0)}mm</text>
+            </svg>
+          `
+        }
+      };
+
+      const item = specs[selectedFittingKey] || specs["press-elbow"];
+      els.fittingDetailTitle.textContent = item.title;
+      els.fittingDetailDia.textContent = (selectedFittingKey === "tee" || selectedFittingKey === "reducer")
+        ? `JIS選択：φ${fmt(d, 0)} × φ${fmt(d2, 0)}`
+        : `JIS選択：φ${fmt(d, 0)}`;
+      if (els.fittingDetailMaker) els.fittingDetailMaker.textContent = "JIS共通標準";
+      els.fittingDetailSvg.innerHTML = item.svg;
+      els.fittingMetricS.textContent = item.metricS;
+      els.fittingMetricL.textContent = item.metricL;
+      els.fittingDetailNote.textContent = item.note;
+
+      if (els.fittingSpecTable) {
+        els.fittingSpecTable.querySelectorAll("tbody tr").forEach((tr) => {
+          tr.classList.toggle("is-selected", tr.dataset.fitting === selectedFittingKey);
+        });
+      }
+    }
+
+    if (els.makerTabs) {
+      els.makerTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".maker-tab");
+        if (!btn) return;
+        selectedMakerKey = "jis";
+        renderFittingDetail();
+      });
+    }
+
+    function stepKurimotoSize(which, dir) {
+      if (which === "d1") {
+        const idx = KURIMOTO_SIZES.indexOf(kurimotoD1);
+        const nextIdx = Math.max(0, Math.min(KURIMOTO_SIZES.length - 1, idx + dir));
+        kurimotoD1 = KURIMOTO_SIZES[nextIdx];
+      } else {
+        const opts = Array.from(els.kmDia2Select.options).map((o) => Number(o.value));
+        const idx = opts.indexOf(kurimotoD2);
+        const nextIdx = Math.max(0, Math.min(opts.length - 1, idx + dir));
+        if (opts[nextIdx] !== undefined) kurimotoD2 = opts[nextIdx];
+      }
+      renderFittingDetail();
+    }
+
+    if (els.kmDia1Select) {
+      els.kmDia1Select.addEventListener("change", () => {
+        kurimotoD1 = Number(els.kmDia1Select.value) || 150;
+        renderFittingDetail();
+      });
+    }
+    if (els.kmDia2Select) {
+      els.kmDia2Select.addEventListener("change", () => {
+        kurimotoD2 = Number(els.kmDia2Select.value) || 100;
+        renderFittingDetail();
+      });
+    }
+    if (els.kmDia1DecBtn) els.kmDia1DecBtn.addEventListener("click", () => stepKurimotoSize("d1", -1));
+    if (els.kmDia1IncBtn) els.kmDia1IncBtn.addEventListener("click", () => stepKurimotoSize("d1", 1));
+    if (els.kmDia2DecBtn) els.kmDia2DecBtn.addEventListener("click", () => stepKurimotoSize("d2", -1));
+    if (els.kmDia2IncBtn) els.kmDia2IncBtn.addEventListener("click", () => stepKurimotoSize("d2", 1));
+
+    if (els.fittingSpecTable) {
+      els.fittingSpecTable.addEventListener("click", (e) => {
+        const row = e.target.closest("tr[data-fitting]");
+        if (!row) return;
+        selectedFittingKey = row.dataset.fitting;
+        if (selectedFittingKey === "tee") {
+          selectedBranchKind = "tee";
+        }
+        renderFittingDetail();
+      });
+    }
+
+    if (els.branchKindToggle) {
+      els.branchKindToggle.addEventListener("click", (e) => {
+        const btn = e.target.closest(".branch-kind-btn");
+        if (!btn) return;
+        selectedBranchKind = btn.dataset.branch === "y" ? "y" : "tee";
+        renderFittingDetail();
       });
     }
 
